@@ -23,8 +23,9 @@ def _require_torch():
         return torch
     except Exception as e:  # pragma: no cover
         raise RuntimeError(
-            "PyTorch is required for training. Install it (e.g. `poetry install --with ml`) "
-            "and then re-run."
+            "PyTorch is required for training. Install it and re-run.\n"
+            "- Poetry: `poetry install --with ml`\n"
+            "- Fallback (CPU-only): `poetry run python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`"
         ) from e
 
 

@@ -43,6 +43,9 @@ Training HexCNN
 	- `poetry install --with ml`
 	- `poetry run python -m pip install -e cnn_client`
 
+	If you don't need CUDA on the cloud VM, CPU-only torch is usually smaller:
+	- `poetry run python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`
+
 2) Train + print metrics + save checkpoint
 
 	- `poetry run python -m hexothello_ai.train.train_hexcnn --data-dir dataset --epochs 5 --batch-size 256 --save-path models/hexcnn_endgame.pt`
