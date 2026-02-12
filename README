@@ -43,8 +43,11 @@ Training HexCNN
 	- `poetry install --with ml`
 	- `poetry run python -m pip install -e cnn_client`
 
-	If you don't need CUDA on the cloud VM, CPU-only torch is usually smaller:
-	- `poetry run python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`
+	Notes:
+	- `--with ml` installs CPU-only PyTorch wheels by default (see `pytorch-cpu` source in `pyproject.toml`).
+	- If you previously tried installing CUDA wheels and hit “No space left on device”, clear caches:
+	  - `rm -rf ~/.cache/pip ~/.cache/pypoetry`
+	  - `poetry env remove --all` (then re-run `poetry install --with ml`)
 
 2) Train + print metrics + save checkpoint
 

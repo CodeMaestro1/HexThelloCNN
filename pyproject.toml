@@ -5,6 +5,12 @@ description = "Workspace env for HexThello (rules bridge + dataset tooling)"
 authors = ["HexThello"]
 package-mode = false
 
+[[tool.poetry.source]]
+# CPU-only PyTorch wheels (avoids downloading CUDA/NVIDIA packages on CPU VMs).
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
 [tool.poetry.dependencies]
 python = ">=3.10,<3.14"
 
@@ -21,7 +27,7 @@ pytest = "^8.0"
 
 [tool.poetry.group.ml.dependencies]
 # Optional heavy ML deps (only needed for the torch model/inference).
-torch = ">=2.0"
+torch = { version = ">=2.0", source = "pytorch-cpu" }
 
 [build-system]
 requires = ["poetry-core>=1.8.0"]
