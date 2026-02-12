@@ -1,0 +1,141 @@
+from __future__ import annotations
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple, Union
+
+import numpy as np
+
+from .endgame_generator import load_npz_gz
+
+try:  # pragma: no cover
+    import torch
+    from torch.utils.data import Dataset
+
+    _TORCH_AVAILABLE = True
+except Exception:  # pragma: no cover
+    torch = None  # type: ignore
+    Dataset = object  # type: ignore
+    _TORCH_AVAILABLE = False
+
+
+@dataclass(frozen=True)
+class Sample:
+    x: "torch.Tensor"
+    policy: "torch.Tensor"
+    value: "torch.Tensor"
+    # Optional debugging/tracking
+    board: Optional["torch.Tensor"] = None
+    turn: Optional["torch.Tensor"] = None
+
+
+def _default_shard_glob(shard_dir: Path) -> List[Path]:
+    return sorted(shard_dir.glob("endgame_*.npz.gz"))
+
+
+class StreamingEndgameDataset(Dataset):
+    """Map-style dataset over `.npz.gz` shards produced by endgame_generator.
+
+    "Streaming" here means:
+    - we only keep at most `cache_shards` shards decompressed in memory
+    - random access works by locating the shard and indexing within it
+
+    Each shard stores arrays:
+    - x: float32[n, C, H, W]
+    - policy: float32[n, A]
+    - value: float32[n]
+    - board: int8[n, H, W]
+    - turn: int8[n]
+    """
+
+    def __init__(
+        self,
+        shard_dir: Union[str, Path] = Path("dataset"),
+        shards: Optional[Sequence[Union[str, Path]]] = None,
+        cache_shards: int = 1,
+        include_debug: bool = False,
+        dtype_x: "torch.dtype" = None,  # default set lazily
+        device: Optional["torch.device"] = None,
+    ):
+        if not _TORCH_AVAILABLE:  # pragma: no cover
+            raise RuntimeError(
+                "PyTorch is not installed. Install torch (or `pip install -e cnn_client[ml]`) "
+                "to use StreamingEndgameDataset."
+            )
+
+        self.shard_dir = Path(shard_dir)
+        if shards is None:
+            self.shards = _default_shard_glob(self.shard_dir)
+        else:
+            self.shards = [Path(s) for s in shards]
+        if len(self.shards) == 0:
+            raise FileNotFoundError(
+                f"No dataset shards found. Looked in {self.shard_dir} for endgame_*.npz.gz"
+            )
+
+        self.cache_shards = int(max(1, cache_shards))
+        self.include_debug = bool(include_debug)
+        self.device = device
+        self.dtype_x = dtype_x if dtype_x is not None else torch.float32
+
+        # Scan shard sizes (uses only small metadata arrays).
+        self._shard_sizes: List[int] = []
+        for p in self.shards:
+            z = load_npz_gz(p)
+            n = int(z["turn"].shape[0])
+            self._shard_sizes.append(n)
+
+        self._cum: List[int] = []
+        total = 0
+        for n in self._shard_sizes:
+            total += n
+            self._cum.append(total)
+
+        # Very small LRU cache: list of (shard_index, arrays)
+        self._cache: List[Tuple[int, Dict[str, np.ndarray]]] = []
+
+    def __len__(self) -> int:
+        return int(self._cum[-1])
+
+    def _find_shard(self, idx: int) -> Tuple[int, int]:
+        if idx < 0:
+            idx = len(self) + idx
+        if idx < 0 or idx >= len(self):
+            raise IndexError(idx)
+
+        # linear search is fine for small shard counts; keep it simple.
+        prev = 0
+        for shard_i, end in enumerate(self._cum):
+            if idx < end:
+                return shard_i, idx - prev
+            prev = end
+        raise IndexError(idx)
+
+    def _get_shard_arrays(self, shard_i: int) -> Dict[str, np.ndarray]:
+        # cache hit
+        for j, (si, arrs) in enumerate(self._cache):
+            if si == shard_i:
+                # move-to-front
+                self._cache.pop(j)
+                self._cache.insert(0, (si, arrs))
+                return arrs
+
+        arrs = load_npz_gz(self.shards[shard_i])
+        self._cache.insert(0, (shard_i, arrs))
+        if len(self._cache) > self.cache_shards:
+            self._cache.pop(-1)
+        return arrs
+
+    def __getitem__(self, idx: int) -> Sample:
+        shard_i, local_i = self._find_shard(int(idx))
+        arrs = self._get_shard_arrays(shard_i)
+
+        x = torch.as_tensor(arrs["x"][local_i], dtype=self.dtype_x, device=self.device)
+        policy = torch.as_tensor(arrs["policy"][local_i], dtype=torch.float32, device=self.device)
+        value = torch.as_tensor(arrs["value"][local_i], dtype=torch.float32, device=self.device)
+
+        if not self.include_debug:
+            return Sample(x=x, policy=policy, value=value)
+
+        board = torch.as_tensor(arrs["board"][local_i], dtype=torch.int8, device=self.device)
+        turn = torch.as_tensor(arrs["turn"][local_i], dtype=torch.int8, device=self.device)
+        return Sample(x=x, policy=policy, value=value, board=board, turn=turn)

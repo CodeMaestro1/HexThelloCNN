@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "hexthello-workspace"
+version = "0.0.0"
+description = "Workspace env for HexThello (rules bridge + dataset tooling)"
+authors = ["HexThello"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.14"
+
+# Base deps needed to build/run the rules bridge + dataset tooling.
+numpy = ">=1.23"
+pybind11 = ">=2.11.1"
+setuptools = ">=68"
+wheel = ">=0.41"
+tqdm = ">=4.66"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+
+
+[tool.poetry.group.ml.dependencies]
+# Optional heavy ML deps (only needed for the torch model/inference).
+torch = { version = ">=2.0", optional = true }
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,54 @@
+TUC Hexthello v0.98b
+--------------------------------------------------
+Author: Ioannis Skoulakis
+Affiliation: Technical University of Crete, Greece
+--------------------------------------------------
+
+
+Poetry workflow (recommended)
+----------------------------
+
+This repo includes a root-level Poetry environment to manage an in-project
+virtualenv (`.venv/`). The actual rules bridge package lives in `cnn_client/` and
+is installed into that Poetry env via `pip` (so we don't have to convert
+`cnn_client/` into a Poetry project).
+
+1) Create venv + install deps
+
+	- `poetry install`
+
+2) Build/install the authoritative rules bridge + Python package
+
+	- `poetry run python -m pip install -e cnn_client`
+
+3) Generate a small dataset (smoke test)
+
+	- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 5 --out dataset --endgame-empties 10`
+
+4) Generate the full dataset (~1k games)
+
+	- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 1000 --out dataset --endgame-empties 10`
+
+Outputs:
+
+- `dataset/endgame_white_*.npz.gz`
+- `dataset/endgame_black_*.npz.gz`
+
+Requirements:
+
+* any Linux distribution
+
+Compilation:
+
+* make [all]  - to build client and server
+* make client - to build just the client
+* make server - to build just the server
+
+Execution:
+
+./guiServer
+./server [-p port] [-g number_of_games] [-s (swap color after each game)]
+./client [-i ip] [-p port]
+
+--------------------------------------------------
+

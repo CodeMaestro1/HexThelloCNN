@@ -1,0 +1,31 @@
+[build-system]
+requires = [
+  "setuptools>=68",
+  "wheel",
+  "pybind11>=2.11.1",
+  "numpy>=1.23",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hexothello-cnn-client"
+version = "0.0.1"
+description = "HexThello CNN client scaffolding (pybind11 rules + Python ML stubs)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+# Heavy ML deps are optional so rules/dataset generation stays lightweight.
+ml = [
+  "torch>=2.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "python_pkg"}
+
+[tool.setuptools.packages.find]
+where = ["python_pkg"]
+
+# Note: extension build is defined in setup.py for portability.

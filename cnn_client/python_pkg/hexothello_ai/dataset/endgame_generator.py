@@ -1,0 +1,337 @@
+from __future__ import annotations
+
+import argparse
+import gzip
+import io
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+import numpy as np
+
+try:  # pragma: no cover
+    from tqdm import tqdm  # type: ignore
+
+    _TQDM = tqdm
+except Exception:  # pragma: no cover
+    _TQDM = None
+
+try:
+    import hexothello_rules as rules  # type: ignore
+except Exception:  # pragma: no cover
+    rules = None
+
+from ..encoding.board_encoder import ACTIONS, H, W, action_index, encode_position
+
+
+WHITE = 0
+BLACK = 1
+
+
+def _color_to_int(v: Any) -> int:
+    if isinstance(v, (int, np.integer)):
+        return int(v)
+    if isinstance(v, (bytes, bytearray)) and len(v) >= 1:
+        return int(v[0])
+    if isinstance(v, str) and len(v) == 1:
+        return ord(v)
+    return int(v)
+
+
+def _color_to_cchar(v: Any) -> str:
+    if isinstance(v, str) and len(v) == 1:
+        return v
+    if isinstance(v, (bytes, bytearray)) and len(v) >= 1:
+        return chr(int(v[0]))
+    return chr(int(v))
+
+
+def _require_rules() -> Any:
+    if rules is None:
+        raise RuntimeError(
+            "hexothello_rules is not available. Build it with `pip install -e cnn_client`."
+        )
+    return rules
+
+
+def _board_numpy(pos: Any) -> np.ndarray:
+    r = _require_rules()
+    return r.board_numpy(pos).astype(np.int8, copy=False)
+
+
+def _empty_count(pos: Any) -> int:
+    r = _require_rules()
+    b = _board_numpy(pos)
+    return int(np.sum(b == int(getattr(r, "EMPTY", 2))))
+
+
+def _playable_count_from_init() -> int:
+    r = _require_rules()
+    pos0 = r.init_position()
+    b = _board_numpy(pos0)
+    oob = int(getattr(r, "OUT_OF_BOUND", 4))
+    return int(np.sum(b != oob))
+
+
+def _is_terminal(pos: Any) -> bool:
+    r = _require_rules()
+    turn = _color_to_int(pos.turn)
+    other = 1 - turn
+    return (not bool(r.can_move(pos, _color_to_cchar(turn)))) and (
+        not bool(r.can_move(pos, _color_to_cchar(other)))
+    )
+
+
+def _terminal_diff(pos: Any, perspective_color: int) -> int:
+    # pos.score is (white_score, black_score)
+    w, b = pos.score
+    if int(perspective_color) == WHITE:
+        return int(w) - int(b)
+    return int(b) - int(w)
+
+
+@dataclass(frozen=True)
+class SolveResult:
+    value_diff: int
+    best_action: int
+
+
+class EndgameSolver:
+    """Exact negamax solver to terminal (with pass/null move).
+
+    Designed for the last N moves, where empty tiles are small.
+    """
+
+    def __init__(self):
+        self._r = _require_rules()
+        self._cache: Dict[bytes, SolveResult] = {}
+
+    def _key(self, pos: Any) -> bytes:
+        b = self._r.board_numpy(pos)
+        # key = board bytes + turn
+        return b.tobytes() + bytes([_color_to_int(pos.turn) & 0xFF])
+
+    def solve(self, pos: Any) -> SolveResult:
+        key = self._key(pos)
+        cached = self._cache.get(key)
+        if cached is not None:
+            return cached
+
+        turn = _color_to_int(pos.turn)
+        other = 1 - turn
+
+        legal = self._r.legal_moves(pos, _color_to_cchar(turn))
+        if len(legal) == 0:
+            if not bool(self._r.can_move(pos, _color_to_cchar(other))):
+                res = SolveResult(value_diff=_terminal_diff(pos, turn), best_action=ACTIONS - 1)
+                self._cache[key] = res
+                return res
+
+            # Pass turn (null move). In negamax, value flips sign.
+            next_pos = self._r.apply_null_move(pos)
+            child = self.solve(next_pos)
+            res = SolveResult(value_diff=-child.value_diff, best_action=ACTIONS - 1)
+            self._cache[key] = res
+            return res
+
+        best_val = -10**9
+        best_action = ACTIONS - 1
+        for (r0, c0) in legal:
+            next_pos = self._r.apply_move(pos, int(r0), int(c0), _color_to_cchar(turn))
+            child = self.solve(next_pos)
+            val = -child.value_diff
+            if val > best_val:
+                best_val = val
+                best_action = action_index(int(r0), int(c0))
+
+        res = SolveResult(value_diff=int(best_val), best_action=int(best_action))
+        self._cache[key] = res
+        return res
+
+
+def _heuristic_move(pos: Any, rng: np.random.Generator, epsilon: float) -> Optional[Tuple[int, int]]:
+    """Cheap heuristic with some randomness.
+
+    Returns None when no move is available (caller should apply null move).
+    """
+
+    r = _require_rules()
+    turn = _color_to_int(pos.turn)
+    legal = r.legal_moves(pos, _color_to_cchar(turn))
+    if len(legal) == 0:
+        return None
+
+    # Epsilon-greedy: explore for dataset variety.
+    if rng.random() < float(epsilon):
+        rr, cc = legal[int(rng.integers(0, len(legal)))]
+        return (int(rr), int(cc))
+
+    # Score by immediate material diff after move + small random tie-break noise.
+    best = None
+    best_score = -10**18
+    for (rr, cc) in legal:
+        next_pos = r.apply_move(pos, int(rr), int(cc), _color_to_cchar(turn))
+        diff = _terminal_diff(next_pos, turn)  # not terminal, but material proxy
+        score = int(diff) * 100 + int(rng.integers(0, 10))
+        if score > best_score:
+            best_score = score
+            best = (int(rr), int(cc))
+
+    return best
+
+
+def _policy_one_hot(action: int) -> np.ndarray:
+    p = np.zeros((ACTIONS,), dtype=np.float32)
+    p[int(action)] = 1.0
+    return p
+
+
+def _write_npz_gz(path: Path, arrays: Dict[str, np.ndarray]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    buf = io.BytesIO()
+    np.savez_compressed(buf, **arrays)
+    data = buf.getvalue()
+    with gzip.open(path, "wb", compresslevel=6) as f:
+        f.write(data)
+
+
+def load_npz_gz(path: Path) -> Dict[str, np.ndarray]:
+    """Load a `.npz.gz` produced by this generator."""
+    with gzip.open(path, "rb") as f:
+        raw = f.read()
+    with np.load(io.BytesIO(raw), allow_pickle=False) as z:
+        return {k: z[k] for k in z.files}
+
+
+def generate_endgame_dataset(
+    out_dir: Path,
+    games: int,
+    endgame_empties: int = 10,
+    heuristic_epsilon: float = 0.25,
+    seed: int = 0,
+    shard_games: int = 100,
+) -> List[Path]:
+    """Generate dataset files and return written paths."""
+
+    r = _require_rules()
+    playable = _playable_count_from_init()
+    rng = np.random.default_rng(int(seed))
+
+    solver = EndgameSolver()
+    written: List[Path] = []
+
+    white_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
+    black_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
+
+    def flush(shard_idx: int) -> None:
+        nonlocal written
+
+        def pack(acc: Dict[str, List[np.ndarray]]) -> Optional[Dict[str, np.ndarray]]:
+            if len(acc["turn"]) == 0:
+                return None
+            return {
+                "x": np.stack(acc["x"], axis=0).astype(np.float32, copy=False),
+                "board": np.stack(acc["board"], axis=0).astype(np.int8, copy=False),
+                "turn": np.asarray(acc["turn"], dtype=np.int8),
+                "policy": np.stack(acc["policy"], axis=0).astype(np.float32, copy=False),
+                "value": np.asarray(acc["value"], dtype=np.float32),
+            }
+
+        white = pack(white_acc)
+        black = pack(black_acc)
+
+        if white is not None:
+            p = out_dir / f"endgame_white_s{shard_idx:04d}.npz.gz"
+            _write_npz_gz(p, white)
+            written.append(p)
+        if black is not None:
+            p = out_dir / f"endgame_black_s{shard_idx:04d}.npz.gz"
+            _write_npz_gz(p, black)
+            written.append(p)
+
+        for acc in (white_acc, black_acc):
+            for k in acc.keys():
+                acc[k].clear()
+
+    shard_idx = 0
+    game_iter = range(int(games))
+    if _TQDM is not None:
+        game_iter = _TQDM(game_iter, desc="self-play", unit="game")
+
+    for g in game_iter:
+        pos = r.init_position()
+
+        # Play a full game.
+        while not _is_terminal(pos):
+            empties = _empty_count(pos)
+            turn = _color_to_int(pos.turn)
+
+            if empties <= int(endgame_empties):
+                solved = solver.solve(pos)
+
+                x = encode_position(pos, turn)
+                board = _board_numpy(pos)
+                policy = _policy_one_hot(solved.best_action)
+                value = float(solved.value_diff) / float(playable)
+
+                acc = white_acc if turn == WHITE else black_acc
+                acc["x"].append(x)
+                acc["board"].append(board)
+                acc["turn"].append(np.int8(turn))
+                acc["policy"].append(policy)
+                acc["value"].append(np.float32(value))
+
+                # Apply chosen optimal move.
+                if solved.best_action == ACTIONS - 1:
+                    pos = r.apply_null_move(pos)
+                else:
+                    rr = solved.best_action // W
+                    cc = solved.best_action % W
+                    pos = r.apply_move(pos, int(rr), int(cc), _color_to_cchar(turn))
+            else:
+                m = _heuristic_move(pos, rng=rng, epsilon=heuristic_epsilon)
+                if m is None:
+                    pos = r.apply_null_move(pos)
+                else:
+                    rr, cc = m
+                    pos = r.apply_move(pos, rr, cc, _color_to_cchar(turn))
+
+        if _TQDM is None and (g + 1) % 25 == 0:
+            print(f"Played {g + 1}/{games} games...")
+
+        if (g + 1) % int(shard_games) == 0:
+            flush(shard_idx)
+            shard_idx += 1
+
+    # Final flush.
+    flush(shard_idx)
+    return written
+
+
+def _build_arg_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="Generate HexThello endgame-optimal dataset (.npz.gz)")
+    p.add_argument("--out", type=Path, default=Path("dataset"), help="Output directory")
+    p.add_argument("--games", type=int, default=1000, help="Number of full games to self-play")
+    p.add_argument("--endgame-empties", type=int, default=10, help="Switch to exact minimax at <=N empties")
+    p.add_argument("--epsilon", type=float, default=0.25, help="Heuristic epsilon-greedy exploration")
+    p.add_argument("--seed", type=int, default=0, help="RNG seed")
+    p.add_argument("--shard-games", type=int, default=100, help="Games per shard flush")
+    return p
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = _build_arg_parser().parse_args(argv)
+    paths = generate_endgame_dataset(
+        out_dir=args.out,
+        games=args.games,
+        endgame_empties=args.endgame_empties,
+        heuristic_epsilon=args.epsilon,
+        seed=args.seed,
+        shard_games=args.shard_games,
+    )
+    print(f"Wrote {len(paths)} shard files into {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
