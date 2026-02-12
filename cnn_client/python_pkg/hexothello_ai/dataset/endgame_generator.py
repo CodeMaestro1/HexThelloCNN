@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import gzip
 import io
 from dataclasses import dataclass
@@ -102,9 +103,10 @@ class EndgameSolver:
     Designed for the last N moves, where empty tiles are small.
     """
 
-    def __init__(self):
+    def __init__(self, max_cache_entries: int = 200_000):
         self._r = _require_rules()
-        self._cache: Dict[bytes, SolveResult] = {}
+        self._max_cache_entries = int(max_cache_entries)
+        self._cache: "collections.OrderedDict[bytes, SolveResult]" = collections.OrderedDict()
 
     def _key(self, pos: Any) -> bytes:
         b = self._r.board_numpy(pos)
@@ -115,6 +117,8 @@ class EndgameSolver:
         key = self._key(pos)
         cached = self._cache.get(key)
         if cached is not None:
+            # LRU refresh
+            self._cache.move_to_end(key)
             return cached
 
         turn = _color_to_int(pos.turn)
@@ -125,6 +129,10 @@ class EndgameSolver:
             if not bool(self._r.can_move(pos, _color_to_cchar(other))):
                 res = SolveResult(value_diff=_terminal_diff(pos, turn), best_action=ACTIONS - 1)
                 self._cache[key] = res
+                self._cache.move_to_end(key)
+                if self._max_cache_entries > 0:
+                    while len(self._cache) > self._max_cache_entries:
+                        self._cache.popitem(last=False)
                 return res
 
             # Pass turn (null move). In negamax, value flips sign.
@@ -132,6 +140,10 @@ class EndgameSolver:
             child = self.solve(next_pos)
             res = SolveResult(value_diff=-child.value_diff, best_action=ACTIONS - 1)
             self._cache[key] = res
+            self._cache.move_to_end(key)
+            if self._max_cache_entries > 0:
+                while len(self._cache) > self._max_cache_entries:
+                    self._cache.popitem(last=False)
             return res
 
         best_val = -10**9
@@ -146,6 +158,10 @@ class EndgameSolver:
 
         res = SolveResult(value_diff=int(best_val), best_action=int(best_action))
         self._cache[key] = res
+        self._cache.move_to_end(key)
+        if self._max_cache_entries > 0:
+            while len(self._cache) > self._max_cache_entries:
+                self._cache.popitem(last=False)
         return res
 
 
@@ -210,6 +226,7 @@ def generate_endgame_dataset(
     heuristic_epsilon: float = 0.25,
     seed: int = 0,
     shard_games: int = 100,
+    solver_cache: int = 200_000,
 ) -> List[Path]:
     """Generate dataset files and return written paths."""
 
@@ -217,7 +234,7 @@ def generate_endgame_dataset(
     playable = _playable_count_from_init()
     rng = np.random.default_rng(int(seed))
 
-    solver = EndgameSolver()
+    solver = EndgameSolver(max_cache_entries=int(solver_cache))
     written: List[Path] = []
 
     white_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
@@ -316,6 +333,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--epsilon", type=float, default=0.25, help="Heuristic epsilon-greedy exploration")
     p.add_argument("--seed", type=int, default=0, help="RNG seed")
     p.add_argument("--shard-games", type=int, default=100, help="Games per shard flush")
+    p.add_argument(
+        "--solver-cache",
+        type=int,
+        default=200_000,
+        help="Max entries in the exact endgame solver cache (0 disables bounding)",
+    )
     return p
 
 
@@ -328,6 +351,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         heuristic_epsilon=args.epsilon,
         seed=args.seed,
         shard_games=args.shard_games,
+        solver_cache=args.solver_cache,
     )
     print(f"Wrote {len(paths)} shard files into {args.out}")
     return 0
