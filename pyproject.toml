@@ -12,7 +12,10 @@ url = "https://download.pytorch.org/whl/cpu"
 priority = "explicit"
 
 [tool.poetry.dependencies]
-python = ">=3.10,<3.14"
+# Note: `hexothello_rules` is a compiled extension and requires matching Python
+# development headers (Python.h). Python 3.12 is widely available on current
+# Ubuntu/Debian images, while 3.13 headers are often missing.
+python = ">=3.10,<3.13"
 
 # Base deps needed to build/run the rules bridge + dataset tooling.
 numpy = ">=1.23"
