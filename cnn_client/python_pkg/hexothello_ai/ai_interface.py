@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -30,6 +31,37 @@ def _load_model_class():
         ) from e
 
 
+def _maybe_load_checkpoint(model: Any) -> None:
+    """Load a trained model checkpoint if configured.
+
+    Priority:
+    1) env HEXOTHELLO_MODEL_PATH
+    2) repo-local default models/hexcnn_endgame.pt (if exists)
+    """
+
+    import os
+
+    model_path = os.environ.get("HEXOTHELLO_MODEL_PATH")
+    if model_path is None:
+        default = Path("models/hexcnn_endgame.pt")
+        if default.exists():
+            model_path = str(default)
+
+    if not model_path:
+        return
+
+    try:
+        import torch
+
+        ckpt = torch.load(model_path, map_location="cpu")
+        state = ckpt.get("state_dict", ckpt)
+        model.load_state_dict(state, strict=True)
+        model.eval()
+        print(f"[hexothello_ai] loaded model checkpoint: {model_path}")
+    except Exception as e:
+        raise RuntimeError(f"Failed to load model checkpoint from {model_path}: {e}")
+
+
 @dataclass(frozen=True)
 class InferenceResult:
     action: int
@@ -48,6 +80,7 @@ class AIEngine:
         ModelCls = _load_model_class()
         self.model = model or ModelCls()
         self.model.eval()
+        _maybe_load_checkpoint(self.model)
 
     def rank_actions(self, pos: Any, color: int) -> InferenceResult:
         if rules is None:
