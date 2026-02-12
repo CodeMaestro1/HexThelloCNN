@@ -95,7 +95,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
     from torch.utils.data import DataLoader, Subset
 
-    from ..dataset.torch_dataset import StreamingEndgameDataset
+    from ..dataset.torch_dataset import StreamingEndgameDataset, collate_samples
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
 
     args = _build_arg_parser().parse_args(argv)
@@ -125,6 +125,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         shuffle=True,
         num_workers=0,
         pin_memory=torch.cuda.is_available(),
+        collate_fn=collate_samples,
     )
     val_loader = DataLoader(
         Subset(ds, val_idx),
@@ -132,6 +133,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         shuffle=False,
         num_workers=0,
         pin_memory=torch.cuda.is_available(),
+        collate_fn=collate_samples,
     )
 
     model = HexPolicyValueNet(ModelConfig()).to(device)

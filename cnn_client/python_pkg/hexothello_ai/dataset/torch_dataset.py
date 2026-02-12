@@ -28,6 +28,31 @@ class Sample:
     turn: Optional["torch.Tensor"] = None
 
 
+def collate_samples(batch: Sequence[Sample]) -> Sample:
+    """Collate a list of `Sample` into a single batched `Sample`.
+
+    PyTorch's default collate doesn't know how to handle custom dataclasses.
+    """
+
+    if not _TORCH_AVAILABLE:  # pragma: no cover
+        raise RuntimeError("PyTorch is not installed")
+    if len(batch) == 0:
+        raise ValueError("empty batch")
+
+    x = torch.stack([s.x for s in batch], dim=0)
+    policy = torch.stack([s.policy for s in batch], dim=0)
+    value = torch.stack([s.value for s in batch], dim=0)
+
+    board = None
+    turn = None
+    if all(s.board is not None for s in batch):
+        board = torch.stack([s.board for s in batch], dim=0)  # type: ignore[arg-type]
+    if all(s.turn is not None for s in batch):
+        turn = torch.stack([s.turn for s in batch], dim=0)  # type: ignore[arg-type]
+
+    return Sample(x=x, policy=policy, value=value, board=board, turn=turn)
+
+
 def _default_shard_glob(shard_dir: Path) -> List[Path]:
     return sorted(shard_dir.glob("endgame_*.npz.gz"))
 
