@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import gzip
 import io
 from dataclasses import dataclass
@@ -103,7 +104,7 @@ class EndgameSolver:
     Designed for the last N moves, where empty tiles are small.
     """
 
-    def __init__(self, max_cache_entries: int = 200_000):
+    def __init__(self, max_cache_entries: int = 50_000):
         self._r = _require_rules()
         self._max_cache_entries = int(max_cache_entries)
         self._cache: "collections.OrderedDict[bytes, SolveResult]" = collections.OrderedDict()
@@ -219,6 +220,48 @@ def load_npz_gz(path: Path) -> Dict[str, np.ndarray]:
         return {k: z[k] for k in z.files}
 
 
+def _parse_shard_index(name: str) -> Optional[int]:
+    # Expected: endgame_white_s0000.npz.gz or endgame_black_s0000.npz.gz
+    if not (name.startswith("endgame_") and name.endswith(".npz.gz")):
+        return None
+    try:
+        mid = name.split("_s", 1)[1]
+        num = mid.split(".", 1)[0]
+        return int(num)
+    except Exception:
+        return None
+
+
+def _next_shard_index(out_dir: Path) -> int:
+    max_i = -1
+    for p in out_dir.glob("endgame_*_s*.npz.gz"):
+        i = _parse_shard_index(p.name)
+        if i is not None:
+            max_i = max(max_i, i)
+    return max_i + 1
+
+
+def _resume_state_path(out_dir: Path) -> Path:
+    return out_dir / "endgame_resume_state.json"
+
+
+def _load_resume_state(out_dir: Path) -> Optional[Dict[str, Any]]:
+    p = _resume_state_path(out_dir)
+    if not p.exists():
+        return None
+    with p.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _atomic_write_json(path: Path, obj: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, sort_keys=True)
+        f.write("\n")
+    tmp.replace(path)
+
+
 def generate_endgame_dataset(
     out_dir: Path,
     games: int,
@@ -226,7 +269,8 @@ def generate_endgame_dataset(
     heuristic_epsilon: float = 0.25,
     seed: int = 0,
     shard_games: int = 100,
-    solver_cache: int = 200_000,
+    solver_cache: int = 50_000,
+    resume: bool = False,
 ) -> List[Path]:
     """Generate dataset files and return written paths."""
 
@@ -270,8 +314,37 @@ def generate_endgame_dataset(
             for k in acc.keys():
                 acc[k].clear()
 
+    # ---- Resume support ----
+    start_game = 0
     shard_idx = 0
-    game_iter = range(int(games))
+    if bool(resume):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        state = _load_resume_state(out_dir)
+        if state is not None:
+            try:
+                start_game = int(state.get("games_done", 0))
+                shard_idx = int(state.get("shard_idx_next", _next_shard_index(out_dir)))
+                # Prefer a fresh RNG but allow restoring state if present.
+                rng_state = state.get("rng_state")
+                if isinstance(rng_state, dict):
+                    try:
+                        rng = np.random.default_rng()
+                        rng.bit_generator.state = rng_state
+                    except Exception:
+                        rng = np.random.default_rng(int(seed) + int(start_game))
+                else:
+                    rng = np.random.default_rng(int(seed) + int(start_game))
+            except Exception:
+                start_game = 0
+                shard_idx = _next_shard_index(out_dir)
+                rng = np.random.default_rng(int(seed))
+        else:
+            # No state file: infer next shard index from filenames.
+            shard_idx = _next_shard_index(out_dir)
+            start_game = int(shard_idx) * int(shard_games)
+            rng = np.random.default_rng(int(seed) + int(start_game))
+
+    game_iter = range(int(start_game), int(games))
     if _TQDM is not None:
         game_iter = _TQDM(game_iter, desc="self-play", unit="game")
 
@@ -320,8 +393,35 @@ def generate_endgame_dataset(
             flush(shard_idx)
             shard_idx += 1
 
+            # Persist resume state only after data is safely written.
+            if bool(resume):
+                st = {
+                    "games_done": int(g + 1),
+                    "shard_idx_next": int(shard_idx),
+                    "seed": int(seed),
+                    "endgame_empties": int(endgame_empties),
+                    "heuristic_epsilon": float(heuristic_epsilon),
+                    "shard_games": int(shard_games),
+                    "solver_cache": int(solver_cache),
+                    "rng_state": rng.bit_generator.state,
+                }
+                _atomic_write_json(_resume_state_path(out_dir), st)
+
     # Final flush.
     flush(shard_idx)
+    if bool(resume):
+        # Note: final flush may be partial; still safe to mark all requested games done.
+        st = {
+            "games_done": int(games),
+            "shard_idx_next": int(shard_idx + 1),
+            "seed": int(seed),
+            "endgame_empties": int(endgame_empties),
+            "heuristic_epsilon": float(heuristic_epsilon),
+            "shard_games": int(shard_games),
+            "solver_cache": int(solver_cache),
+            "rng_state": rng.bit_generator.state,
+        }
+        _atomic_write_json(_resume_state_path(out_dir), st)
     return written
 
 
@@ -336,8 +436,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--solver-cache",
         type=int,
-        default=200_000,
+        default=50_000,
         help="Max entries in the exact endgame solver cache (0 disables bounding)",
+    )
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume into an existing output directory without overwriting existing shards",
     )
     return p
 
@@ -352,6 +457,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         seed=args.seed,
         shard_games=args.shard_games,
         solver_cache=args.solver_cache,
+        resume=args.resume,
     )
     print(f"Wrote {len(paths)} shard files into {args.out}")
     return 0
