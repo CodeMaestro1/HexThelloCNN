@@ -95,7 +95,7 @@ def _terminal_diff(pos: Any, perspective_color: int) -> int:
 @dataclass(frozen=True)
 class SolveResult:
     value_diff: int
-    best_action: int
+    best_actions: Tuple[int, ...]
 
 
 class EndgameSolver:
@@ -128,7 +128,7 @@ class EndgameSolver:
         legal = self._r.legal_moves(pos, _color_to_cchar(turn))
         if len(legal) == 0:
             if not bool(self._r.can_move(pos, _color_to_cchar(other))):
-                res = SolveResult(value_diff=_terminal_diff(pos, turn), best_action=ACTIONS - 1)
+                res = SolveResult(value_diff=_terminal_diff(pos, turn), best_actions=(ACTIONS - 1,))
                 self._cache[key] = res
                 self._cache.move_to_end(key)
                 if self._max_cache_entries > 0:
@@ -139,7 +139,7 @@ class EndgameSolver:
             # Pass turn (null move). In negamax, value flips sign.
             next_pos = self._r.apply_null_move(pos)
             child = self.solve(next_pos)
-            res = SolveResult(value_diff=-child.value_diff, best_action=ACTIONS - 1)
+            res = SolveResult(value_diff=-child.value_diff, best_actions=(ACTIONS - 1,))
             self._cache[key] = res
             self._cache.move_to_end(key)
             if self._max_cache_entries > 0:
@@ -148,16 +148,20 @@ class EndgameSolver:
             return res
 
         best_val = -10**9
-        best_action = ACTIONS - 1
+        best_actions: List[int] = []
         for (r0, c0) in legal:
             next_pos = self._r.apply_move(pos, int(r0), int(c0), _color_to_cchar(turn))
             child = self.solve(next_pos)
             val = -child.value_diff
             if val > best_val:
                 best_val = val
-                best_action = action_index(int(r0), int(c0))
+                best_actions = [action_index(int(r0), int(c0))]
+            elif val == best_val:
+                best_actions.append(action_index(int(r0), int(c0)))
 
-        res = SolveResult(value_diff=int(best_val), best_action=int(best_action))
+        if len(best_actions) == 0:
+            best_actions = [ACTIONS - 1]
+        res = SolveResult(value_diff=int(best_val), best_actions=tuple(int(a) for a in best_actions))
         self._cache[key] = res
         self._cache.move_to_end(key)
         if self._max_cache_entries > 0:
@@ -200,6 +204,17 @@ def _heuristic_move(pos: Any, rng: np.random.Generator, epsilon: float) -> Optio
 def _policy_one_hot(action: int) -> np.ndarray:
     p = np.zeros((ACTIONS,), dtype=np.float32)
     p[int(action)] = 1.0
+    return p
+
+
+def _policy_soft(actions: Iterable[int]) -> np.ndarray:
+    a = [int(x) for x in actions]
+    if len(a) == 0:
+        return _policy_one_hot(ACTIONS - 1)
+    p = np.zeros((ACTIONS,), dtype=np.float32)
+    w = 1.0 / float(len(a))
+    for x in a:
+        p[x] += w
     return p
 
 
@@ -361,7 +376,7 @@ def generate_endgame_dataset(
 
                 x = encode_position(pos, turn)
                 board = _board_numpy(pos)
-                policy = _policy_one_hot(solved.best_action)
+                policy = _policy_soft(solved.best_actions)
                 value = float(solved.value_diff) / float(playable)
 
                 acc = white_acc if turn == WHITE else black_acc
@@ -372,11 +387,12 @@ def generate_endgame_dataset(
                 acc["value"].append(np.float32(value))
 
                 # Apply chosen optimal move.
-                if solved.best_action == ACTIONS - 1:
+                chosen = int(solved.best_actions[int(rng.integers(0, len(solved.best_actions)))])
+                if chosen == ACTIONS - 1:
                     pos = r.apply_null_move(pos)
                 else:
-                    rr = solved.best_action // W
-                    cc = solved.best_action % W
+                    rr = chosen // W
+                    cc = chosen % W
                     pos = r.apply_move(pos, int(rr), int(cc), _color_to_cchar(turn))
             else:
                 m = _heuristic_move(pos, rng=rng, epsilon=heuristic_epsilon)

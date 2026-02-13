@@ -161,13 +161,15 @@ def main(argv: Optional[list[str]] = None) -> int:
             policy = batch.policy.to(device)
             value = batch.value.to(device)
 
+            # policy is a (possibly soft) distribution over optimal moves
             y_true = policy.argmax(dim=1)
 
             opt.zero_grad(set_to_none=True)
             logits, v = model(x)
             v = v.squeeze(1)
 
-            loss_policy = torch.nn.functional.cross_entropy(logits, y_true)
+            logp = torch.nn.functional.log_softmax(logits, dim=1)
+            loss_policy = -(policy * logp).sum(dim=1).mean()
             loss_value = torch.nn.functional.mse_loss(v, value)
             loss = loss_policy + float(args.value_weight) * loss_value
 
@@ -207,7 +209,8 @@ def main(argv: Optional[list[str]] = None) -> int:
                 logits, v = model(x)
                 v = v.squeeze(1)
 
-                loss_policy = torch.nn.functional.cross_entropy(logits, y_true)
+                logp = torch.nn.functional.log_softmax(logits, dim=1)
+                loss_policy = -(policy * logp).sum(dim=1).mean()
                 loss_value = torch.nn.functional.mse_loss(v, value)
                 loss = loss_policy + float(args.value_weight) * loss_value
 
@@ -218,6 +221,8 @@ def main(argv: Optional[list[str]] = None) -> int:
                     val_iter.set_postfix(loss=f"{loss.item():.3f}")
 
                 y_pred = logits.argmax(dim=1)
+                # Counts a prediction as correct if it matches any optimal move.
+                optimal_top1 = (policy.gather(1, y_pred.unsqueeze(1)).squeeze(1) > 0).float().mean()
                 y_true_all.append(y_true.detach().cpu().numpy())
                 y_pred_all.append(y_pred.detach().cpu().numpy())
 
@@ -233,6 +238,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             f"train_loss={train_loss:.4f} val_loss={val_loss:.4f} | "
             f"acc={acc:.4f} w_precision={w_prec:.4f} w_f1={w_f1:.4f}"
         )
+
+        # NOTE: optimal_top1 is computed per-batch; report the last batch value as a quick signal.
+        # If you want, we can aggregate it over all validation batches.
+        try:
+            print(f"val_optimal_top1(last_batch)={float(optimal_top1.item()):.4f}")
+        except Exception:
+            pass
 
         # Save best by val accuracy.
         if acc > best_val_acc:
