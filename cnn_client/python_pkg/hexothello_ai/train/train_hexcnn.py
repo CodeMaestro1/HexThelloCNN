@@ -140,6 +140,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     opt = torch.optim.Adam(model.parameters(), lr=float(args.lr))
 
     best_val_acc = -1.0
+    best_val_optimal_top1 = -1.0
     args.save_path.parent.mkdir(parents=True, exist_ok=True)
 
     for epoch in range(1, int(args.epochs) + 1):
@@ -188,6 +189,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         model.eval()
         y_true_all = []
         y_pred_all = []
+        optimal_hits = 0.0
+        optimal_total = 0.0
         val_loss = 0.0
         val_steps = 0
         with torch.no_grad():
@@ -222,11 +225,14 @@ def main(argv: Optional[list[str]] = None) -> int:
 
                 y_pred = logits.argmax(dim=1)
                 # Counts a prediction as correct if it matches any optimal move.
-                optimal_top1 = (policy.gather(1, y_pred.unsqueeze(1)).squeeze(1) > 0).float().mean()
+                optimal_mask = (policy.gather(1, y_pred.unsqueeze(1)).squeeze(1) > 0)
+                optimal_hits += float(optimal_mask.float().sum().item())
+                optimal_total += float(optimal_mask.numel())
                 y_true_all.append(y_true.detach().cpu().numpy())
                 y_pred_all.append(y_pred.detach().cpu().numpy())
 
         val_loss /= max(1, val_steps)
+        val_optimal_top1 = (optimal_hits / optimal_total) if optimal_total > 0 else 0.0
         y_true_np = np.concatenate(y_true_all, axis=0) if y_true_all else np.zeros((0,), dtype=np.int64)
         y_pred_np = np.concatenate(y_pred_all, axis=0) if y_pred_all else np.zeros((0,), dtype=np.int64)
 
@@ -238,26 +244,26 @@ def main(argv: Optional[list[str]] = None) -> int:
             f"train_loss={train_loss:.4f} val_loss={val_loss:.4f} | "
             f"acc={acc:.4f} w_precision={w_prec:.4f} w_f1={w_f1:.4f}"
         )
+        print(f"val_optimal_top1={val_optimal_top1:.4f}")
 
-        # NOTE: optimal_top1 is computed per-batch; report the last batch value as a quick signal.
-        # If you want, we can aggregate it over all validation batches.
-        try:
-            print(f"val_optimal_top1(last_batch)={float(optimal_top1.item()):.4f}")
-        except Exception:
-            pass
-
-        # Save best by val accuracy.
-        if acc > best_val_acc:
+        # Save best by val_optimal_top1 (better metric when policy labels are soft).
+        if val_optimal_top1 > best_val_optimal_top1:
+            best_val_optimal_top1 = val_optimal_top1
             best_val_acc = acc
             ckpt = {
                 "state_dict": model.state_dict(),
                 "cfg": asdict(model.cfg),
-                "metrics": {"val_acc": acc, "val_weighted_precision": w_prec, "val_weighted_f1": w_f1},
+                "metrics": {
+                    "val_acc": acc,
+                    "val_optimal_top1": val_optimal_top1,
+                    "val_weighted_precision": w_prec,
+                    "val_weighted_f1": w_f1,
+                },
             }
             torch.save(ckpt, args.save_path)
-            print(f"saved: {args.save_path} (val_acc={acc:.4f})")
+            print(f"saved: {args.save_path} (val_optimal_top1={val_optimal_top1:.4f})")
 
-    print(f"done. best_val_acc={best_val_acc:.4f}")
+    print(f"done. best_val_optimal_top1={best_val_optimal_top1:.4f} (best_val_acc={best_val_acc:.4f})")
     print("Tip: set env HEXOTHELLO_MODEL_PATH to this checkpoint for inference.")
     return 0
 
