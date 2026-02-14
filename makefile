@@ -33,7 +33,7 @@ server: server.c board comm gameServer global.h
 	gcc -o server server.c board.o comm.o gameServer.o -O3 -Wall
 
 cnnClient: cnn_client/cnnClient.cpp board comm global.h
-	$(CXX) -o cnnClient cnn_client/cnnClient.cpp board.o comm.o $(CXXFLAGS) $(PYBIND11_INCLUDES) $(PY_INCLUDES) $(PY_LDFLAGS)
+	$(CXX) -o cnnClient cnn_client/cnnClient.cpp board.o comm.o $(CXXFLAGS) -I. $(PYBIND11_INCLUDES) $(PY_INCLUDES) $(PY_LDFLAGS)
 
 comm: comm.c comm.h global.h board move.h
 	gcc -c comm.c -O3 -Wall

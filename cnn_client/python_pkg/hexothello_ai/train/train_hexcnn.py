@@ -68,6 +68,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--epochs", type=int, default=5)
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--weight-decay", type=float, default=1e-4)
+    p.add_argument("--scheduler", type=str, default="none", help="none|cosine")
+    p.add_argument("--lr-min", type=float, default=1e-5)
     p.add_argument("--val-split", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", type=str, default="auto", help="auto|cpu|cuda")
@@ -79,6 +82,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--cache-shards", type=int, default=1)
     p.add_argument("--value-weight", type=float, default=1.0)
+
+    # Model config
+    p.add_argument("--channels", type=int, default=64)
+    p.add_argument("--blocks", type=int, default=6)
+    p.add_argument("--norm", type=str, default="none", help="none|batch|group")
+    p.add_argument("--dropout", type=float, default=0.0)
     return p
 
 
@@ -136,8 +145,24 @@ def main(argv: Optional[list[str]] = None) -> int:
         collate_fn=collate_samples,
     )
 
-    model = HexPolicyValueNet(ModelConfig()).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=float(args.lr))
+    cfg = ModelConfig(
+        channels=int(args.channels),
+        blocks=int(args.blocks),
+        norm=str(args.norm),
+        dropout=float(args.dropout),
+    )
+    model = HexPolicyValueNet(cfg).to(device)
+    opt = torch.optim.Adam(
+        model.parameters(),
+        lr=float(args.lr),
+        weight_decay=float(args.weight_decay),
+    )
+
+    scheduler = None
+    if str(args.scheduler).lower().strip() == "cosine":
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            opt, T_max=int(args.epochs), eta_min=float(args.lr_min)
+        )
 
     best_val_acc = -1.0
     best_val_optimal_top1 = -1.0
@@ -245,6 +270,11 @@ def main(argv: Optional[list[str]] = None) -> int:
             f"acc={acc:.4f} w_precision={w_prec:.4f} w_f1={w_f1:.4f}"
         )
         print(f"val_optimal_top1={val_optimal_top1:.4f}")
+        if scheduler is not None:
+            # Step per-epoch (after validation).
+            scheduler.step()
+            lr_now = float(opt.param_groups[0]["lr"])
+            print(f"lr={lr_now:.6g}")
 
         # Save best by val_optimal_top1 (better metric when policy labels are soft).
         if val_optimal_top1 > best_val_optimal_top1:

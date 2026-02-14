@@ -6,14 +6,18 @@
 // This file is intentionally not wired into the existing makefile yet.
 // Build requirements (typical): Python dev headers + pybind11 + numpy.
 
+extern "C"
+{
 #include "comm.h"
 #include "board.h"
 #include "global.h"
 #include "move.h"
+}
 
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string>
 
 // NOTE: existing client.c uses getopt/unistd; this scaffold keeps it minimal.
 
@@ -102,6 +106,16 @@ int main(int argc, char **argv)
     // ---- Python init ----
     py::scoped_interpreter guard{};
     py::module_ sys = py::module_::import("sys");
+    // If launched from a virtualenv (e.g. `poetry run ./cnnClient`), ensure
+    // the venv site-packages is on sys.path so we can import torch.
+    if (const char *venv = std::getenv("VIRTUAL_ENV"))
+    {
+        py::object vinfo = sys.attr("version_info");
+        int major = vinfo.attr("major").cast<int>();
+        int minor = vinfo.attr("minor").cast<int>();
+        std::string site = std::string(venv) + "/lib/python" + std::to_string(major) + "." + std::to_string(minor) + "/site-packages";
+        sys.attr("path").attr("insert")(0, site);
+    }
     // Ensure repo-local python package is importable when launched from repo root.
     sys.attr("path").attr("insert")(0, "cnn_client/python_pkg");
 

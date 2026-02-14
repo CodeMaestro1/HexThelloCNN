@@ -19,6 +19,19 @@ from .encoding.board_encoder import (
     legal_mask_from_rules,
 )
 
+
+def _find_checkpoint_path() -> Optional[str]:
+    import os
+
+    model_path = os.environ.get("HEXOTHELLO_MODEL_PATH")
+    if model_path:
+        return model_path
+
+    default = Path("models/hexcnn_endgame.pt")
+    if default.exists():
+        return str(default)
+    return None
+
 def _load_model_class():
     try:
         from .model.hex_cnn import HexPolicyValueNet  # type: ignore
@@ -31,33 +44,39 @@ def _load_model_class():
         ) from e
 
 
-def _maybe_load_checkpoint(model: Any) -> None:
-    """Load a trained model checkpoint if configured.
+def _load_model_instance(model: Optional[Any] = None) -> Any:
+    """Create a model instance, optionally loading from checkpoint.
 
-    Priority:
-    1) env HEXOTHELLO_MODEL_PATH
-    2) repo-local default models/hexcnn_endgame.pt (if exists)
+    If the checkpoint contains a saved `cfg`, we build the model with that config.
     """
 
-    import os
-
-    model_path = os.environ.get("HEXOTHELLO_MODEL_PATH")
-    if model_path is None:
-        default = Path("models/hexcnn_endgame.pt")
-        if default.exists():
-            model_path = str(default)
-
+    ModelCls = _load_model_class()
+    model_path = _find_checkpoint_path()
     if not model_path:
-        return
+        m = model or ModelCls()
+        m.eval()
+        return m
 
     try:
         import torch
 
         ckpt = torch.load(model_path, map_location="cpu")
-        state = ckpt.get("state_dict", ckpt)
-        model.load_state_dict(state, strict=True)
-        model.eval()
+        cfg = ckpt.get("cfg") if isinstance(ckpt, dict) else None
+        if model is None:
+            if isinstance(cfg, dict):
+                from .model.hex_cnn import ModelConfig  # type: ignore
+
+                m = ModelCls(ModelConfig(**cfg))
+            else:
+                m = ModelCls()
+        else:
+            m = model
+
+        state = ckpt.get("state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
+        m.load_state_dict(state, strict=True)
+        m.eval()
         print(f"[hexothello_ai] loaded model checkpoint: {model_path}")
+        return m
     except Exception as e:
         raise RuntimeError(f"Failed to load model checkpoint from {model_path}: {e}")
 
@@ -77,10 +96,7 @@ class AIEngine:
     """
 
     def __init__(self, model: Optional[HexPolicyValueNet] = None):
-        ModelCls = _load_model_class()
-        self.model = model or ModelCls()
-        self.model.eval()
-        _maybe_load_checkpoint(self.model)
+        self.model = _load_model_instance(model)
 
     def rank_actions(self, pos: Any, color: int) -> InferenceResult:
         if rules is None:

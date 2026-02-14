@@ -1,0 +1,174 @@
+HexThelloCNN – Run Instructions (CLI + GUI)
+=========================================
+
+This repo contains:
+- `server` / `client`: the classic C server + C player
+- `guiServer`: a GTK GUI server that can host Human/Random/External players
+- `cnnClient`: a C++ client that embeds Python and uses the trained CNN
+
+
+0) System prerequisites (Linux)
+------------------------------
+
+Common build tools:
+
+- Debian/Ubuntu:
+  - `sudo apt update`
+  - `sudo apt install -y build-essential`
+
+Python headers (needed for `cnnClient` build + `cnn_client` pybind module builds):
+
+- `sudo apt install -y python3.12-dev python3.12-venv`
+
+GUI (needed only for `guiServer`):
+
+- Debian/Ubuntu:
+  - `sudo apt install -y libgtk2.0-dev pkg-config`
+
+Poetry (if you use the Python/CNN parts):
+
+- Install Poetry (follow https://python-poetry.org/docs/)
+
+
+1) Build the C programs
+-----------------------
+
+From repo root:
+
+- Build classic server + classic client:
+  - `make server client`
+
+- Build GUI server:
+  - `make guiServer`
+
+- Build CNN client (embeds Python):
+  - `make cnnClient PYTHON=python3.12`
+
+Notes:
+- Default port is `6002` (see `DEFAULT_PORT` in `global.h`).
+- `cnnClient` must link against a Python that matches your environment.
+
+
+2) Run: CLI server + 2 terminal clients
+---------------------------------------
+
+Terminal A (server):
+
+- `./server -g 1`
+
+Options:
+- `-g N` number of games
+- `-s` swap colors after each game
+- `-p PORT` choose port (default 6002)
+
+Terminal B (player 1):
+
+- `./client`
+
+Terminal C (player 2):
+
+- `./client`
+
+If both clients connect successfully, the game will run to completion.
+
+
+3) Run: CLI server + CNN client
+-------------------------------
+
+3.1) Set up Python environment (Poetry)
+
+From repo root:
+
+- Create/install deps (CPU-only torch is in the `ml` group):
+  - `poetry install --with ml`
+
+- Install the rules bridge + Python package into the Poetry venv:
+  - `poetry run python -m pip install -e cnn_client`
+
+3.2) Ensure you have a trained model checkpoint
+
+Expected checkpoint path (default used by the AI code):
+- `models/hexcnn_endgame.pt`
+
+If you trained to a different file, you can point inference at it with:
+- `HEXOTHELLO_MODEL_PATH=/path/to/checkpoint.pt`
+
+3.3) Run server + clients
+
+Terminal A:
+
+- `./server -g 1`
+
+Terminal B (baseline client):
+
+- `./client`
+
+Terminal C (CNN client):
+
+- `HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
+
+Important:
+- Use `poetry run ./cnnClient` so the embedded Python process can import `torch`
+  and `hexothello_ai` from the Poetry environment.
+
+
+4) Run: GUI server (GTK)
+------------------------
+
+The GUI server is an *alternative server* that also accepts external players.
+It listens on the default port (6002) and shows a board UI.
+
+4.1) Start the GUI server
+
+- `./guiServer`
+
+4.2) Choose players inside the GUI
+
+The dropdowns include:
+- `Human` (play by clicking tiles)
+- `Random`
+- Any connected external clients (after they connect and send their name)
+
+4.3) Connect external players (optional)
+
+While `guiServer` is running, you can connect clients from terminals:
+
+- Classic C client:
+  - `./client`
+
+- CNN client (requires Poetry + model as in section 3):
+  - `HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
+
+Once a client connects, `guiServer` will request its name and then it will
+appear in the GUI dropdowns. Select it for White/Black and press Play.
+
+
+5) Dataset generation + training (optional)
+-------------------------------------------
+
+Generate endgame dataset shards:
+
+- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 1000 --out dataset_soft --endgame-empties 10 --shard-games 25`
+
+If your VM sometimes kills long jobs, resume safely:
+
+- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 10000 --out dataset_soft --endgame-empties 10 --shard-games 25 --resume --solver-cache 20000`
+
+Train the model:
+
+- `poetry run python -m hexothello_ai.train.train_hexcnn --data-dir dataset_soft --epochs 5 --batch-size 256 --save-path models/hexcnn_endgame.pt`
+
+
+Troubleshooting
+---------------
+
+- `fatal error: Python.h: No such file or directory`
+  - Install headers: `sudo apt install -y python3.12-dev build-essential`
+  - Ensure Poetry uses 3.12: `poetry env use python3.12`
+
+- `cnnClient` fails to import torch
+  - Ensure: `poetry install --with ml`
+  - Run via: `poetry run ./cnnClient`
+
+- GUI build fails with missing GTK
+  - Install: `sudo apt install -y libgtk2.0-dev pkg-config`

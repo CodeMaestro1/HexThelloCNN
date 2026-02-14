@@ -9,8 +9,7 @@ try:
     import torch
     import torch.nn as nn
 except Exception as e:  # pragma: no cover
-    torch = None
-    nn = None
+    raise ImportError("torch is required for hex_cnn") from e
 
 
 @dataclass(frozen=True)
@@ -19,6 +18,23 @@ class ModelConfig:
     channels: int = 64
     blocks: int = 6
     board_size: int = 15
+    norm: str = "none"  # none|batch|group
+    dropout: float = 0.0
+
+
+def _make_norm(norm: str, ch: int) -> nn.Module:
+    norm = (norm or "none").lower().strip()
+    if norm in ("none", "", "off"):
+        return nn.Identity()
+    if norm in ("batch", "bn"):
+        return nn.BatchNorm2d(ch)
+    if norm in ("group", "gn"):
+        # A reasonable default that works across widths.
+        groups = 8
+        while groups > 1 and (ch % groups) != 0:
+            groups //= 2
+        return nn.GroupNorm(num_groups=max(1, groups), num_channels=ch)
+    raise ValueError(f"Unknown norm='{norm}'. Use none|batch|group")
 
 
 class HexNeighborhoodConv(nn.Module):
@@ -79,15 +95,19 @@ class HexNeighborhoodConv(nn.Module):
 
 
 class ResidBlock(nn.Module):
-    def __init__(self, ch: int):
+    def __init__(self, ch: int, norm: str = "none", dropout: float = 0.0):
         super().__init__()
         self.conv1 = HexNeighborhoodConv(ch, ch)
         self.conv2 = HexNeighborhoodConv(ch, ch)
+        self.norm1 = _make_norm(norm, ch)
+        self.norm2 = _make_norm(norm, ch)
         self.act = nn.ReLU(inplace=True)
+        self.drop = nn.Dropout2d(p=float(dropout)) if float(dropout) > 0 else nn.Identity()
 
     def forward(self, x: Any) -> Any:
-        y = self.act(self.conv1(x))
-        y = self.conv2(y)
+        y = self.act(self.norm1(self.conv1(x)))
+        y = self.norm2(self.conv2(y))
+        y = self.drop(y)
         return self.act(x + y)
 
 
@@ -111,15 +131,22 @@ class HexPolicyValueNet(nn.Module):
         n = cfg.board_size
         self.actions = n * n + 1
 
+        norm = cfg.norm
+        dropout = float(cfg.dropout)
+
         self.stem = nn.Sequential(
             HexNeighborhoodConv(cfg.in_channels, cfg.channels),
+            _make_norm(norm, cfg.channels),
             nn.ReLU(inplace=True),
         )
-        self.blocks = nn.Sequential(*[ResidBlock(cfg.channels) for _ in range(cfg.blocks)])
+        self.blocks = nn.Sequential(
+            *[ResidBlock(cfg.channels, norm=norm, dropout=dropout) for _ in range(cfg.blocks)]
+        )
 
         # Policy head
         self.policy_conv = nn.Sequential(
             HexNeighborhoodConv(cfg.channels, 2),
+            _make_norm(norm, 2),
             nn.ReLU(inplace=True),
         )
         self.policy_fc = nn.Linear(2 * n * n, n * n)
@@ -128,6 +155,7 @@ class HexPolicyValueNet(nn.Module):
         # Value head
         self.value_conv = nn.Sequential(
             HexNeighborhoodConv(cfg.channels, 1),
+            _make_norm(norm, 1),
             nn.ReLU(inplace=True),
         )
         self.value_fc = nn.Sequential(
