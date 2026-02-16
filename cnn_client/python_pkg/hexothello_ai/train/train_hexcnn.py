@@ -199,7 +199,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
 
     use_amp = bool(args.amp) and (device.type == "cuda")
-    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+    # torch.cuda.amp is deprecated in recent torch; prefer torch.amp
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     scheduler = None
     if str(args.scheduler).lower().strip() == "cosine":
@@ -235,7 +236,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
             opt.zero_grad(set_to_none=True)
             if use_amp:
-                with torch.cuda.amp.autocast(dtype=torch.float16):
+                with torch.amp.autocast("cuda", dtype=torch.float16):
                     logits, v = model(x)
                     v = v.squeeze(1)
 
@@ -292,7 +293,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
                 y_true = policy.argmax(dim=1)
                 if use_amp:
-                    with torch.cuda.amp.autocast(dtype=torch.float16):
+                    with torch.amp.autocast("cuda", dtype=torch.float16):
                         logits, v = model(x)
                         v = v.squeeze(1)
 

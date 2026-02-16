@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+
+
+def _require_torch():
+    try:
+        import torch
+
+        return torch
+    except Exception as e:  # pragma: no cover
+        raise RuntimeError(
+            "PyTorch is required. Install it and re-run.\n"
+            "- Poetry: `poetry install --with ml`"
+        ) from e
+
+
+@dataclass(frozen=True)
+class Metrics:
+    n: int
+    acc: float
+    optimal_top1: float
+    optimal_top3: float
+    optimal_top5: float
+    loss: float
+
+
+def _compute_metrics(torch, logits, policy, value_pred, value_true, value_weight: float) -> Metrics:
+    # logits: (B,A), policy: (B,A) soft distribution over optimal moves
+    with torch.no_grad():
+        logp = torch.nn.functional.log_softmax(logits, dim=1)
+        loss_policy = -(policy * logp).sum(dim=1).mean()
+        loss_value = torch.nn.functional.mse_loss(value_pred, value_true)
+        loss = loss_policy + float(value_weight) * loss_value
+
+        y_true = policy.argmax(dim=1)
+        y_pred = logits.argmax(dim=1)
+        acc = float((y_true == y_pred).float().mean().item())
+
+        # optimal@k: predicted move counts as correct if it is among optimal moves
+        def optimal_topk(k: int) -> float:
+            topk = torch.topk(logits, k=min(k, logits.shape[1]), dim=1).indices
+            # policy > 0 means move is optimal (or tied optimal)
+            hit = (policy.gather(1, topk) > 0).any(dim=1)
+            return float(hit.float().mean().item())
+
+        return Metrics(
+            n=int(policy.shape[0]),
+            acc=acc,
+            optimal_top1=optimal_topk(1),
+            optimal_top3=optimal_topk(3),
+            optimal_top5=optimal_topk(5),
+            loss=float(loss.item()),
+        )
+
+
+def _add(a: Metrics, b: Metrics) -> Metrics:
+    if a.n == 0:
+        return b
+    if b.n == 0:
+        return a
+
+    def wavg(xa: float, xb: float) -> float:
+        return (xa * a.n + xb * b.n) / (a.n + b.n)
+
+    return Metrics(
+        n=a.n + b.n,
+        acc=wavg(a.acc, b.acc),
+        optimal_top1=wavg(a.optimal_top1, b.optimal_top1),
+        optimal_top3=wavg(a.optimal_top3, b.optimal_top3),
+        optimal_top5=wavg(a.optimal_top5, b.optimal_top5),
+        loss=wavg(a.loss, b.loss),
+    )
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    torch = _require_torch()
+    from torch.utils.data import DataLoader, Subset
+
+    from ..dataset.torch_dataset import StreamingEndgameDataset, collate_samples
+    from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
+
+    p = argparse.ArgumentParser(description="Evaluate a HexPolicyValueNet checkpoint on a dataset split")
+    p.add_argument("--data-dir", type=Path, default=Path("dataset_soft"))
+    p.add_argument("--ckpt", type=Path, required=True)
+    p.add_argument("--batch-size", type=int, default=2048)
+    p.add_argument("--device", type=str, default="auto", help="auto|cpu|cuda")
+    p.add_argument("--val-split", type=float, default=0.1)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--cache-shards", type=int, default=2)
+    p.add_argument("--num-workers", type=int, default=2)
+    p.add_argument("--value-weight", type=float, default=1.0)
+    args = p.parse_args(argv)
+
+    device = (
+        torch.device("cuda")
+        if (args.device == "cuda" or (args.device == "auto" and torch.cuda.is_available()))
+        else torch.device("cpu")
+    )
+
+    ds = StreamingEndgameDataset(
+        shard_dir=args.data_dir,
+        cache_shards=int(args.cache_shards),
+        include_debug=False,
+        device=None,
+    )
+
+    n = len(ds)
+    idx = np.arange(n, dtype=np.int64)
+    rng = np.random.default_rng(int(args.seed))
+    rng.shuffle(idx)
+    val_n = int(round(float(args.val_split) * n))
+    val_idx = idx[:val_n].tolist()
+    val_loader = DataLoader(
+        Subset(ds, val_idx),
+        batch_size=int(args.batch_size),
+        shuffle=False,
+        num_workers=int(args.num_workers),
+        persistent_workers=int(args.num_workers) > 0,
+        prefetch_factor=2 if int(args.num_workers) > 0 else None,
+        pin_memory=(device.type == "cuda"),
+        collate_fn=collate_samples,
+    )
+
+    ckpt = torch.load(args.ckpt, map_location="cpu")
+    cfg_dict = ckpt.get("cfg") if isinstance(ckpt, dict) else None
+    cfg = ModelConfig(**cfg_dict) if isinstance(cfg_dict, dict) else ModelConfig()
+    model = HexPolicyValueNet(cfg).to(device)
+    state = ckpt.get("state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
+    model.load_state_dict(state, strict=True)
+    model.eval()
+
+    total = Metrics(n=0, acc=0.0, optimal_top1=0.0, optimal_top3=0.0, optimal_top5=0.0, loss=0.0)
+    with torch.no_grad():
+        for batch in val_loader:
+            x = batch.x.to(device, non_blocking=(device.type == "cuda"))
+            policy = batch.policy.to(device, non_blocking=(device.type == "cuda"))
+            value = batch.value.to(device, non_blocking=(device.type == "cuda"))
+
+            logits, v = model(x)
+            v = v.squeeze(1)
+            m = _compute_metrics(torch, logits, policy, v, value, value_weight=float(args.value_weight))
+            total = _add(total, m)
+
+    print(f"ckpt={args.ckpt}")
+    print(f"n_val={total.n}")
+    print(f"loss={total.loss:.4f}")
+    print(f"acc={total.acc:.4f}")
+    print(f"optimal_top1={total.optimal_top1:.4f}")
+    print(f"optimal_top3={total.optimal_top3:.4f}")
+    print(f"optimal_top5={total.optimal_top5:.4f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
