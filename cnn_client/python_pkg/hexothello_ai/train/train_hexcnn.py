@@ -83,6 +83,28 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--cache-shards", type=int, default=1)
     p.add_argument("--value-weight", type=float, default=1.0)
 
+    # Performance tuning
+    p.add_argument("--num-workers", type=int, default=0)
+    p.add_argument("--prefetch-factor", type=int, default=2)
+    p.add_argument(
+        "--persistent-workers",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Keep DataLoader workers alive between epochs (only if num_workers>0)",
+    )
+    p.add_argument(
+        "--torch-threads",
+        type=int,
+        default=0,
+        help="torch.set_num_threads(N) when N>0 (CPU only)",
+    )
+    p.add_argument(
+        "--torch-interop-threads",
+        type=int,
+        default=0,
+        help="torch.set_num_interop_threads(N) when N>0 (CPU only)",
+    )
+
     # Model config
     p.add_argument("--channels", type=int, default=64)
     p.add_argument("--blocks", type=int, default=6)
@@ -112,6 +134,13 @@ def main(argv: Optional[list[str]] = None) -> int:
     rng = np.random.default_rng(int(args.seed))
     device = _pick_device(torch, args.device)
 
+    # On CPU instances, explicit thread caps are often faster + more stable.
+    if device.type == "cpu":
+        if int(args.torch_threads) > 0:
+            torch.set_num_threads(int(args.torch_threads))
+        if int(args.torch_interop_threads) > 0:
+            torch.set_num_interop_threads(int(args.torch_interop_threads))
+
     ds = StreamingEndgameDataset(
         shard_dir=args.data_dir,
         cache_shards=args.cache_shards,
@@ -132,16 +161,20 @@ def main(argv: Optional[list[str]] = None) -> int:
         Subset(ds, train_idx),
         batch_size=int(args.batch_size),
         shuffle=True,
-        num_workers=0,
-        pin_memory=torch.cuda.is_available(),
+        num_workers=int(args.num_workers),
+        persistent_workers=bool(args.persistent_workers) and int(args.num_workers) > 0,
+        prefetch_factor=int(args.prefetch_factor) if int(args.num_workers) > 0 else None,
+        pin_memory=(device.type == "cuda"),
         collate_fn=collate_samples,
     )
     val_loader = DataLoader(
         Subset(ds, val_idx),
         batch_size=int(args.batch_size),
         shuffle=False,
-        num_workers=0,
-        pin_memory=torch.cuda.is_available(),
+        num_workers=int(args.num_workers),
+        persistent_workers=bool(args.persistent_workers) and int(args.num_workers) > 0,
+        prefetch_factor=int(args.prefetch_factor) if int(args.num_workers) > 0 else None,
+        pin_memory=(device.type == "cuda"),
         collate_fn=collate_samples,
     )
 
