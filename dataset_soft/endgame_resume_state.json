@@ -1,0 +1,18 @@
+{
+  "endgame_empties": 10,
+  "games_done": 10000,
+  "heuristic_epsilon": 0.25,
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "has_uint32": 1,
+    "state": {
+      "inc": 87136372517582989555478159403783844777,
+      "state": 138455998061353026301940571320713500045
+    },
+    "uinteger": 2946948486
+  },
+  "seed": 0,
+  "shard_games": 25,
+  "shard_idx_next": 401,
+  "solver_cache": 20000
+}
