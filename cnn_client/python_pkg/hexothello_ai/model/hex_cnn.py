@@ -77,20 +77,20 @@ class HexNeighborhoodConv(nn.Module):
         return y
 
     def forward(self, x: Any) -> Any:
-        # Build the 7 stacked neighbor tensors: (B,C,H,W,7)
-        neigh = [
-            x,  # center
-            self._shift(x, -1, 0),
-            self._shift(x, -1, +1),
-            self._shift(x, 0, -1),
-            self._shift(x, 0, +1),
-            self._shift(x, +1, -1),
-            self._shift(x, +1, 0),
-        ]
-        stacked = torch.stack(neigh, dim=-1)
-        # Weighted sum over in_channels and 7 neighbors
-        # out[b,o,h,w] = sum_{i,k} stacked[b,i,h,w,k] * weight[o,i,k]
-        out = torch.einsum("bihwk,oik->bohw", stacked, self.weight) + self.bias.view(1, -1, 1, 1)
+        # IMPORTANT: do not materialize (B,C,H,W,7) stacked tensor.
+        # That blows up VRAM for large batches. Instead, accumulate each neighbor
+        # contribution sequentially.
+
+        out = self.bias.view(1, -1, 1, 1)
+
+        # k=0 is center
+        out = out + torch.einsum("bihw,oi->bohw", x, self.weight[:, :, 0])
+
+        offsets = [(-1, 0), (-1, +1), (0, -1), (0, +1), (+1, -1), (+1, 0)]
+        for k, (dr, dc) in enumerate(offsets, start=1):
+            shifted = self._shift(x, dr, dc)
+            out = out + torch.einsum("bihw,oi->bohw", shifted, self.weight[:, :, k])
+
         return out
 
 

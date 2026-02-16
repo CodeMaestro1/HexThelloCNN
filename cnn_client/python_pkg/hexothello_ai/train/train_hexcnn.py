@@ -105,6 +105,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="torch.set_num_interop_threads(N) when N>0 (CPU only)",
     )
 
+    p.add_argument(
+        "--amp",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Use mixed precision on CUDA to reduce VRAM (ignored on CPU)",
+    )
+
     # Model config
     p.add_argument("--channels", type=int, default=64)
     p.add_argument("--blocks", type=int, default=6)
@@ -191,6 +198,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         weight_decay=float(args.weight_decay),
     )
 
+    use_amp = bool(args.amp) and (device.type == "cuda")
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+
     scheduler = None
     if str(args.scheduler).lower().strip() == "cosine":
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -224,16 +234,30 @@ def main(argv: Optional[list[str]] = None) -> int:
             y_true = policy.argmax(dim=1)
 
             opt.zero_grad(set_to_none=True)
-            logits, v = model(x)
-            v = v.squeeze(1)
+            if use_amp:
+                with torch.cuda.amp.autocast(dtype=torch.float16):
+                    logits, v = model(x)
+                    v = v.squeeze(1)
 
-            logp = torch.nn.functional.log_softmax(logits, dim=1)
-            loss_policy = -(policy * logp).sum(dim=1).mean()
-            loss_value = torch.nn.functional.mse_loss(v, value)
-            loss = loss_policy + float(args.value_weight) * loss_value
+                    logp = torch.nn.functional.log_softmax(logits, dim=1)
+                    loss_policy = -(policy * logp).sum(dim=1).mean()
+                    loss_value = torch.nn.functional.mse_loss(v, value)
+                    loss = loss_policy + float(args.value_weight) * loss_value
 
-            loss.backward()
-            opt.step()
+                scaler.scale(loss).backward()
+                scaler.step(opt)
+                scaler.update()
+            else:
+                logits, v = model(x)
+                v = v.squeeze(1)
+
+                logp = torch.nn.functional.log_softmax(logits, dim=1)
+                loss_policy = -(policy * logp).sum(dim=1).mean()
+                loss_value = torch.nn.functional.mse_loss(v, value)
+                loss = loss_policy + float(args.value_weight) * loss_value
+
+                loss.backward()
+                opt.step()
 
             train_loss += float(loss.item())
             steps += 1
@@ -267,13 +291,23 @@ def main(argv: Optional[list[str]] = None) -> int:
                 value = batch.value.to(device)
 
                 y_true = policy.argmax(dim=1)
-                logits, v = model(x)
-                v = v.squeeze(1)
+                if use_amp:
+                    with torch.cuda.amp.autocast(dtype=torch.float16):
+                        logits, v = model(x)
+                        v = v.squeeze(1)
 
-                logp = torch.nn.functional.log_softmax(logits, dim=1)
-                loss_policy = -(policy * logp).sum(dim=1).mean()
-                loss_value = torch.nn.functional.mse_loss(v, value)
-                loss = loss_policy + float(args.value_weight) * loss_value
+                        logp = torch.nn.functional.log_softmax(logits, dim=1)
+                        loss_policy = -(policy * logp).sum(dim=1).mean()
+                        loss_value = torch.nn.functional.mse_loss(v, value)
+                        loss = loss_policy + float(args.value_weight) * loss_value
+                else:
+                    logits, v = model(x)
+                    v = v.squeeze(1)
+
+                    logp = torch.nn.functional.log_softmax(logits, dim=1)
+                    loss_policy = -(policy * logp).sum(dim=1).mean()
+                    loss_value = torch.nn.functional.mse_loss(v, value)
+                    loss = loss_policy + float(args.value_weight) * loss_value
 
                 val_loss += float(loss.item())
                 val_steps += 1
