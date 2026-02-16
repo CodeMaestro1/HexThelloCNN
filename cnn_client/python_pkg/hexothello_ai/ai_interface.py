@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Any, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
+import os
+import time
 
 try:
     import hexothello_rules as rules  # type: ignore
@@ -98,6 +100,106 @@ class AIEngine:
     def __init__(self, model: Optional[HexPolicyValueNet] = None):
         self.model = _load_model_instance(model)
 
+
+_RNG: Optional[np.random.Generator] = None
+
+
+def _rng() -> np.random.Generator:
+    global _RNG
+    if _RNG is None:
+        seed_env = os.environ.get("HEXOTHELLO_SAMPLE_SEED")
+        if seed_env is not None and seed_env.strip() != "":
+            try:
+                seed = int(seed_env)
+            except Exception:
+                seed = int(time.time_ns() & 0xFFFFFFFF)
+        else:
+            seed = int(time.time_ns() & 0xFFFFFFFF)
+        _RNG = np.random.default_rng(seed)
+    return _RNG
+
+
+def _env_float(name: str, default: float) -> float:
+    v = os.environ.get(name)
+    if v is None:
+        return float(default)
+    try:
+        return float(v)
+    except Exception:
+        return float(default)
+
+
+def _env_int(name: str, default: int) -> int:
+    v = os.environ.get(name)
+    if v is None:
+        return int(default)
+    try:
+        return int(v)
+    except Exception:
+        return int(default)
+
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    v = os.environ.get(name)
+    if v is None:
+        return bool(default)
+    v = v.strip().lower()
+    if v in ("1", "true", "yes", "y", "on"):
+        return True
+    if v in ("0", "false", "no", "n", "off"):
+        return False
+    return bool(default)
+
+
+def _sample_action(masked_logits: np.ndarray, legal_mask: np.ndarray) -> int:
+    """Optionally sample an action for diversity.
+
+    Default remains deterministic argmax.
+
+    Env vars:
+    - HEXOTHELLO_SAMPLE=1 enables sampling.
+    - HEXOTHELLO_TEMPERATURE (float, default 1.0)
+    - HEXOTHELLO_TOPK (int, default 0 meaning 'no top-k')
+    - HEXOTHELLO_EPSILON (float, default 0.0) random legal with prob epsilon
+    """
+
+    if not _env_bool("HEXOTHELLO_SAMPLE", default=False):
+        return int(np.argmax(masked_logits))
+
+    legal_mask = np.asarray(legal_mask, dtype=np.bool_)
+    legal_idx = np.flatnonzero(legal_mask)
+    if legal_idx.size == 0:
+        return int(np.argmax(masked_logits))
+
+    eps = float(_env_float("HEXOTHELLO_EPSILON", 0.0))
+    if eps > 0 and _rng().random() < eps:
+        return int(legal_idx[int(_rng().integers(0, legal_idx.size))])
+
+    topk = int(_env_int("HEXOTHELLO_TOPK", 0))
+    temp = float(_env_float("HEXOTHELLO_TEMPERATURE", 1.0))
+    if temp <= 0:
+        temp = 1.0
+
+    logits_legal = masked_logits[legal_idx].astype(np.float64, copy=False)
+
+    if topk > 0 and topk < int(logits_legal.size):
+        # Keep only top-k within the legal set.
+        k = int(topk)
+        sel = np.argpartition(-logits_legal, kth=k - 1)[:k]
+        legal_idx = legal_idx[sel]
+        logits_legal = logits_legal[sel]
+
+    # Softmax with temperature.
+    z = (logits_legal - float(np.max(logits_legal))) / float(temp)
+    p = np.exp(z)
+    s = float(p.sum())
+    if not np.isfinite(s) or s <= 0:
+        return int(legal_idx[int(np.argmax(logits_legal))])
+    p = p / s
+
+    pick = int(_rng().choice(int(legal_idx.size), p=p))
+    return int(legal_idx[pick])
+
     def rank_actions(self, pos: Any, color: int) -> InferenceResult:
         if rules is None:
             raise RuntimeError(
@@ -167,4 +269,4 @@ def select_action_from_c(
     masked_logits = np.where(legal_mask, logits, -1e30).astype(np.float32)
     if not np.isfinite(masked_logits).any():
         return actions - 1
-    return int(np.argmax(masked_logits))
+    return int(_sample_action(masked_logits, legal_mask))

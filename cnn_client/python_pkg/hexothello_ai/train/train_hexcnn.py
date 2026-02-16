@@ -117,6 +117,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--blocks", type=int, default=6)
     p.add_argument("--norm", type=str, default="none", help="none|batch|group")
     p.add_argument("--dropout", type=float, default=0.0)
+
+    # Data augmentation
+    p.add_argument(
+        "--color-swap-aug",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Randomly swap (current-player, opponent) planes during training to enforce color-invariance",
+    )
     return p
 
 
@@ -151,7 +159,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ds = StreamingEndgameDataset(
         shard_dir=args.data_dir,
         cache_shards=args.cache_shards,
-        include_debug=False,
+        include_debug=bool(args.color_swap_aug),
         device=None,  # keep tensors on CPU; move per-batch
     )
     n = len(ds)
@@ -230,6 +238,37 @@ def main(argv: Optional[list[str]] = None) -> int:
             x = batch.x.to(device)
             policy = batch.policy.to(device)
             value = batch.value.to(device)
+
+            # Augmentation: swap colors on the absolute board AND flip turn.
+            # Requires debug fields (board, turn) from the dataset.
+            if bool(args.color_swap_aug) and batch.board is not None and batch.turn is not None:
+                board = batch.board.to(device)
+                turn = batch.turn.to(device).to(torch.int64)
+                swap_mask = torch.rand((int(board.shape[0]),), device=board.device) < 0.5
+                if bool(swap_mask.any().item()):
+                    # swap WHITE(0)<->BLACK(1)
+                    b = board
+                    b2 = torch.where(b == 0, torch.tensor(1, dtype=b.dtype, device=b.device), b)
+                    b2 = torch.where(b2 == 1, torch.tensor(0, dtype=b.dtype, device=b.device), b2)
+                    t2 = 1 - turn
+
+                    cur = t2.view(-1, 1, 1)
+                    opp = (1 - t2).view(-1, 1, 1)
+                    empty_v = torch.tensor(2, dtype=b2.dtype, device=b2.device)
+                    oob_v = torch.tensor(4, dtype=b2.dtype, device=b2.device)
+
+                    x2 = torch.empty(
+                        (int(b2.shape[0]), 5, int(b2.shape[1]), int(b2.shape[2])),
+                        device=b2.device,
+                        dtype=x.dtype,
+                    )
+                    x2[:, 0] = (b2 == cur).to(dtype=x.dtype)
+                    x2[:, 1] = (b2 == opp).to(dtype=x.dtype)
+                    x2[:, 2] = (b2 == empty_v).to(dtype=x.dtype)
+                    x2[:, 3] = (b2 == oob_v).to(dtype=x.dtype)
+                    x2[:, 4] = 1.0
+
+                    x[swap_mask] = x2[swap_mask]
 
             # policy is a (possibly soft) distribution over optimal moves
             y_true = policy.argmax(dim=1)

@@ -23,11 +23,21 @@ try:
 except Exception:  # pragma: no cover
     rules = None
 
-from ..encoding.board_encoder import ACTIONS, H, W, action_index, encode_position
+from ..encoding.board_encoder import ACTIONS, H, W, action_index, encode_board, encode_position
 
 
 WHITE = 0
 BLACK = 1
+
+
+def _swap_board_colors(board: np.ndarray) -> np.ndarray:
+    """Swap WHITE<->BLACK on an int8[H,W] board; leave other values untouched."""
+    board = np.asarray(board, dtype=np.int8)
+    lut = np.arange(256, dtype=np.uint8)
+    lut[WHITE] = BLACK
+    lut[BLACK] = WHITE
+    # board is int8; view as uint8 for indexing, then back to int8.
+    return lut[board.view(np.uint8)].view(np.int8)
 
 
 def _color_to_int(v: Any) -> int:
@@ -285,6 +295,7 @@ def generate_endgame_dataset(
     seed: int = 0,
     shard_games: int = 100,
     solver_cache: int = 50_000,
+    color_swap_augment: bool = True,
     resume: bool = False,
 ) -> List[Path]:
     """Generate dataset files and return written paths."""
@@ -386,6 +397,20 @@ def generate_endgame_dataset(
                 acc["policy"].append(policy)
                 acc["value"].append(np.float32(value))
 
+                # Symmetry augmentation: swap colors on the board AND flip turn.
+                # This produces an equivalent game state under renaming WHITE<->BLACK,
+                # so policy/value labels remain valid while enforcing turn-balance.
+                if bool(color_swap_augment):
+                    turn2 = int(1 - int(turn))
+                    board2 = _swap_board_colors(board)
+                    x2 = encode_board(board2, turn2, turn2)
+                    acc2 = white_acc if turn2 == WHITE else black_acc
+                    acc2["x"].append(x2)
+                    acc2["board"].append(board2)
+                    acc2["turn"].append(np.int8(turn2))
+                    acc2["policy"].append(policy)
+                    acc2["value"].append(np.float32(value))
+
                 # Apply chosen optimal move.
                 chosen = int(solved.best_actions[int(rng.integers(0, len(solved.best_actions)))])
                 if chosen == ACTIONS - 1:
@@ -460,6 +485,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Resume into an existing output directory without overwriting existing shards",
     )
+    p.add_argument(
+        "--color-swap-augment",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Augment each endgame sample by swapping WHITE<->BLACK and flipping turn (enforces color symmetry)",
+    )
     return p
 
 
@@ -473,6 +504,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         seed=args.seed,
         shard_games=args.shard_games,
         solver_cache=args.solver_cache,
+        color_swap_augment=bool(args.color_swap_augment),
         resume=args.resume,
     )
     print(f"Wrote {len(paths)} shard files into {args.out}")
