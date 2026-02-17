@@ -80,6 +80,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         default=Path("models/hexcnn_endgame.pt"),
         help="Checkpoint path (torch.save dict)",
     )
+    p.add_argument(
+        "--load-path",
+        type=Path,
+        default=None,
+        help="Optional path to a saved .pt checkpoint to initialize weights from. "
+        "Supports either a raw state_dict or a dict containing a 'state_dict' key. "
+        "Note: optimizer/scheduler state is not restored.",
+    )
     p.add_argument("--cache-shards", type=int, default=1)
     p.add_argument("--value-weight", type=float, default=1.0)
 
@@ -286,6 +294,37 @@ def main(argv: Optional[list[str]] = None) -> int:
         dropout=float(args.dropout),
     )
     model = HexPolicyValueNet(cfg).to(device)
+
+    if args.load_path is not None:
+        load_path = Path(args.load_path)
+        if not load_path.exists():
+            raise FileNotFoundError(f"--load-path not found: {load_path}")
+
+        # Try weights_only=True first to avoid pickle warnings on newer torch.
+        try:
+            ckpt = torch.load(load_path, map_location="cpu", weights_only=True)
+        except TypeError:  # older torch
+            ckpt = torch.load(load_path, map_location="cpu")
+
+        state = ckpt
+        if isinstance(ckpt, dict) and "state_dict" in ckpt:
+            state = ckpt["state_dict"]
+        if not isinstance(state, dict):
+            raise RuntimeError(
+                "Unsupported checkpoint format in --load-path. "
+                "Expected a state_dict or a dict with a 'state_dict' key."
+            )
+
+        missing, unexpected = model.load_state_dict(state, strict=False)
+        if missing or unexpected:
+            print(f"loaded: {load_path} (non-strict)")
+            if missing:
+                print(f"  missing_keys: {len(missing)}")
+            if unexpected:
+                print(f"  unexpected_keys: {len(unexpected)}")
+        else:
+            print(f"loaded: {load_path}")
+
     opt = torch.optim.Adam(
         model.parameters(),
         lr=float(args.lr),
