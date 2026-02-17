@@ -127,7 +127,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         collate_fn=collate_samples,
     )
 
-    ckpt = torch.load(args.ckpt, map_location="cpu")
+    # Safer loading: avoids pickle execution for untrusted checkpoints.
+    # Falls back for older PyTorch versions that don't support weights_only.
+    try:
+        ckpt = torch.load(args.ckpt, map_location="cpu", weights_only=True)
+    except TypeError:  # pragma: no cover
+        ckpt = torch.load(args.ckpt, map_location="cpu")
     cfg_dict = ckpt.get("cfg") if isinstance(ckpt, dict) else None
     cfg = ModelConfig(**cfg_dict) if isinstance(cfg_dict, dict) else ModelConfig()
     model = HexPolicyValueNet(cfg).to(device)
