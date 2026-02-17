@@ -2,10 +2,18 @@ from __future__ import annotations
 from dataclasses import dataclass
 import gzip
 import io
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
+
+try:  # pragma: no cover
+    from tqdm import tqdm  # type: ignore
+
+    _TQDM = tqdm
+except Exception:  # pragma: no cover
+    _TQDM = None
 
 from .endgame_generator import load_npz_gz
 
@@ -125,8 +133,13 @@ class StreamingEndgameDataset(Dataset):
 
         # Scan shard sizes (uses only small metadata arrays).
         self._shard_sizes: List[int] = []
-        for p in self.shards:
-            n = _read_turn_len_npz_gz(p)
+
+        shard_iter = self.shards
+        if _TQDM is not None and bool(getattr(sys.stderr, "isatty", lambda: False)()):
+            shard_iter = _TQDM(self.shards, desc="Scanning shards", unit="shard")
+
+        for p in shard_iter:
+            n = _read_turn_len_npz_gz(Path(p))
             self._shard_sizes.append(n)
 
         self._cum: List[int] = []
