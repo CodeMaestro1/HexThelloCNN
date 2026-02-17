@@ -1,5 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
+import gzip
+import io
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -62,6 +64,18 @@ def _default_shard_glob(shard_dir: Path) -> List[Path]:
     return endgame + fullgame
 
 
+def _read_turn_len_npz_gz(path: Path) -> int:
+    """Read just the length of the `turn` array from an `.npz.gz` shard.
+
+    This avoids materializing the full shard (x/policy/value) during startup.
+    """
+
+    with gzip.open(path, "rb") as f:
+        raw = f.read()
+    with np.load(io.BytesIO(raw), allow_pickle=False) as z:
+        return int(z["turn"].shape[0])
+
+
 class StreamingEndgameDataset(Dataset):
     """Map-style dataset over `.npz.gz` shards produced by endgame_generator.
 
@@ -112,8 +126,7 @@ class StreamingEndgameDataset(Dataset):
         # Scan shard sizes (uses only small metadata arrays).
         self._shard_sizes: List[int] = []
         for p in self.shards:
-            z = load_npz_gz(p)
-            n = int(z["turn"].shape[0])
+            n = _read_turn_len_npz_gz(p)
             self._shard_sizes.append(n)
 
         self._cum: List[int] = []
