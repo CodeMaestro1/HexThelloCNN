@@ -6,6 +6,8 @@ import gzip
 import io
 import json
 import multiprocessing as mp
+import time
+import multiprocessing as mp
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -131,6 +133,10 @@ def load_npz_gz(path: Path) -> Dict[str, np.ndarray]:
 
 def _resume_state_path(out_dir: Path) -> Path:
     return out_dir / "fullgame_resume_state.json"
+
+
+def _resume_state_path_worker(out_dir: Path, worker_id: int) -> Path:
+    return out_dir / f"fullgame_resume_state_w{int(worker_id):02d}.json"
 
 
 def _resume_state_path_worker(out_dir: Path, worker_id: int) -> Path:
@@ -284,6 +290,8 @@ def generate_fullgame_dataset(
     resume: bool,
     worker_id: int = 0,
     workers: int = 1,
+    worker_id: int = 0,
+    workers: int = 1,
 ) -> None:
     r = _require_rules()
     playable = _playable_count_from_init()
@@ -314,6 +322,8 @@ def generate_fullgame_dataset(
             }
             wid = int(worker_id)
             path = out_dir / f"fullgame_{prefix}_w{wid:02d}_s{shard_idx:04d}.npz.gz"
+            wid = int(worker_id)
+            path = out_dir / f"fullgame_{prefix}_w{wid:02d}_s{shard_idx:04d}.npz.gz"
             _write_npz_gz(path, arrays)
             for k in acc.keys():
                 acc[k].clear()
@@ -325,8 +335,23 @@ def generate_fullgame_dataset(
     shard_idx = 0
     # Make workers independent even if they hit similar positions.
     rng = np.random.default_rng(int(seed) + 1000 * int(worker_id))
+    # Make workers independent even if they hit similar positions.
+    rng = np.random.default_rng(int(seed) + 1000 * int(worker_id))
     if bool(resume):
         out_dir.mkdir(parents=True, exist_ok=True)
+        # Prefer per-worker resume state when using multiple workers.
+        if int(workers) > 1:
+            state = _load_resume_state(Path(_resume_state_path_worker(out_dir, int(worker_id)).parent))
+            # _load_resume_state reads the default file; override by reading the worker file directly.
+            state_path = _resume_state_path_worker(out_dir, int(worker_id))
+            state = None
+            if state_path.exists():
+                try:
+                    state = json.loads(state_path.read_text())
+                except Exception:
+                    state = None
+        else:
+            state = _load_resume_state(out_dir)
         # Prefer per-worker resume state when using multiple workers.
         if int(workers) > 1:
             state = _load_resume_state(Path(_resume_state_path_worker(out_dir, int(worker_id)).parent))
@@ -356,11 +381,17 @@ def generate_fullgame_dataset(
     game_iter = range(int(start_game), int(games))
     # Avoid messy multi-process tqdm output.
     if _TQDM is not None and int(workers) == 1:
+    # Avoid messy multi-process tqdm output.
+    if _TQDM is not None and int(workers) == 1:
         game_iter = _TQDM(game_iter, desc="self-play(full)", unit="game")
 
     local_games_done = 0
 
+    local_games_done = 0
+
     for g in game_iter:
+        if int(workers) > 1 and (int(g) % int(workers)) != int(worker_id):
+            continue
         if int(workers) > 1 and (int(g) % int(workers)) != int(worker_id):
             continue
         pos = r.init_position()
@@ -493,13 +524,19 @@ def generate_fullgame_dataset(
 
         if _TQDM is None and local_games_done % 25 == 0:
             print(f"Worker {int(worker_id)} played {local_games_done} games...")
+        local_games_done += 1
 
+        if _TQDM is None and local_games_done % 25 == 0:
+            print(f"Worker {int(worker_id)} played {local_games_done} games...")
+
+        if local_games_done > 0 and (local_games_done % int(shard_games) == 0):
         if local_games_done > 0 and (local_games_done % int(shard_games) == 0):
             flush(shard_idx)
             shard_idx += 1
             if bool(resume):
                 st = {
                     "games_done": int(g + 1),
+                    "local_games_done": int(local_games_done),
                     "shard_idx_next": int(shard_idx),
                     "seed": int(seed),
                     "endgame_empties": int(endgame_empties),
@@ -519,11 +556,16 @@ def generate_fullgame_dataset(
                     _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
                 else:
                     _atomic_write_json(_resume_state_path(out_dir), st)
+                if int(workers) > 1:
+                    _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+                else:
+                    _atomic_write_json(_resume_state_path(out_dir), st)
 
     flush(shard_idx)
     if bool(resume):
         st = {
             "games_done": int(games),
+            "local_games_done": int(local_games_done),
             "shard_idx_next": int(shard_idx + 1),
             "seed": int(seed),
             "endgame_empties": int(endgame_empties),
@@ -543,6 +585,95 @@ def generate_fullgame_dataset(
             _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
         else:
             _atomic_write_json(_resume_state_path(out_dir), st)
+        if int(workers) > 1:
+            _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+        else:
+            _atomic_write_json(_resume_state_path(out_dir), st)
+
+
+def _worker_entry(kwargs: Dict[str, Any]) -> None:
+    generate_fullgame_dataset(**kwargs)
+
+
+def generate_fullgame_dataset_parallel(
+    *,
+    out_dir: Path,
+    games: int,
+    workers: int,
+    **kwargs: Any,
+) -> None:
+    workers = int(max(1, workers))
+    if workers == 1:
+        generate_fullgame_dataset(out_dir=out_dir, games=games, workers=1, worker_id=0, **kwargs)
+        return
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ctx = mp.get_context("spawn")
+    procs: List[mp.Process] = []
+    for wid in range(workers):
+        k = dict(kwargs)
+        k.update({"out_dir": out_dir, "games": int(games), "workers": int(workers), "worker_id": int(wid)})
+        p = ctx.Process(target=_worker_entry, args=(k,))
+        p.daemon = False
+        p.start()
+        procs.append(p)
+
+    # Aggregated progress for multi-worker runs.
+    # tqdm is only used in the parent process to avoid messy concurrent bars.
+    bar = None
+    if _TQDM is not None:
+        bar = _TQDM(total=int(games), desc="self-play(full)", unit="game")
+        bar.n = 0
+        bar.refresh()
+
+    def read_done(wid: int) -> int:
+        state_path = _resume_state_path_worker(out_dir, int(wid))
+        if not state_path.exists():
+            return 0
+        try:
+            st = json.loads(state_path.read_text())
+            if "local_games_done" in st:
+                return int(st.get("local_games_done", 0))
+            # Backward compat: approximate from shard index.
+            sg = int(st.get("shard_games", 0))
+            si = int(st.get("shard_idx_next", 0))
+            return int(sg * si) if sg > 0 else 0
+        except Exception:
+            return 0
+
+    last_update = time.time()
+    while True:
+        alive = any(p.is_alive() for p in procs)
+        now = time.time()
+        if bar is not None and (now - last_update) >= 1.0:
+            done = 0
+            for wid in range(workers):
+                done += read_done(wid)
+            if done > int(games):
+                done = int(games)
+            bar.n = done
+            bar.refresh()
+            last_update = now
+        if not alive:
+            break
+        time.sleep(0.2)
+
+    if bar is not None:
+        # Final update.
+        done = 0
+        for wid in range(workers):
+            done += read_done(wid)
+        bar.n = min(int(games), done)
+        bar.refresh()
+        bar.close()
+
+    exit_codes = []
+    for p in procs:
+        p.join()
+        exit_codes.append(p.exitcode)
+    bad = [c for c in exit_codes if c not in (0, None)]
+    if bad:
+        raise RuntimeError(f"Some workers failed: exit_codes={exit_codes}")
 
 
 def _worker_entry(kwargs: Dict[str, Any]) -> None:
@@ -601,14 +732,17 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     p.add_argument("--record-every", type=int, default=1, help="Record every k plies (still always records in endgame)")
     p.add_argument("--workers", type=int, default=1, help="Parallel workers (CPU processes)")
+    p.add_argument("--workers", type=int, default=1, help="Parallel workers (CPU processes)")
     p.add_argument("--color-swap-augment", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=False)
 
     args = p.parse_args(argv)
 
     generate_fullgame_dataset_parallel(
+    generate_fullgame_dataset_parallel(
         out_dir=args.out,
         games=int(args.games),
+        workers=int(args.workers),
         workers=int(args.workers),
         shard_games=int(args.shard_games),
         endgame_empties=int(args.endgame_empties),
