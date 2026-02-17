@@ -316,8 +316,6 @@ def generate_fullgame_dataset(
             }
             wid = int(worker_id)
             path = out_dir / f"fullgame_{prefix}_w{wid:02d}_s{shard_idx:04d}.npz.gz"
-            wid = int(worker_id)
-            path = out_dir / f"fullgame_{prefix}_w{wid:02d}_s{shard_idx:04d}.npz.gz"
             _write_npz_gz(path, arrays)
             for k in acc.keys():
                 acc[k].clear()
@@ -329,29 +327,12 @@ def generate_fullgame_dataset(
     shard_idx = 0
     # Make workers independent even if they hit similar positions.
     rng = np.random.default_rng(int(seed) + 1000 * int(worker_id))
-    # Make workers independent even if they hit similar positions.
-    rng = np.random.default_rng(int(seed) + 1000 * int(worker_id))
     if bool(resume):
         out_dir.mkdir(parents=True, exist_ok=True)
+        state = None
         # Prefer per-worker resume state when using multiple workers.
         if int(workers) > 1:
-            state = _load_resume_state(Path(_resume_state_path_worker(out_dir, int(worker_id)).parent))
-            # _load_resume_state reads the default file; override by reading the worker file directly.
             state_path = _resume_state_path_worker(out_dir, int(worker_id))
-            state = None
-            if state_path.exists():
-                try:
-                    state = json.loads(state_path.read_text())
-                except Exception:
-                    state = None
-        else:
-            state = _load_resume_state(out_dir)
-        # Prefer per-worker resume state when using multiple workers.
-        if int(workers) > 1:
-            state = _load_resume_state(Path(_resume_state_path_worker(out_dir, int(worker_id)).parent))
-            # _load_resume_state reads the default file; override by reading the worker file directly.
-            state_path = _resume_state_path_worker(out_dir, int(worker_id))
-            state = None
             if state_path.exists():
                 try:
                     state = json.loads(state_path.read_text())
@@ -378,6 +359,7 @@ def generate_fullgame_dataset(
         game_iter = _TQDM(game_iter, desc="self-play(full)", unit="game")
 
     local_games_done = 0
+    last_state_write = 0.0
 
     for g in game_iter:
         if int(workers) > 1 and (int(g) % int(workers)) != int(worker_id):
@@ -510,8 +492,34 @@ def generate_fullgame_dataset(
 
         local_games_done += 1
 
+        # Heartbeat state file so the parent process can show progress even when
+        # shards are large (otherwise it only updates on shard flush).
+        if bool(resume) and int(workers) > 1:
+            now = time.time()
+            if (now - float(last_state_write)) >= 0.5:
+                st = {
+                    "games_done": int(g + 1),
+                    "local_games_done": int(local_games_done),
+                    "shard_idx_next": int(shard_idx),
+                    "seed": int(seed),
+                    "endgame_empties": int(endgame_empties),
+                    "shard_games": int(shard_games),
+                    "solver_cache": int(solver_cache),
+                    "mcts_sims": int(mcts_sims),
+                    "mcts_c_puct": float(mcts_c_puct),
+                    "mcts_leaf_eval": str(mcts_leaf_eval),
+                    "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
+                    "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
+                    "mcts_temperature": float(mcts_temperature),
+                    "record_every": int(record_every),
+                    "color_swap_augment": bool(color_swap_augment),
+                    "rng_state": rng.bit_generator.state,
+                }
+                _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+                last_state_write = now
+
         if _TQDM is None and local_games_done % 25 == 0:
-            print(f"Worker {int(worker_id)} played {local_games_done} games...")
+            print(f"Worker {int(worker_id)} played {local_games_done} games...", flush=True)
 
         if local_games_done > 0 and (local_games_done % int(shard_games) == 0):
             flush(shard_idx)
