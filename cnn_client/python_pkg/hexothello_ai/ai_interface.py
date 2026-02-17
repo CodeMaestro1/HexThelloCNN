@@ -62,7 +62,11 @@ def _load_model_instance(model: Optional[Any] = None) -> Any:
     try:
         import torch
 
-        ckpt = torch.load(model_path, map_location="cpu")
+        # Safer loading when supported; falls back for older PyTorch.
+        try:
+            ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
+        except TypeError:  # pragma: no cover
+            ckpt = torch.load(model_path, map_location="cpu")
         cfg = ckpt.get("cfg") if isinstance(ckpt, dict) else None
         if model is None:
             if isinstance(cfg, dict):
@@ -99,6 +103,32 @@ class AIEngine:
 
     def __init__(self, model: Optional[HexPolicyValueNet] = None):
         self.model = _load_model_instance(model)
+
+    def rank_actions(self, pos: Any, color: int) -> InferenceResult:
+        if rules is None:
+            raise RuntimeError(
+                "hexothello_rules is not available. rank_actions() requires the compiled rules module. "
+                "Build it with `pip install -e cnn_client`."
+            )
+        x = encode_position(pos, color)
+        legal_mask = legal_mask_from_rules(pos, color)
+
+        with np.errstate(over="ignore", invalid="ignore"):
+            logits, _value = self.model.forward_numpy(x)
+
+        masked_logits = np.where(legal_mask, logits, -1e30).astype(np.float32)
+        if not np.isfinite(masked_logits).any():
+            null_action = ACTIONS - 1
+            return InferenceResult(action=null_action, ranked_actions=[null_action])
+
+        ranked = np.argsort(-masked_logits).tolist()
+        return InferenceResult(action=int(ranked[0]), ranked_actions=[int(a) for a in ranked])
+
+    def select_move(self, pos: Any, color: int) -> Tuple[int, int]:
+        """Return (row, col) or (NULL_MOVE, 0) for null."""
+        result = self.rank_actions(pos, color)
+        r, c = action_to_move(result.action)
+        return (r, c)
 
 
 _RNG: Optional[np.random.Generator] = None
@@ -200,35 +230,6 @@ def _sample_action(masked_logits: np.ndarray, legal_mask: np.ndarray) -> int:
     pick = int(_rng().choice(int(legal_idx.size), p=p))
     return int(legal_idx[pick])
 
-    def rank_actions(self, pos: Any, color: int) -> InferenceResult:
-        if rules is None:
-            raise RuntimeError(
-                "hexothello_rules is not available. rank_actions() requires the compiled rules module. "
-                "Build it with `pip install -e cnn_client`."
-            )
-        x = encode_position(pos, color)
-        legal_mask = legal_mask_from_rules(pos, color)
-
-        with np.errstate(over="ignore", invalid="ignore"):
-            logits, value = self.model.forward_numpy(x)
-
-        # Mask illegal actions hard.
-        masked_logits = np.where(legal_mask, logits, -1e30).astype(np.float32)
-
-        # If all masked (should only happen if no moves), pick NULL_MOVE.
-        if not np.isfinite(masked_logits).any():
-            null_action = ACTIONS - 1
-            return InferenceResult(action=null_action, ranked_actions=[null_action])
-
-        ranked = np.argsort(-masked_logits).tolist()
-        return InferenceResult(action=ranked[0], ranked_actions=ranked)
-
-    def select_move(self, pos: Any, color: int) -> Tuple[int, int]:
-        """Return (row, col) or (NULL_MOVE, 0) for null."""
-        result = self.rank_actions(pos, color)
-        r, c = action_to_move(result.action)
-        return (r, c)
-
 
 # ---- C/C++ embedding-friendly API ----
 
@@ -240,6 +241,7 @@ def select_action_from_c(
     turn: int,
     color: int,
     legal_mask: np.ndarray,
+    use_mcts: bool = False,
 ) -> int:
     """Select an action given raw arrays.
 
@@ -255,6 +257,44 @@ def select_action_from_c(
     global _DEFAULT_ENGINE
     if _DEFAULT_ENGINE is None:
         _DEFAULT_ENGINE = AIEngine()
+
+    if bool(use_mcts):
+        if rules is None:
+            raise RuntimeError(
+                "hexothello_rules is not available. MCTS requires the compiled rules module. "
+                "Build it with `pip install -e cnn_client`."
+            )
+
+        from .mcts.mcts import MCTS, Node
+
+        # Build an authoritative Position from the raw board for state transitions.
+        pos = rules.position_from_numpy(np.asarray(board, dtype=np.int8), int(turn))
+        to_play = int(turn)
+
+        def policy_value_fn(p: Any, to_play_color: int) -> Tuple[np.ndarray, float]:
+            x = encode_position(p, int(to_play_color))
+            logits, v = _DEFAULT_ENGINE.model.forward_numpy(x)
+            # Mask illegal and build a normalized prior over legal actions.
+            lm = legal_mask_from_rules(p, int(to_play_color))
+            masked = np.where(lm, logits, -1e30).astype(np.float64)
+            if not np.isfinite(masked).any():
+                pri = np.zeros((ACTIONS,), dtype=np.float32)
+                pri[ACTIONS - 1] = 1.0
+                return pri, float(v)
+            mmax = float(np.max(masked))
+            z = masked - mmax
+            pexp = np.exp(z, dtype=np.float64)
+            pexp[~lm] = 0.0
+            s = float(pexp.sum())
+            pri = (pexp / s).astype(np.float32) if s > 0 else (lm.astype(np.float32) / float(lm.sum()))
+            return pri, float(v)
+
+        sims = int(_env_int("HEXOTHELLO_MCTS_SIMS", 96))
+        c_puct = float(_env_float("HEXOTHELLO_MCTS_C_PUCT", 1.5))
+        mcts = MCTS(policy_value_fn=policy_value_fn, c_puct=c_puct, sims=sims)
+        root = Node(pos=pos, to_play=to_play)
+        a, _pi = mcts.search(root)
+        return int(a)
 
     x = encode_board(board, turn, color)
     logits, _value = _DEFAULT_ENGINE.model.forward_numpy(x)

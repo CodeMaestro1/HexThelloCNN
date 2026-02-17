@@ -107,6 +107,14 @@ Terminal C (CNN client):
 
 - `HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
 
+Optional (strongly suggested for an endgame-trained checkpoint):
+- Hybrid play (heuristic opening/midgame, CNN in last N empties):
+  - `HEXOTHELLO_HYBRID=1 HEXOTHELLO_ENDGAME_EMPTIES=10 HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
+- Break determinism (only affects the CNN selection step):
+  - `HEXOTHELLO_SAMPLE=1 HEXOTHELLO_TOPK=8 HEXOTHELLO_TEMPERATURE=1.1 HEXOTHELLO_EPSILON=0.02 HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
+- Add a little randomness to the opening heuristic (when hybrid is on):
+  - `HEXOTHELLO_HEURISTIC_EPSILON=0.05 HEXOTHELLO_HYBRID=1 HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt poetry run ./cnnClient`
+
 Important:
 - Use `poetry run ./cnnClient` so the embedded Python process can import `torch`
   and `hexothello_ai` from the Poetry environment.

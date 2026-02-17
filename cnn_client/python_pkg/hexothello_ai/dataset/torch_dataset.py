@@ -54,7 +54,12 @@ def collate_samples(batch: Sequence[Sample]) -> Sample:
 
 
 def _default_shard_glob(shard_dir: Path) -> List[Path]:
-    return sorted(shard_dir.glob("endgame_*.npz.gz"))
+    endgame = sorted(shard_dir.glob("endgame_*.npz.gz"))
+    fullgame = sorted(shard_dir.glob("fullgame_*.npz.gz"))
+    if len(endgame) == 0 and len(fullgame) == 0:
+        # Fallback for custom naming.
+        return sorted(shard_dir.glob("*.npz.gz"))
+    return endgame + fullgame
 
 
 class StreamingEndgameDataset(Dataset):
@@ -95,7 +100,7 @@ class StreamingEndgameDataset(Dataset):
             self.shards = [Path(s) for s in shards]
         if len(self.shards) == 0:
             raise FileNotFoundError(
-                f"No dataset shards found. Looked in {self.shard_dir} for endgame_*.npz.gz"
+                f"No dataset shards found. Looked in {self.shard_dir} for endgame_*.npz.gz or fullgame_*.npz.gz"
             )
 
         self.cache_shards = int(max(1, cache_shards))

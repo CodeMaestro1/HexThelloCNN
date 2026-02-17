@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, Optional, Tuple
 
 import numpy as np
 
 import hexothello_rules as rules
+
+
+PolicyValueFn = Callable[["rules.Position", int], Tuple[np.ndarray, float]]
 
 
 @dataclass
@@ -18,31 +21,105 @@ class Node:
     children: Optional[Dict[int, "Node"]] = None  # action -> Node
 
     def q(self) -> float:
-        return 0.0 if self.visits == 0 else self.value_sum / self.visits
+        return 0.0 if self.visits == 0 else self.value_sum / float(self.visits)
 
 
 class MCTS:
-    """PUCT-style MCTS scaffold.
+    """PUCT-style MCTS using authoritative C rules.
 
-    Key invariant: expansion & state transitions go through C rules.
-
-    TODO: wire in CNN priors/values from HexPolicyValueNet.
+    The policy/value function must return:
+    - priors: float32[A] over actions (already masked/normalized is ideal)
+    - value: scalar in [-1,1] from the perspective of `to_play`
     """
 
-    def __init__(self, c_puct: float = 1.5, sims: int = 128):
-        self.c_puct = c_puct
-        self.sims = sims
+    def __init__(self, policy_value_fn: PolicyValueFn, c_puct: float = 1.5, sims: int = 128):
+        self.policy_value_fn = policy_value_fn
+        self.c_puct = float(c_puct)
+        self.sims = int(sims)
+
+        n = int(getattr(rules, "ARRAY_BOARD_SIZE"))
+        self._actions = int(n * n + 1)
+        self._n = n
+
+    def _expand(self, node: Node) -> float:
+        priors, value = self.policy_value_fn(node.pos, int(node.to_play))
+        priors = np.asarray(priors, dtype=np.float32)
+        if priors.shape != (self._actions,):
+            raise ValueError(f"priors must have shape {(self._actions,)}, got {priors.shape}")
+
+        legal = rules.legal_moves(node.pos, chr(int(node.to_play)))
+        if len(legal) == 0:
+            # Only NULL move.
+            node.children = {self._actions - 1: Node(pos=rules.apply_null_move(node.pos), to_play=1 - int(node.to_play), prior=1.0)}
+            return float(value)
+
+        children: Dict[int, Node] = {}
+        # If priors are all zero (can happen if model is very unsure), fall back to uniform.
+        total_p = 0.0
+        for (r, c) in legal:
+            a = int(r) * self._n + int(c)
+            p = float(priors[a])
+            if p < 0:
+                p = 0.0
+            total_p += p
+            next_pos = rules.apply_move(node.pos, int(r), int(c), chr(int(node.to_play)))
+            children[a] = Node(pos=next_pos, to_play=1 - int(node.to_play), prior=p)
+
+        if total_p <= 0.0:
+            u = 1.0 / float(len(children))
+            for ch in children.values():
+                ch.prior = u
+        else:
+            inv = 1.0 / float(total_p)
+            for ch in children.values():
+                ch.prior = float(ch.prior) * inv
+
+        node.children = children
+        return float(value)
+
+    def _select_child(self, node: Node) -> Tuple[int, Node]:
+        assert node.children is not None
+        parent_visits = max(1, node.visits)
+        sqrt_parent = float(np.sqrt(parent_visits))
+        best_a = -1
+        best_child: Optional[Node] = None
+        best_score = -1e30
+        for a, ch in node.children.items():
+            u = self.c_puct * float(ch.prior) * sqrt_parent / float(1 + ch.visits)
+            score = float(ch.q()) + float(u)
+            if score > best_score:
+                best_score = score
+                best_a = int(a)
+                best_child = ch
+        assert best_child is not None
+        return best_a, best_child
+
+    def _simulate(self, node: Node) -> float:
+        # Returns value from the perspective of node.to_play.
+        if node.children is None:
+            v = self._expand(node)
+        else:
+            _a, child = self._select_child(node)
+            v = -self._simulate(child)
+
+        node.visits += 1
+        node.value_sum += float(v)
+        return float(v)
 
     def search(self, root: Node) -> Tuple[int, np.ndarray]:
-        # Placeholder: just return uniform over legal actions.
-        legal = rules.legal_moves(root.pos, int(root.to_play))
-        n = rules.ARRAY_BOARD_SIZE
-        actions = n * n + 1
-        policy = np.zeros((actions,), dtype=np.float32)
-        if len(legal) == 0:
-            policy[-1] = 1.0
-            return actions - 1, policy
-        for r, c in legal:
-            policy[r * n + c] = 1.0 / len(legal)
+        for _ in range(self.sims):
+            self._simulate(root)
+
+        policy = np.zeros((self._actions,), dtype=np.float32)
+        if root.children is None or len(root.children) == 0:
+            policy[self._actions - 1] = 1.0
+            return self._actions - 1, policy
+
+        for a, ch in root.children.items():
+            policy[int(a)] = float(ch.visits)
+
+        s = float(policy.sum())
+        if s > 0:
+            policy /= s
         best = int(np.argmax(policy))
         return best, policy
