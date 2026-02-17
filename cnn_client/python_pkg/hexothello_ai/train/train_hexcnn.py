@@ -4,7 +4,7 @@ import argparse
 import os
 from dataclasses import asdict
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -137,9 +137,72 @@ def _pick_device(torch, device_arg: str):
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+class _ShardShuffleBatchSampler:
+    """Yield batches of indices that stay within a single shard.
+
+    This avoids thrashing the shard cache (and repeatedly decompressing many .npz.gz
+    files) when the dataset has many shards.
+    """
+
+    def __init__(
+        self,
+        ds: "StreamingEndgameDataset",
+        batch_size: int,
+        seed: int,
+        drop_last: bool = False,
+    ) -> None:
+        self.ds = ds
+        self.batch_size = int(batch_size)
+        self.seed = int(seed)
+        self.drop_last = bool(drop_last)
+        self._epoch = 0
+
+        sizes = list(getattr(ds, "_shard_sizes"))
+        cum = list(getattr(ds, "_cum"))
+        self._shard_sizes = [int(x) for x in sizes]
+        self._shard_starts = [0] + [int(x) for x in cum[:-1]]
+
+    def __iter__(self) -> Iterator[List[int]]:
+        rng = np.random.default_rng(int(self.seed) + int(self._epoch))
+        shard_order = np.arange(len(self._shard_sizes), dtype=np.int64)
+        rng.shuffle(shard_order)
+
+        for shard_i in shard_order.tolist():
+            start = int(self._shard_starts[int(shard_i)])
+            n = int(self._shard_sizes[int(shard_i)])
+            if n <= 0:
+                continue
+
+            local = np.arange(n, dtype=np.int64)
+            rng.shuffle(local)
+            # global indices
+            idxs = (local + start).tolist()
+
+            bs = int(self.batch_size)
+            for j in range(0, n, bs):
+                batch = idxs[j : j + bs]
+                if len(batch) < bs and self.drop_last:
+                    continue
+                yield batch
+
+        self._epoch += 1
+
+    def __len__(self) -> int:
+        bs = int(self.batch_size)
+        if bs <= 0:
+            return 0
+        total = 0
+        for n in self._shard_sizes:
+            if self.drop_last:
+                total += int(n // bs)
+            else:
+                total += int((n + bs - 1) // bs)
+        return int(total)
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
-    from torch.utils.data import DataLoader, Subset
+    from torch.utils.data import DataLoader
 
     from ..dataset.torch_dataset import StreamingEndgameDataset, collate_samples
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
@@ -156,26 +219,49 @@ def main(argv: Optional[list[str]] = None) -> int:
         if int(args.torch_interop_threads) > 0:
             torch.set_num_interop_threads(int(args.torch_interop_threads))
 
-    ds = StreamingEndgameDataset(
+    # Shard-level split keeps access patterns sequential within shards and avoids
+    # extremely slow random access across hundreds of compressed shards.
+    ds_all = StreamingEndgameDataset(
         shard_dir=args.data_dir,
-        cache_shards=args.cache_shards,
-        include_debug=bool(args.color_swap_aug),
+        cache_shards=max(1, int(args.cache_shards)),
+        include_debug=False,
         device=None,  # keep tensors on CPU; move per-batch
     )
-    n = len(ds)
-    if n == 0:
+    if len(ds_all) == 0:
         raise RuntimeError(f"Dataset is empty in {args.data_dir}")
 
-    idx = np.arange(n, dtype=np.int64)
-    rng.shuffle(idx)
-    val_n = int(round(float(args.val_split) * n))
-    val_idx = idx[:val_n].tolist()
-    train_idx = idx[val_n:].tolist()
+    shard_paths: Sequence[Path] = list(ds_all.shards)
+    shard_idx = np.arange(len(shard_paths), dtype=np.int64)
+    rng.shuffle(shard_idx)
+    val_shards_n = int(round(float(args.val_split) * float(len(shard_paths))))
+    val_shards_n = int(min(max(val_shards_n, 1), max(1, len(shard_paths) - 1)))
+    val_shards = [shard_paths[int(i)] for i in shard_idx[:val_shards_n].tolist()]
+    train_shards = [shard_paths[int(i)] for i in shard_idx[val_shards_n:].tolist()]
 
-    train_loader = DataLoader(
-        Subset(ds, train_idx),
+    train_ds = StreamingEndgameDataset(
+        shard_dir=args.data_dir,
+        shards=train_shards,
+        cache_shards=max(1, int(args.cache_shards)),
+        include_debug=False,
+        device=None,
+    )
+    val_ds = StreamingEndgameDataset(
+        shard_dir=args.data_dir,
+        shards=val_shards,
+        cache_shards=1,
+        include_debug=False,
+        device=None,
+    )
+
+    train_batch_sampler = _ShardShuffleBatchSampler(
+        train_ds,
         batch_size=int(args.batch_size),
-        shuffle=True,
+        seed=int(args.seed),
+        drop_last=False,
+    )
+    train_loader = DataLoader(
+        train_ds,
+        batch_sampler=train_batch_sampler,
         num_workers=int(args.num_workers),
         persistent_workers=bool(args.persistent_workers) and int(args.num_workers) > 0,
         prefetch_factor=int(args.prefetch_factor) if int(args.num_workers) > 0 else None,
@@ -183,7 +269,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         collate_fn=collate_samples,
     )
     val_loader = DataLoader(
-        Subset(ds, val_idx),
+        val_ds,
         batch_size=int(args.batch_size),
         shuffle=False,
         num_workers=int(args.num_workers),
@@ -239,36 +325,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             policy = batch.policy.to(device)
             value = batch.value.to(device)
 
-            # Augmentation: swap colors on the absolute board AND flip turn.
-            # Requires debug fields (board, turn) from the dataset.
-            if bool(args.color_swap_aug) and batch.board is not None and batch.turn is not None:
-                board = batch.board.to(device)
-                turn = batch.turn.to(device).to(torch.int64)
-                swap_mask = torch.rand((int(board.shape[0]),), device=board.device) < 0.5
+            # Augmentation: swap colors. With our encoding (cur/opp planes), this is
+            # just swapping channels 0 and 1.
+            if bool(args.color_swap_aug):
+                swap_mask = torch.rand((int(x.shape[0]),), device=x.device) < 0.5
                 if bool(swap_mask.any().item()):
-                    # swap WHITE(0)<->BLACK(1)
-                    b = board
-                    b2 = torch.where(b == 0, torch.tensor(1, dtype=b.dtype, device=b.device), b)
-                    b2 = torch.where(b2 == 1, torch.tensor(0, dtype=b.dtype, device=b.device), b2)
-                    t2 = 1 - turn
-
-                    cur = t2.view(-1, 1, 1)
-                    opp = (1 - t2).view(-1, 1, 1)
-                    empty_v = torch.tensor(2, dtype=b2.dtype, device=b2.device)
-                    oob_v = torch.tensor(4, dtype=b2.dtype, device=b2.device)
-
-                    x2 = torch.empty(
-                        (int(b2.shape[0]), 5, int(b2.shape[1]), int(b2.shape[2])),
-                        device=b2.device,
-                        dtype=x.dtype,
-                    )
-                    x2[:, 0] = (b2 == cur).to(dtype=x.dtype)
-                    x2[:, 1] = (b2 == opp).to(dtype=x.dtype)
-                    x2[:, 2] = (b2 == empty_v).to(dtype=x.dtype)
-                    x2[:, 3] = (b2 == oob_v).to(dtype=x.dtype)
-                    x2[:, 4] = 1.0
-
-                    x[swap_mask] = x2[swap_mask]
+                    tmp = x[swap_mask, 0].clone()
+                    x[swap_mask, 0] = x[swap_mask, 1]
+                    x[swap_mask, 1] = tmp
 
             # policy is a (possibly soft) distribution over optimal moves
             y_true = policy.argmax(dim=1)

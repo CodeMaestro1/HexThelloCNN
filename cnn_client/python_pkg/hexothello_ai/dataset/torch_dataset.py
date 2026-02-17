@@ -1,5 +1,6 @@
 from __future__ import annotations
 from dataclasses import dataclass
+import bisect
 import gzip
 import io
 import sys
@@ -172,13 +173,9 @@ class StreamingEndgameDataset(Dataset):
         if idx < 0 or idx >= len(self):
             raise IndexError(idx)
 
-        # linear search is fine for small shard counts; keep it simple.
-        prev = 0
-        for shard_i, end in enumerate(self._cum):
-            if idx < end:
-                return shard_i, idx - prev
-            prev = end
-        raise IndexError(idx)
+        shard_i = int(bisect.bisect_right(self._cum, int(idx)))
+        prev = int(self._cum[shard_i - 1]) if shard_i > 0 else 0
+        return shard_i, int(idx) - prev
 
     def _get_shard_arrays(self, shard_i: int) -> Dict[str, Any]:
         # cache hit
