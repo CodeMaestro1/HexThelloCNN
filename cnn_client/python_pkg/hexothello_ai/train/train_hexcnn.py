@@ -4,7 +4,7 @@ import argparse
 import os
 from dataclasses import asdict
 from pathlib import Path
-from typing import Dict, Iterator, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -79,6 +79,24 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("models/hexcnn_endgame.pt"),
         help="Checkpoint path (torch.save dict)",
+    )
+    p.add_argument(
+        "--save-last-path",
+        type=Path,
+        default=None,
+        help="Optional path for the resumable 'last' checkpoint (defaults to <save_path>_last.pt)",
+    )
+    p.add_argument(
+        "--resume",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Resume training from the 'last' checkpoint (restores optimizer/scheduler/scaler state)",
+    )
+    p.add_argument(
+        "--resume-path",
+        type=Path,
+        default=None,
+        help="Explicit path to resume from (defaults to --save-last-path)",
     )
     p.add_argument(
         "--load-path",
@@ -195,6 +213,9 @@ class _ShardShuffleBatchSampler:
 
         self._epoch += 1
 
+    def set_epoch(self, epoch: int) -> None:
+        self._epoch = int(max(0, epoch))
+
     def __len__(self) -> int:
         bs = int(self.batch_size)
         if bs <= 0:
@@ -208,6 +229,19 @@ class _ShardShuffleBatchSampler:
         return int(total)
 
 
+def _default_last_path(save_path: Path) -> Path:
+    return save_path.with_name(f"{save_path.stem}_last{save_path.suffix}")
+
+
+def _torch_load_any(torch: Any, path: Path) -> Dict[str, Any]:
+    """Load a full checkpoint dict (not weights-only)."""
+
+    try:
+        return torch.load(path, map_location="cpu", weights_only=False)
+    except TypeError:  # older torch
+        return torch.load(path, map_location="cpu")
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
     from torch.utils.data import DataLoader
@@ -216,6 +250,24 @@ def main(argv: Optional[list[str]] = None) -> int:
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
 
     args = _build_arg_parser().parse_args(argv)
+
+    save_last_path = Path(args.save_last_path) if args.save_last_path is not None else _default_last_path(args.save_path)
+    resume_path = Path(args.resume_path) if args.resume_path is not None else save_last_path
+    resume_ckpt: Optional[Dict[str, Any]] = None
+    start_epoch = 1
+    best_val_acc = -1.0
+    best_val_optimal_top1 = -1.0
+
+    if bool(args.resume):
+        if not resume_path.exists():
+            raise FileNotFoundError(f"--resume requested but checkpoint not found: {resume_path}")
+        resume_ckpt = _torch_load_any(torch, resume_path)
+        if not isinstance(resume_ckpt, dict):
+            raise RuntimeError(f"Unsupported resume checkpoint format: {resume_path}")
+        start_epoch = int(resume_ckpt.get("epoch", 0)) + 1
+        best_val_acc = float(resume_ckpt.get("best_val_acc", best_val_acc))
+        best_val_optimal_top1 = float(resume_ckpt.get("best_val_optimal_top1", best_val_optimal_top1))
+        print(f"resuming from: {resume_path} (next_epoch={start_epoch})")
 
     rng = np.random.default_rng(int(args.seed))
     device = _pick_device(torch, args.device)
@@ -239,12 +291,33 @@ def main(argv: Optional[list[str]] = None) -> int:
         raise RuntimeError(f"Dataset is empty in {args.data_dir}")
 
     shard_paths: Sequence[Path] = list(ds_all.shards)
-    shard_idx = np.arange(len(shard_paths), dtype=np.int64)
-    rng.shuffle(shard_idx)
-    val_shards_n = int(round(float(args.val_split) * float(len(shard_paths))))
-    val_shards_n = int(min(max(val_shards_n, 1), max(1, len(shard_paths) - 1)))
-    val_shards = [shard_paths[int(i)] for i in shard_idx[:val_shards_n].tolist()]
-    train_shards = [shard_paths[int(i)] for i in shard_idx[val_shards_n:].tolist()]
+    shard_paths_set = {str(p) for p in shard_paths}
+
+    train_shards: List[Path]
+    val_shards: List[Path]
+    if resume_ckpt is not None and isinstance(resume_ckpt.get("data_shards_train"), list) and isinstance(
+        resume_ckpt.get("data_shards_val"), list
+    ):
+        train_raw = [str(x) for x in resume_ckpt.get("data_shards_train", [])]
+        val_raw = [str(x) for x in resume_ckpt.get("data_shards_val", [])]
+        # Filter to shards that still exist; if dataset changed, fall back to re-splitting.
+        if all(p in shard_paths_set for p in train_raw) and all(p in shard_paths_set for p in val_raw):
+            train_shards = [Path(p) for p in train_raw]
+            val_shards = [Path(p) for p in val_raw]
+        else:
+            train_shards = []
+            val_shards = []
+    else:
+        train_shards = []
+        val_shards = []
+
+    if len(train_shards) == 0 or len(val_shards) == 0:
+        shard_idx = np.arange(len(shard_paths), dtype=np.int64)
+        rng.shuffle(shard_idx)
+        val_shards_n = int(round(float(args.val_split) * float(len(shard_paths))))
+        val_shards_n = int(min(max(val_shards_n, 1), max(1, len(shard_paths) - 1)))
+        val_shards = [shard_paths[int(i)] for i in shard_idx[:val_shards_n].tolist()]
+        train_shards = [shard_paths[int(i)] for i in shard_idx[val_shards_n:].tolist()]
 
     train_ds = StreamingEndgameDataset(
         shard_dir=args.data_dir,
@@ -287,15 +360,28 @@ def main(argv: Optional[list[str]] = None) -> int:
         collate_fn=collate_samples,
     )
 
-    cfg = ModelConfig(
-        channels=int(args.channels),
-        blocks=int(args.blocks),
-        norm=str(args.norm),
-        dropout=float(args.dropout),
-    )
+    if resume_ckpt is not None and isinstance(resume_ckpt.get("cfg"), dict):
+        cfg = ModelConfig(**{k: resume_ckpt["cfg"][k] for k in ("channels", "blocks", "norm", "dropout") if k in resume_ckpt["cfg"]})
+    else:
+        cfg = ModelConfig(
+            channels=int(args.channels),
+            blocks=int(args.blocks),
+            norm=str(args.norm),
+            dropout=float(args.dropout),
+        )
     model = HexPolicyValueNet(cfg).to(device)
 
-    if args.load_path is not None:
+    if bool(args.resume):
+        # Restore model weights from resume checkpoint.
+        assert resume_ckpt is not None
+        if "state_dict" not in resume_ckpt:
+            raise RuntimeError("Resume checkpoint missing 'state_dict'")
+        missing, unexpected = model.load_state_dict(resume_ckpt["state_dict"], strict=False)
+        if missing or unexpected:
+            print(f"resume: loaded state_dict (non-strict). missing={len(missing)} unexpected={len(unexpected)}")
+        else:
+            print("resume: loaded state_dict")
+    elif args.load_path is not None:
         load_path = Path(args.load_path)
         if not load_path.exists():
             raise FileNotFoundError(f"--load-path not found: {load_path}")
@@ -341,11 +427,50 @@ def main(argv: Optional[list[str]] = None) -> int:
             opt, T_max=int(args.epochs), eta_min=float(args.lr_min)
         )
 
-    best_val_acc = -1.0
-    best_val_optimal_top1 = -1.0
-    args.save_path.parent.mkdir(parents=True, exist_ok=True)
+    # Restore optimizer/scheduler/scaler + RNG state for true resume.
+    if resume_ckpt is not None:
+        if isinstance(resume_ckpt.get("opt_state_dict"), dict):
+            opt.load_state_dict(resume_ckpt["opt_state_dict"])
+            print("resume: loaded optimizer state")
 
-    for epoch in range(1, int(args.epochs) + 1):
+        if scheduler is not None and isinstance(resume_ckpt.get("scheduler_state_dict"), dict):
+            try:
+                scheduler.load_state_dict(resume_ckpt["scheduler_state_dict"])
+                print("resume: loaded scheduler state")
+            except Exception as e:
+                print(f"resume: failed to load scheduler state ({e}); continuing with fresh scheduler")
+
+        if isinstance(resume_ckpt.get("scaler_state_dict"), dict):
+            try:
+                scaler.load_state_dict(resume_ckpt["scaler_state_dict"])
+                print("resume: loaded amp scaler state")
+            except Exception as e:
+                print(f"resume: failed to load scaler state ({e}); continuing")
+
+        # RNG restore (best-effort).
+        if isinstance(resume_ckpt.get("rng_numpy_state"), dict):
+            try:
+                rng.bit_generator.state = resume_ckpt["rng_numpy_state"]
+            except Exception:
+                pass
+        if resume_ckpt.get("rng_torch_state") is not None:
+            try:
+                torch.set_rng_state(resume_ckpt["rng_torch_state"])
+            except Exception:
+                pass
+        if device.type == "cuda" and resume_ckpt.get("rng_cuda_state_all") is not None:
+            try:
+                torch.cuda.set_rng_state_all(resume_ckpt["rng_cuda_state_all"])
+            except Exception:
+                pass
+    args.save_path.parent.mkdir(parents=True, exist_ok=True)
+    save_last_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Align shard-local sampler with resumed epoch, so shuffling continues smoothly.
+    if resume_ckpt is not None:
+        train_batch_sampler.set_epoch(int(resume_ckpt.get("sampler_epoch", start_epoch - 1)))
+
+    for epoch in range(int(start_epoch), int(args.epochs) + 1):
         model.train()
         train_loss = 0.0
         steps = 0
@@ -486,6 +611,26 @@ def main(argv: Optional[list[str]] = None) -> int:
             lr_now = float(opt.param_groups[0]["lr"])
             print(f"lr={lr_now:.6g}")
 
+        # Save resumable "last" checkpoint every epoch.
+        last_ckpt = {
+            "epoch": int(epoch),
+            "state_dict": model.state_dict(),
+            "cfg": asdict(model.cfg),
+            "opt_state_dict": opt.state_dict(),
+            "scheduler_state_dict": scheduler.state_dict() if scheduler is not None else None,
+            "scaler_state_dict": scaler.state_dict() if use_amp else None,
+            "best_val_acc": float(best_val_acc),
+            "best_val_optimal_top1": float(best_val_optimal_top1),
+            "data_shards_train": [str(p) for p in train_shards],
+            "data_shards_val": [str(p) for p in val_shards],
+            "sampler_epoch": int(epoch),
+            "rng_numpy_state": rng.bit_generator.state,
+            "rng_torch_state": torch.get_rng_state().cpu(),
+            "rng_cuda_state_all": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
+            "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
+        }
+        torch.save(last_ckpt, save_last_path)
+
         # Save best by val_optimal_top1 (better metric when policy labels are soft).
         if val_optimal_top1 > best_val_optimal_top1:
             best_val_optimal_top1 = val_optimal_top1
@@ -499,6 +644,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                     "val_weighted_precision": w_prec,
                     "val_weighted_f1": w_f1,
                 },
+                "epoch": int(epoch),
             }
             torch.save(ckpt, args.save_path)
             print(f"saved: {args.save_path} (val_optimal_top1={val_optimal_top1:.4f})")
