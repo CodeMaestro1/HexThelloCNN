@@ -1,11 +1,19 @@
 from __future__ import annotations
 
 import argparse
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
+
+try:  # pragma: no cover
+    from tqdm import tqdm  # type: ignore
+
+    _TQDM = tqdm
+except Exception:  # pragma: no cover
+    _TQDM = None
 
 
 def _require_torch():
@@ -142,7 +150,23 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     total = Metrics(n=0, acc=0.0, optimal_top1=0.0, optimal_top3=0.0, optimal_top5=0.0, loss=0.0)
     with torch.no_grad():
-        for batch in val_loader:
+        n_batches = None
+        try:
+            n_batches = len(val_loader)
+        except Exception:  # pragma: no cover
+            n_batches = None
+
+        print(f"evaluating {total.n} samples...")
+        if n_batches is not None:
+            print(f"n_val_batches={n_batches}")
+
+        start_t = time.time()
+        last_t = start_t
+        val_iter = val_loader
+        if _TQDM is not None and n_batches is not None:
+            val_iter = _TQDM(val_loader, desc="eval", unit="batch")
+
+        for i, batch in enumerate(val_iter, start=1):
             x = batch.x.to(device, non_blocking=(device.type == "cuda"))
             policy = batch.policy.to(device, non_blocking=(device.type == "cuda"))
             value = batch.value.to(device, non_blocking=(device.type == "cuda"))
@@ -151,6 +175,18 @@ def main(argv: Optional[list[str]] = None) -> int:
             v = v.squeeze(1)
             m = _compute_metrics(torch, logits, policy, v, value, value_weight=float(args.value_weight))
             total = _add(total, m)
+
+            if _TQDM is None and (i == 1 or i % 50 == 0):
+                now = time.time()
+                dt = now - last_t
+                elapsed = now - start_t
+                last_t = now
+                rate = (50.0 / dt) if i > 1 and dt > 0 else (i / elapsed if elapsed > 0 else 0.0)
+                if n_batches is not None and rate > 0:
+                    remaining = max(0.0, (n_batches - i) / rate)
+                    print(f"eval progress: {i}/{n_batches} batches | {rate:.2f} batch/s | eta~{remaining/60.0:.1f} min")
+                elif rate > 0:
+                    print(f"eval progress: {i} batches | {rate:.2f} batch/s")
 
     print(f"ckpt={args.ckpt}")
     print(f"n_val={total.n}")
