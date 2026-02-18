@@ -345,7 +345,56 @@ int main(int argc, char **argv)
 
                 // Authoritative legality enforcement in C.
                 // If Python returns an illegal move anyway, fall back to first legal.
-                if (proposed.tile[0] != NULL_MOVE && !isLegalMove(&gamePosition, &proposed))
+                // Also: never send NULL_MOVE if any legal move exists (can happen if
+                // the model/bridge returns NULL or if colors desync).
+                if (proposed.tile[0] == NULL_MOVE)
+                {
+                    char c0 = myColor;
+                    char c1 = getOtherSide(myColor);
+                    int picked = 0;
+
+                    // Prefer our assigned color, but if it can't move and the other can,
+                    // pick for the other color (avoids server-side technical loss).
+                    if (canMove(&gamePosition, c0))
+                    {
+                        for (int r = 0; r < ARRAY_BOARD_SIZE && !picked; r++)
+                        {
+                            for (int c = 0; c < ARRAY_BOARD_SIZE && !picked; c++)
+                            {
+                                if (isLegal(&gamePosition, (short)r, (short)c, c0))
+                                {
+                                    proposed.tile[0] = (signed char)r;
+                                    proposed.tile[1] = (signed char)c;
+                                    proposed.color = c0;
+                                    picked = 1;
+                                }
+                            }
+                        }
+                    }
+                    else if (canMove(&gamePosition, c1))
+                    {
+                        for (int r = 0; r < ARRAY_BOARD_SIZE && !picked; r++)
+                        {
+                            for (int c = 0; c < ARRAY_BOARD_SIZE && !picked; c++)
+                            {
+                                if (isLegal(&gamePosition, (short)r, (short)c, c1))
+                                {
+                                    proposed.tile[0] = (signed char)r;
+                                    proposed.tile[1] = (signed char)c;
+                                    proposed.color = c1;
+                                    picked = 1;
+                                }
+                            }
+                        }
+                    }
+                    if (!picked)
+                    {
+                        proposed.tile[0] = NULL_MOVE;
+                        proposed.tile[1] = 0;
+                        proposed.color = myColor;
+                    }
+                }
+                else if (!isLegalMove(&gamePosition, &proposed))
                 {
                     int picked = 0;
                     for (int r = 0; r < ARRAY_BOARD_SIZE && !picked; r++)
