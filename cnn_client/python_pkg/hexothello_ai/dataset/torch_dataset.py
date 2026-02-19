@@ -16,7 +16,7 @@ try:  # pragma: no cover
 except Exception:  # pragma: no cover
     _TQDM = None
 
-from .endgame_generator import load_npz_gz
+from .shard_io import load_npz_gz
 
 try:  # pragma: no cover
     import torch
@@ -86,7 +86,7 @@ def _read_turn_len_npz_gz(path: Path) -> int:
 
 
 class StreamingEndgameDataset(Dataset):
-    """Map-style dataset over `.npz.gz` shards produced by endgame_generator.
+    """Map-style dataset over `.npz.gz` shards produced by dataset generators.
 
     "Streaming" here means:
     - we only keep at most `cache_shards` shards decompressed in memory

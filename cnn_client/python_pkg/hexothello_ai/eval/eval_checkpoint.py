@@ -4,7 +4,7 @@ import argparse
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 import numpy as np
 
@@ -90,6 +90,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
     from torch.utils.data import DataLoader, Subset
 
+    from ..dataset.shard_io import load_npz_gz
     from ..dataset.torch_dataset import StreamingEndgameDataset, collate_samples
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
 
@@ -103,6 +104,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--cache-shards", type=int, default=2)
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--value-weight", type=float, default=1.0)
+    p.add_argument(
+        "--split-mode",
+        type=str,
+        default="auto",
+        choices=["auto", "sample", "shard"],
+        help="Validation split strategy. 'sample' matches old behavior but can be extremely slow on many .npz.gz shards. 'shard' is much faster.",
+    )
+    p.add_argument("--max-val-batches", type=int, default=0, help="If >0, stop after this many val batches")
+    p.add_argument("--max-val-samples", type=int, default=0, help="If >0, stop after this many val samples")
     args = p.parse_args(argv)
 
     device = (
@@ -111,29 +121,51 @@ def main(argv: Optional[list[str]] = None) -> int:
         else torch.device("cpu")
     )
 
-    ds = StreamingEndgameDataset(
+    ds_all = StreamingEndgameDataset(
         shard_dir=args.data_dir,
         cache_shards=int(args.cache_shards),
         include_debug=False,
         device=None,
     )
 
-    n = len(ds)
-    idx = np.arange(n, dtype=np.int64)
+    split_mode = str(args.split_mode).lower().strip()
+    if split_mode == "auto":
+        # Heuristic: sample-level Subset becomes painfully slow when there are many compressed shards.
+        split_mode = "shard" if len(ds_all.shards) >= 50 else "sample"
+
     rng = np.random.default_rng(int(args.seed))
-    rng.shuffle(idx)
-    val_n = int(round(float(args.val_split) * n))
-    val_idx = idx[:val_n].tolist()
-    val_loader = DataLoader(
-        Subset(ds, val_idx),
-        batch_size=int(args.batch_size),
-        shuffle=False,
-        num_workers=int(args.num_workers),
-        persistent_workers=int(args.num_workers) > 0,
-        prefetch_factor=2 if int(args.num_workers) > 0 else None,
-        pin_memory=(device.type == "cuda"),
-        collate_fn=collate_samples,
-    )
+
+    val_shards: List[Path] = []
+
+    if split_mode == "sample":
+        n = len(ds_all)
+        idx = np.arange(n, dtype=np.int64)
+        rng.shuffle(idx)
+        val_n = int(round(float(args.val_split) * n))
+        val_idx = idx[:val_n].tolist()
+        val_ds = Subset(ds_all, val_idx)
+        val_loader = DataLoader(
+            val_ds,
+            batch_size=int(args.batch_size),
+            shuffle=False,
+            num_workers=int(args.num_workers),
+            persistent_workers=int(args.num_workers) > 0,
+            prefetch_factor=2 if int(args.num_workers) > 0 else None,
+            pin_memory=(device.type == "cuda"),
+            collate_fn=collate_samples,
+        )
+        val_n_eff = int(val_n)
+    else:
+        # Shard-level split: much faster because iteration is mostly sequential within shards.
+        shards = list(ds_all.shards)
+        shard_idx = np.arange(len(shards), dtype=np.int64)
+        rng.shuffle(shard_idx)
+        val_shards_n = int(round(float(args.val_split) * float(len(shards))))
+        val_shards_n = int(min(max(val_shards_n, 1), max(1, len(shards) - 1)))
+        val_shards = [Path(shards[int(i)]) for i in shard_idx[:val_shards_n].tolist()]
+        # We'll evaluate shard-by-shard directly (no DataLoader) to avoid per-sample __getitem__/collate overhead.
+        val_loader = None
+        val_n_eff = 0
 
     # Safer loading: avoids pickle execution for untrusted checkpoints.
     # Falls back for older PyTorch versions that don't support weights_only.
@@ -149,44 +181,107 @@ def main(argv: Optional[list[str]] = None) -> int:
     model.eval()
 
     total = Metrics(n=0, acc=0.0, optimal_top1=0.0, optimal_top3=0.0, optimal_top5=0.0, loss=0.0)
-    with torch.no_grad():
-        n_batches = None
-        try:
-            n_batches = len(val_loader)
-        except Exception:  # pragma: no cover
-            n_batches = None
+    max_val_batches = int(args.max_val_batches)
+    max_val_samples = int(args.max_val_samples)
+    batch_size = int(args.batch_size)
 
-        print(f"evaluating {total.n} samples...")
-        if n_batches is not None:
-            print(f"n_val_batches={n_batches}")
-
+    with torch.inference_mode():
         start_t = time.time()
         last_t = start_t
-        val_iter = val_loader
-        if _TQDM is not None and n_batches is not None:
-            val_iter = _TQDM(val_loader, desc="eval", unit="batch")
+        batch_i = 0
 
-        for i, batch in enumerate(val_iter, start=1):
-            x = batch.x.to(device, non_blocking=(device.type == "cuda"))
-            policy = batch.policy.to(device, non_blocking=(device.type == "cuda"))
-            value = batch.value.to(device, non_blocking=(device.type == "cuda"))
+        if split_mode == "sample":
+            assert val_loader is not None
+            n_batches = None
+            try:
+                n_batches = len(val_loader)
+            except Exception:  # pragma: no cover
+                n_batches = None
 
-            logits, v = model(x)
-            v = v.squeeze(1)
-            m = _compute_metrics(torch, logits, policy, v, value, value_weight=float(args.value_weight))
-            total = _add(total, m)
+            print(f"split_mode={split_mode} n_val={val_n_eff}")
+            if n_batches is not None:
+                print(f"n_val_batches={n_batches}")
 
-            if _TQDM is None and (i == 1 or i % 50 == 0):
-                now = time.time()
-                dt = now - last_t
-                elapsed = now - start_t
-                last_t = now
-                rate = (50.0 / dt) if i > 1 and dt > 0 else (i / elapsed if elapsed > 0 else 0.0)
-                if n_batches is not None and rate > 0:
-                    remaining = max(0.0, (n_batches - i) / rate)
-                    print(f"eval progress: {i}/{n_batches} batches | {rate:.2f} batch/s | eta~{remaining/60.0:.1f} min")
-                elif rate > 0:
-                    print(f"eval progress: {i} batches | {rate:.2f} batch/s")
+            val_iter = val_loader
+            if _TQDM is not None and n_batches is not None:
+                val_iter = _TQDM(val_loader, desc="eval", unit="batch")
+
+            for i, batch in enumerate(val_iter, start=1):
+                batch_i = i
+                x = batch.x.to(device, non_blocking=(device.type == "cuda"))
+                policy = batch.policy.to(device, non_blocking=(device.type == "cuda"))
+                value = batch.value.to(device, non_blocking=(device.type == "cuda"))
+
+                logits, v = model(x)
+                v = v.squeeze(1)
+                m = _compute_metrics(torch, logits, policy, v, value, value_weight=float(args.value_weight))
+                total = _add(total, m)
+
+                if _TQDM is None and (i == 1 or i % 50 == 0):
+                    now = time.time()
+                    dt = now - last_t
+                    elapsed = now - start_t
+                    last_t = now
+                    rate = (50.0 / dt) if i > 1 and dt > 0 else (i / elapsed if elapsed > 0 else 0.0)
+                    if n_batches is not None and rate > 0:
+                        remaining = max(0.0, (n_batches - i) / rate)
+                        print(f"eval progress: {i}/{n_batches} batches | {rate:.2f} batch/s | eta~{remaining/60.0:.1f} min")
+                    elif rate > 0:
+                        print(f"eval progress: {i} batches | {rate:.2f} batch/s")
+
+                if max_val_batches > 0 and i >= max_val_batches:
+                    break
+                if max_val_samples > 0 and total.n >= max_val_samples:
+                    break
+        else:
+            # Fast shard-wise eval.
+            if _TQDM is not None:
+                shard_iter = _TQDM(val_shards, desc="eval_shards", unit="shard")
+            else:
+                shard_iter = val_shards
+
+            # Optional: estimate size cheaply via turn length reads already done by ds_all.
+            print(f"split_mode={split_mode} n_val_shards={len(val_shards)}")
+
+            for shard_path in shard_iter:
+                arrs = load_npz_gz(Path(shard_path))
+                x_cpu = torch.from_numpy(arrs["x"])  # float32 [N,C,H,W]
+                policy_cpu = torch.from_numpy(arrs["policy"])  # float32 [N,A]
+                value_cpu = torch.from_numpy(arrs["value"])  # float32 [N]
+
+                n = int(x_cpu.shape[0])
+                val_n_eff += n
+                for start in range(0, n, batch_size):
+                    end = min(n, start + batch_size)
+                    batch_i += 1
+
+                    xb = x_cpu[start:end].to(device, non_blocking=(device.type == "cuda"))
+                    pb = policy_cpu[start:end].to(device, non_blocking=(device.type == "cuda"))
+                    vb = value_cpu[start:end].to(device, non_blocking=(device.type == "cuda"))
+
+                    logits, v = model(xb)
+                    v = v.squeeze(1)
+                    m = _compute_metrics(torch, logits, pb, v, vb, value_weight=float(args.value_weight))
+                    total = _add(total, m)
+
+                    if _TQDM is None and (batch_i == 1 or batch_i % 50 == 0):
+                        now = time.time()
+                        dt = now - last_t
+                        elapsed = now - start_t
+                        last_t = now
+                        rate = (50.0 / dt) if batch_i > 1 and dt > 0 else (batch_i / elapsed if elapsed > 0 else 0.0)
+                        if rate > 0:
+                            print(f"eval progress: {batch_i} batches | {rate:.2f} batch/s")
+
+                    if max_val_batches > 0 and batch_i >= max_val_batches:
+                        break
+                    if max_val_samples > 0 and total.n >= max_val_samples:
+                        break
+
+                if max_val_batches > 0 and batch_i >= max_val_batches:
+                    break
+                if max_val_samples > 0 and total.n >= max_val_samples:
+                    break
 
     print(f"ckpt={args.ckpt}")
     print(f"n_val={total.n}")

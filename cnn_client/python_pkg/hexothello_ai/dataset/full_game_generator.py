@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from .shard_io import load_npz_gz
+
 import numpy as np
 
 try:  # pragma: no cover
@@ -122,13 +124,6 @@ def _write_npz_gz(path: Path, arrays: Dict[str, np.ndarray]) -> None:
     data = buf.getvalue()
     with gzip.open(path, "wb", compresslevel=6) as f:
         f.write(data)
-
-
-def load_npz_gz(path: Path) -> Dict[str, np.ndarray]:
-    with gzip.open(path, "rb") as f:
-        raw = f.read()
-    with np.load(io.BytesIO(raw), allow_pickle=False) as z:
-        return {k: z[k] for k in z.files}
 
 
 def _resume_state_path(out_dir: Path) -> Path:

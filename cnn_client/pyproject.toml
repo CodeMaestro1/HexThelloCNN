@@ -27,5 +27,6 @@ package-dir = {"" = "python_pkg"}
 
 [tool.setuptools.packages.find]
 where = ["python_pkg"]
+namespaces = true
 
 # Note: extension build is defined in setup.py for portability.

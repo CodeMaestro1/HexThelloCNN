@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pybind11.setup_helpers import Pybind11Extension, build_ext
 from setuptools import setup
-from setuptools import find_packages
+from setuptools import find_namespace_packages
 
 ROOT = Path(__file__).resolve().parent
 
@@ -28,7 +28,7 @@ setup(
     name="hexothello-cnn-client",
     version="0.0.1",
     package_dir={"": "python_pkg"},
-    packages=find_packages("python_pkg"),
+    packages=find_namespace_packages("python_pkg"),
     ext_modules=ext_modules,
     cmdclass={"build_ext": build_ext},
 )
