@@ -7,23 +7,19 @@ import io
 import json
 import multiprocessing as mp
 import time
-import multiprocessing as mp
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .shard_io import load_npz_gz
-
 import numpy as np
 
+# ---- Optional dependencies (kept optional so dataset code can run lightweight) ----
 try:  # pragma: no cover
-    from tqdm import tqdm  # type: ignore
-
-    _TQDM = tqdm
+    from tqdm import tqdm as _TQDM  # type: ignore
 except Exception:  # pragma: no cover
     _TQDM = None
 
-try:
+try:  # pragma: no cover
     import hexothello_rules as rules  # type: ignore
 except Exception:  # pragma: no cover
     rules = None
