@@ -1,113 +1,160 @@
-TUC Hexthello v0.98b
---------------------------------------------------
-Author: Ioannis Skoulakis
-Affiliation: Technical University of Crete, Greece
---------------------------------------------------
+# Daedalus
 
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Poetry](https://img.shields.io/badge/Poetry-%233B82F6.svg?style=for-the-badge&logo=poetry&logoColor=0B3D8D)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 
-Poetry workflow (recommended)
-----------------------------
+## Introduction
+This project was created as part of the course *Autonomous Agents* at the Technical University of Crete.
+It implements a HexThello (Othello variant) player called **Daedalus**, using CNN-based evaluation.
+It is based on previous work by Ioannis Skoulakis (TUC).
 
-This repo includes a root-level Poetry environment to manage an in-project
-virtualenv (`.venv/`). The actual rules bridge package lives in `cnn_client/` and
-is installed into that Poetry env via `pip` (so we don't have to convert
-`cnn_client/` into a Poetry project).
+## Prerequisites
+- Linux
+- Python 3.10–3.12 (Python 3.12 recommended)
+- Poetry
+- Build prerequisites (Ubuntu/Debian):
+  - `sudo apt update`
+  - `sudo apt install -y build-essential python3.12-dev`
 
-1) Create venv + install deps
+## Setup (Poetry)
+This repo uses a root-level Poetry environment (in-project `.venv/`).
+The actual rules bridge + Python package live in `cnn_client/` and are installed into that Poetry venv via `pip`.
 
-	- `poetry install`
+1) Create the Poetry env + install dependencies
 
-	If you see build errors like `fatal error: Python.h: No such file or directory`,
-	install build prerequisites (Ubuntu/Debian):
-	- `sudo apt update`
-	- `sudo apt install -y build-essential python3.12-dev`
-	And make sure Poetry uses Python 3.12:
-	- `poetry env use python3.12`
+```bash
+# Optional (recommended on Ubuntu/Debian): make Poetry use Python 3.12
+# poetry env use python3.12
+
+poetry install
+```
 
 2) Build/install the authoritative rules bridge + Python package
 
-	- `poetry run python -m pip install -e cnn_client`
+```bash
+poetry run python -m pip install -e cnn_client
+```
 
-3) Generate a small dataset (smoke test)
+3) (Optional) Install ML dependencies for training/inference
 
-	- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 5 --out dataset --endgame-empties 10`
+```bash
+poetry install --with ml
+poetry run python -m pip install -e cnn_client
+```
 
-4) Generate the full dataset (~1k games)
+Note: the `ml` group is configured to install **CPU-only** PyTorch by default.
+If you have an NVIDIA GPU and want CUDA acceleration, install a CUDA-enabled PyTorch wheel (example for CUDA 11.8):
 
-	- `poetry run python -m hexothello_ai.dataset.endgame_generator --games 1000 --out dataset --endgame-empties 10`
+```bash
+nvidia-smi
+```
 
-Outputs:
+For a GTX 1080 Ti, CUDA 11.8 wheels are usually a good default.
 
-- `dataset/endgame_white_*.npz.gz`
-- `dataset/endgame_black_*.npz.gz`
+```bash
+poetry run python -c "import torch; print('cuda_available', torch.cuda.is_available())"
+poetry run python -m pip uninstall -y torch
+poetry run python -m pip install --index-url https://download.pytorch.org/whl/cu118 torch
+poetry run python -c "import torch; print('cuda_available', torch.cuda.is_available()); print('gpu', torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)"
+```
 
+If you ever see `ModuleNotFoundError: No module named 'hexothello_ai'`, make sure you're running inside Poetry:
 
-Training HexCNN
----------------
+```bash
+poetry env info --path
+poetry run python -c "import sys; print(sys.executable)"
+poetry run python -m pip install -e cnn_client
+```
 
-1) Install training deps (cloud recommended)
+## Usage
+Depending on what you want to do:
+1. Generate a dataset
+2. Train a model
+3. Play with Daedalus (GUI + server + CNN client)
 
-	- `poetry install --with ml`
-	- `poetry run python -m pip install -e cnn_client`
+### Generate a dataset
+Generate a dataset of full games (MCTS for opening/midgame + exact solver labels in the last N empties):
 
-	Notes:
-	- `--with ml` installs CPU-only PyTorch wheels by default (see `pytorch-cpu` source in `pyproject.toml`).
-	- If you previously tried installing CUDA wheels and hit “No space left on device”, clear caches:
-	  - `rm -rf ~/.cache/pip ~/.cache/pypoetry`
-	  - `poetry env remove --all` (then re-run `poetry install --with ml`)
+Small smoke test:
 
-2) Train + print metrics + save checkpoint
+```bash
+poetry run python -m hexothello_ai.dataset.full_game_generator \
+  --out dataset_full_smoke \
+  --games 5 \
+  --workers 1 \
+  --shard-games 5 \
+  --endgame-empties 10 \
+  --mcts-sims 96 \
+  --mcts-leaf-eval rollout
+```
 
-	- `poetry run python -m hexothello_ai.train.train_hexcnn --data-dir dataset --epochs 5 --batch-size 256 --save-path models/hexcnn_endgame.pt`
+A larger run:
 
-The trainer prints (validation):
+```bash
+poetry run python -m hexothello_ai.dataset.full_game_generator \
+  --out dataset_full_v5 \
+  --games 100 \
+  --workers 2 \
+  --shard-games 25 \
+  --endgame-empties 10 \
+  --mcts-sims 96 \
+  --mcts-leaf-eval rollout \
+  --mcts-rollout-max-plies 80 \
+  --record-every 1
+```
 
-- accuracy (top-1)
-- weighted precision
-- weighted F1
+Outputs (in the `--out` directory):
+- `fullgame_white_*.npz.gz`
+- `fullgame_black_*.npz.gz`
+- `fullgame_resume_state_w*.json` (one per worker, if `--resume` is used)
 
+### Train a model
+Train HexCNN using dataset shards (supports both `endgame_*.npz.gz` and `fullgame_*.npz.gz` shards):
 
-Using the trained model (no retraining)
---------------------------------------
+```bash
+poetry run python -m hexothello_ai.train.train_hexcnn \
+  --device auto \
+  --data-dir dataset_full_v5 \
+  --epochs 10 \
+  --batch-size 256 \
+  --channels 64 \
+  --blocks 6 \
+  --norm batch \
+  --dropout 0.1 \
+  --scheduler cosine \
+  --weight-decay 1e-4 \
+  --cache-shards 1 \
+  --num-workers 2 \
+  --persistent-workers \
+  --save-path models/my_model.pt
+```
 
-Inference will auto-load a checkpoint if present:
+Notes:
+- Use `--device cuda` to force CUDA (will error if CUDA PyTorch is not installed).
+- If you get DataLoader warnings/errors, start with `--num-workers 0` and scale up.
 
-- set `HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt`, or
-- place the checkpoint at `models/hexcnn_endgame.pt`
+### Play with Daedalus
+If you want the GUI, you typically need **two** terminals (GUI server + CNN client).
+If you don't need the GUI, you can skip the GUI server.
 
+Terminal A (GUI server):
 
-C server smoke test (cnnClient)
--------------------------------
-
-`cnnClient` embeds Python. It must be built/linked against a Python that can import
-`hexothello_ai` and has `torch` installed.
-
-Typical flow (two terminals):
-
-1) Terminal A: start server
-	- `make server`
-	- `./server`
-
-2) Terminal B: build + run CNN client
-	- `make cnnClient`
-	- `HEXOTHELLO_MODEL_PATH=models/hexcnn_endgame.pt ./cnnClient`
-
-
-Requirements:
-
-* any Linux distribution
-
-Compilation:
-
-* make [all]  - to build client and server
-* make client - to build just the client
-* make server - to build just the server
-
-Execution:
-
+```bash
+make
 ./guiServer
-./server [-p port] [-g number_of_games] [-s (swap color after each game)]
-./client [-i ip] [-p port]
+```
 
---------------------------------------------------
+If everything is OK, it prints:
 
+```text
+Listening to port: 6002...
+```
+
+Terminal B (CNN client):
+
+```bash
+make cnnClient
+poetry run python -m pip install -e cnn_client
+HEXOTHELLO_MODEL_PATH=models/my_model.pt poetry run ./cnnClient
+```
