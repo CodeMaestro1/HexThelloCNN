@@ -5,7 +5,9 @@ from typing import Callable, Dict, Optional, Tuple
 
 import numpy as np
 
-import hexothello_rules as rules
+from ..utils.rules import optional_hexothello_rules, require_hexothello_rules
+
+rules = optional_hexothello_rules()
 
 
 PolicyValueFn = Callable[["rules.Position", int], Tuple[np.ndarray, float]]
@@ -37,7 +39,8 @@ class MCTS:
         self.c_puct = float(c_puct)
         self.sims = int(sims)
 
-        n = int(getattr(rules, "ARRAY_BOARD_SIZE"))
+        self._r = require_hexothello_rules()
+        n = int(getattr(self._r, "ARRAY_BOARD_SIZE"))
         self._actions = int(n * n + 1)
         self._n = n
 
@@ -47,10 +50,16 @@ class MCTS:
         if priors.shape != (self._actions,):
             raise ValueError(f"priors must have shape {(self._actions,)}, got {priors.shape}")
 
-        legal = rules.legal_moves(node.pos, chr(int(node.to_play)))
+        legal = self._r.legal_moves(node.pos, chr(int(node.to_play)))
         if len(legal) == 0:
             # Only NULL move.
-            node.children = {self._actions - 1: Node(pos=rules.apply_null_move(node.pos), to_play=1 - int(node.to_play), prior=1.0)}
+            node.children = {
+                self._actions - 1: Node(
+                    pos=self._r.apply_null_move(node.pos),
+                    to_play=1 - int(node.to_play),
+                    prior=1.0,
+                )
+            }
             return float(value)
 
         children: Dict[int, Node] = {}
@@ -62,7 +71,7 @@ class MCTS:
             if p < 0:
                 p = 0.0
             total_p += p
-            next_pos = rules.apply_move(node.pos, int(r), int(c), chr(int(node.to_play)))
+            next_pos = self._r.apply_move(node.pos, int(r), int(c), chr(int(node.to_play)))
             children[a] = Node(pos=next_pos, to_play=1 - int(node.to_play), prior=p)
 
         if total_p <= 0.0:

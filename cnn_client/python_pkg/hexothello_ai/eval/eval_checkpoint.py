@@ -90,7 +90,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
     from torch.utils.data import DataLoader, Subset
 
-    from ..dataset.shard_io import load_npz_gz
+    from ..utils.shard_io import load_npz_gz
     from ..dataset.torch_dataset import StreamingEndgameDataset, collate_samples
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
 

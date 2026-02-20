@@ -11,7 +11,7 @@ from typing import Any, Dict
 
 import numpy as np
 
-from .shard_io import load_npz_gz
+from ..utils.shard_io import load_npz_gz
 
 
 def generate_fullgame_dataset_parallel(out_dir: Path, games: int, workers: int = 1, **kwargs: Any) -> None:

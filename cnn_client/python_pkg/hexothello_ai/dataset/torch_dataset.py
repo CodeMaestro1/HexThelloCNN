@@ -16,7 +16,7 @@ try:  # pragma: no cover
 except Exception:  # pragma: no cover
     _TQDM = None
 
-from .shard_io import load_npz_gz
+from ..utils.shard_io import load_npz_gz
 
 try:  # pragma: no cover
     import torch

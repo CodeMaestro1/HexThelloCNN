@@ -2,9 +2,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import gzip
-import io
-import json
 import multiprocessing as mp
 import time
 from dataclasses import dataclass
@@ -19,50 +16,32 @@ try:  # pragma: no cover
 except Exception:  # pragma: no cover
     _TQDM = None
 
-try:  # pragma: no cover
-    import hexothello_rules as rules  # type: ignore
-except Exception:  # pragma: no cover
-    rules = None
+from ..utils.shard_io import write_npz_gz
+from ..utils.resume_state import atomic_write_json, load_resume_state, resume_state_path, resume_state_path_worker
 
 from ..encoding.board_encoder import ACTIONS, H, W, action_index, encode_board, encode_position
 from ..mcts.mcts import MCTS, Node
+from ..utils.rules import color_to_cchar as _color_to_cchar
+from ..utils.rules import color_to_int as _color_to_int
+from ..utils.rules import require_hexothello_rules as _require_rules
 
 WHITE = 0
 BLACK = 1
 
 
-def _require_rules() -> Any:
-    if rules is None:
-        raise RuntimeError(
-            "hexothello_rules is not available. Build it with `poetry run python -m pip install -e cnn_client`."
-        )
-    return rules
-
-
-def _color_to_int(v: Any) -> int:
-    if isinstance(v, (int, np.integer)):
-        return int(v)
-    if isinstance(v, (bytes, bytearray)) and len(v) >= 1:
-        return int(v[0])
-    if isinstance(v, str) and len(v) == 1:
-        return ord(v)
-    return int(v)
-
-
-def _color_to_cchar(v: Any) -> str:
-    if isinstance(v, str) and len(v) == 1:
-        return v
-    if isinstance(v, (bytes, bytearray)) and len(v) >= 1:
-        return chr(int(v[0]))
-    return chr(int(v))
-
-
 def _board_numpy(pos: Any) -> np.ndarray:
+    """
+    Get the board of a position as a numpy array of int8.
+    The exact values depend on the rules implementation but are typically small integers. This function ensures a consistent int8 dtype.
+    """
     r = _require_rules()
     return r.board_numpy(pos).astype(np.int8, copy=False)
 
 
 def _playable_count_from_init() -> int:
+    """
+    Get the total number of playable positions from the initial position. This is used for normalizing value labels.
+    """
     r = _require_rules()
     pos0 = r.init_position()
     b = _board_numpy(pos0)
@@ -71,12 +50,19 @@ def _playable_count_from_init() -> int:
 
 
 def _empty_count(pos: Any) -> int:
+    """
+    Count the number of empty squares in the position. 
+    This is used to determine when to switch from MCTS labels to exact solver labels.
+    """
     r = _require_rules()
     b = _board_numpy(pos)
     return int(np.sum(b == int(getattr(r, "EMPTY", 2))))
 
 
 def _is_terminal(pos: Any) -> bool:
+    """
+    Check if the position is terminal (no legal moves for either player).
+    """
     r = _require_rules()
     turn = _color_to_int(pos.turn)
     other = 1 - turn
@@ -86,6 +72,9 @@ def _is_terminal(pos: Any) -> bool:
 
 
 def _terminal_diff(pos: Any, perspective_color: int) -> int:
+    """
+    Compute the terminal score difference from the perspective of the given color.
+    """
     w, b = pos.score
     if int(perspective_color) == WHITE:
         return int(w) - int(b)
@@ -111,40 +100,6 @@ def _policy_soft(actions: Iterable[int]) -> np.ndarray:
     for x in a:
         p[int(x)] += w
     return p
-
-
-def _write_npz_gz(path: Path, arrays: Dict[str, np.ndarray]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    buf = io.BytesIO()
-    np.savez_compressed(buf, **arrays)
-    data = buf.getvalue()
-    with gzip.open(path, "wb", compresslevel=6) as f:
-        f.write(data)
-
-
-def _resume_state_path(out_dir: Path) -> Path:
-    return out_dir / "fullgame_resume_state.json"
-
-
-def _resume_state_path_worker(out_dir: Path, worker_id: int) -> Path:
-    return out_dir / f"fullgame_resume_state_w{int(worker_id):02d}.json"
-
-
-def _atomic_write_json(path: Path, obj: Dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, indent=2, sort_keys=True))
-    tmp.replace(path)
-
-
-def _load_resume_state(out_dir: Path) -> Optional[Dict[str, Any]]:
-    p = _resume_state_path(out_dir)
-    if not p.exists():
-        return None
-    try:
-        return json.loads(p.read_text())
-    except Exception:
-        return None
 
 
 @dataclass(frozen=True)
@@ -307,7 +262,7 @@ def generate_fullgame_dataset(
             }
             wid = int(worker_id)
             path = out_dir / f"fullgame_{prefix}_w{wid:02d}_s{shard_idx:04d}.npz.gz"
-            _write_npz_gz(path, arrays)
+            write_npz_gz(path, arrays)
             for k in acc.keys():
                 acc[k].clear()
 
@@ -323,14 +278,14 @@ def generate_fullgame_dataset(
         state = None
         # Prefer per-worker resume state when using multiple workers.
         if int(workers) > 1:
-            state_path = _resume_state_path_worker(out_dir, int(worker_id))
+            state_path = resume_state_path_worker(out_dir, int(worker_id))
             if state_path.exists():
                 try:
                     state = json.loads(state_path.read_text())
                 except Exception:
                     state = None
         else:
-            state = _load_resume_state(out_dir)
+            state = load_resume_state(out_dir)
         if state is not None:
             start_game = int(state.get("games_done", 0))
             shard_idx = int(state.get("shard_idx_next", 0))
@@ -506,7 +461,7 @@ def generate_fullgame_dataset(
                     "color_swap_augment": bool(color_swap_augment),
                     "rng_state": rng.bit_generator.state,
                 }
-                _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+                atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
                 last_state_write = now
 
         if _TQDM is None and local_games_done % 25 == 0:
@@ -535,9 +490,9 @@ def generate_fullgame_dataset(
                     "rng_state": rng.bit_generator.state,
                 }
                 if int(workers) > 1:
-                    _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+                    atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
                 else:
-                    _atomic_write_json(_resume_state_path(out_dir), st)
+                    atomic_write_json(resume_state_path(out_dir), st)
 
     flush(shard_idx)
     if bool(resume):
@@ -560,9 +515,9 @@ def generate_fullgame_dataset(
             "rng_state": rng.bit_generator.state,
         }
         if int(workers) > 1:
-            _atomic_write_json(_resume_state_path_worker(out_dir, int(worker_id)), st)
+            atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
         else:
-            _atomic_write_json(_resume_state_path(out_dir), st)
+            atomic_write_json(resume_state_path(out_dir), st)
 
 
 def _worker_entry(kwargs: Dict[str, Any]) -> None:
@@ -601,7 +556,7 @@ def generate_fullgame_dataset_parallel(
         bar.refresh()
 
     def read_done(wid: int) -> int:
-        state_path = _resume_state_path_worker(out_dir, int(wid))
+        state_path = resume_state_path_worker(out_dir, int(wid))
         if not state_path.exists():
             return 0
         try:

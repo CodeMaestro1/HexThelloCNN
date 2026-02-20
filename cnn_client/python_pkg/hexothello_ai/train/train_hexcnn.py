@@ -155,6 +155,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
 
 
 def _pick_device(torch, device_arg: str):
+    """
+    Pick a torch device based on the argument and availability.
+    - If device_arg is "cpu", return torch.device("cpu")
+    - If device_arg is "cuda", return torch.device("cuda")
+    - If device_arg is "auto", return torch.device("cuda") if CUDA is available, otherwise torch.device("cpu")
+    """
     if device_arg == "cpu":
         return torch.device("cpu")
     if device_arg == "cuda":
