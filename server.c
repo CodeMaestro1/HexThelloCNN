@@ -72,6 +72,10 @@ int main( int argc, char **argv )
 
 	for( i = 0; i < numberOfGames; i++ )
 	{
+		if( playerOne.color == WHITE )
+			printf( "GAME %d START: WHITE=%s BLACK=%s\n", i + 1, playerOne.name, playerTwo.name );
+		else
+			printf( "GAME %d START: WHITE=%s BLACK=%s\n", i + 1, playerTwo.name, playerOne.name );
 
 		initPosition( &gamePosition );
 		printPosition( &gamePosition );
