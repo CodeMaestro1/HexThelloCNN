@@ -128,7 +128,21 @@ class MCTS:
             policy[int(a)] = float(ch.visits)
 
         s = float(policy.sum())
-        if s > 0:
+        if s <= 0.0:
+            # With very low sims (e.g. 1), it's possible that no child was ever
+            # selected and all visit counts stay at 0. Fall back to priors so we
+            # still return a legal action.
+            for a, ch in root.children.items():
+                policy[int(a)] = float(max(0.0, ch.prior))
+            s = float(policy.sum())
+            if s <= 0.0:
+                # Last resort: uniform over legal children.
+                u = 1.0 / float(len(root.children))
+                for a in root.children.keys():
+                    policy[int(a)] = float(u)
+                s = float(policy.sum())
+
+        if s > 0.0:
             policy /= s
         best = int(np.argmax(policy))
         return best, policy

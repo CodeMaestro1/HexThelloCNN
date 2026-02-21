@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import multiprocessing as mp
 import time
 from dataclasses import dataclass
@@ -312,7 +313,13 @@ def generate_fullgame_dataset(
             continue
         pos = r.init_position()
         ply = 0
+        max_plies = int(3 * int(playable) + 10)
         while not _is_terminal(pos):
+            if int(ply) > int(max_plies):
+                raise RuntimeError(
+                    f"Runaway game detected: worker={int(worker_id)} game={int(g)} ply={int(ply)} playable={int(playable)}. "
+                    "This usually indicates illegal/no-op moves or a rules/encoding mismatch."
+                )
             empties = _empty_count(pos)
             turn = _color_to_int(pos.turn)
 
@@ -436,33 +443,60 @@ def generate_fullgame_dataset(
 
             ply += 1
 
+            # Heartbeat/progress state so the parent process can show progress/ETA
+            # even when games are slow (update within a game, not only after it ends).
+            if int(workers) > 1:
+                now = time.time()
+                if (now - float(last_state_write)) >= 0.5:
+                    st = {
+                        "games_done": int(g + 1),
+                        "local_games_done": int(local_games_done),
+                        "in_game_ply": int(ply),
+                        "playable": int(playable),
+                        "shard_idx_next": int(shard_idx),
+                        "seed": int(seed),
+                        "endgame_empties": int(endgame_empties),
+                        "shard_games": int(shard_games),
+                        "solver_cache": int(solver_cache),
+                        "mcts_sims": int(mcts_sims),
+                        "mcts_c_puct": float(mcts_c_puct),
+                        "mcts_leaf_eval": str(mcts_leaf_eval),
+                        "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
+                        "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
+                        "mcts_temperature": float(mcts_temperature),
+                        "record_every": int(record_every),
+                        "color_swap_augment": bool(color_swap_augment),
+                        "rng_state": rng.bit_generator.state,
+                    }
+                    atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
+                    last_state_write = now
+
         local_games_done += 1
 
-        # Heartbeat state file so the parent process can show progress even when
-        # shards are large (otherwise it only updates on shard flush).
-        if bool(resume) and int(workers) > 1:
-            now = time.time()
-            if (now - float(last_state_write)) >= 0.5:
-                st = {
-                    "games_done": int(g + 1),
-                    "local_games_done": int(local_games_done),
-                    "shard_idx_next": int(shard_idx),
-                    "seed": int(seed),
-                    "endgame_empties": int(endgame_empties),
-                    "shard_games": int(shard_games),
-                    "solver_cache": int(solver_cache),
-                    "mcts_sims": int(mcts_sims),
-                    "mcts_c_puct": float(mcts_c_puct),
-                    "mcts_leaf_eval": str(mcts_leaf_eval),
-                    "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
-                    "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
-                    "mcts_temperature": float(mcts_temperature),
-                    "record_every": int(record_every),
-                    "color_swap_augment": bool(color_swap_augment),
-                    "rng_state": rng.bit_generator.state,
-                }
-                atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
-                last_state_write = now
+        # Write a post-game progress update so the parent can observe completed
+        # games even if the worker finishes quickly or exits after its last game.
+        if int(workers) > 1:
+            st = {
+                "games_done": int(g + 1),
+                "local_games_done": int(local_games_done),
+                "in_game_ply": 0,
+                "playable": int(playable),
+                "shard_idx_next": int(shard_idx),
+                "seed": int(seed),
+                "endgame_empties": int(endgame_empties),
+                "shard_games": int(shard_games),
+                "solver_cache": int(solver_cache),
+                "mcts_sims": int(mcts_sims),
+                "mcts_c_puct": float(mcts_c_puct),
+                "mcts_leaf_eval": str(mcts_leaf_eval),
+                "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
+                "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
+                "mcts_temperature": float(mcts_temperature),
+                "record_every": int(record_every),
+                "color_swap_augment": bool(color_swap_augment),
+                "rng_state": rng.bit_generator.state,
+            }
+            atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
 
         if _TQDM is None and local_games_done % 25 == 0:
             print(f"Worker {int(worker_id)} played {local_games_done} games...", flush=True)
@@ -495,6 +529,28 @@ def generate_fullgame_dataset(
                     atomic_write_json(resume_state_path(out_dir), st)
 
     flush(shard_idx)
+    if int(workers) > 1:
+        st = {
+            "games_done": int(games),
+            "local_games_done": int(local_games_done),
+            "in_game_ply": 0,
+            "playable": int(playable),
+            "shard_idx_next": int(shard_idx + 1),
+            "seed": int(seed),
+            "endgame_empties": int(endgame_empties),
+            "shard_games": int(shard_games),
+            "solver_cache": int(solver_cache),
+            "mcts_sims": int(mcts_sims),
+            "mcts_c_puct": float(mcts_c_puct),
+            "mcts_leaf_eval": str(mcts_leaf_eval),
+            "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
+            "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
+            "mcts_temperature": float(mcts_temperature),
+            "record_every": int(record_every),
+            "color_swap_augment": bool(color_swap_augment),
+            "rng_state": rng.bit_generator.state,
+        }
+        atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
     if bool(resume):
         st = {
             "games_done": int(games),
@@ -555,33 +611,69 @@ def generate_fullgame_dataset_parallel(
         bar.n = 0
         bar.refresh()
 
-    def read_done(wid: int) -> int:
+    def read_done(wid: int) -> float:
         state_path = resume_state_path_worker(out_dir, int(wid))
         if not state_path.exists():
-            return 0
+            return 0.0
         try:
             st = json.loads(state_path.read_text())
             if "local_games_done" in st:
-                return int(st.get("local_games_done", 0))
+                done = float(int(st.get("local_games_done", 0)))
+                ply = float(int(st.get("in_game_ply", 0)))
+                playable = float(int(st.get("playable", 0)))
+                if playable > 0 and ply > 0:
+                    frac = min(0.999, ply / playable)
+                    done += float(frac)
+                return float(done)
             # Backward compat: approximate from shard index.
             sg = int(st.get("shard_games", 0))
             si = int(st.get("shard_idx_next", 0))
-            return int(sg * si) if sg > 0 else 0
+            return float(int(sg * si)) if sg > 0 else 0.0
         except Exception:
-            return 0
+            return 0.0
 
-    last_update = time.time()
+    def _fmt_hms(seconds: float) -> str:
+        s = int(max(0.0, float(seconds)))
+        h = s // 3600
+        m = (s % 3600) // 60
+        sec = s % 60
+        if h > 0:
+            return f"{h:d}:{m:02d}:{sec:02d}"
+        return f"{m:d}:{sec:02d}"
+
+    start_t = time.time()
+    last_update = start_t
+    last_print = start_t
+    last_done = 0
     while True:
         alive = any(p.is_alive() for p in procs)
         now = time.time()
-        if bar is not None and (now - last_update) >= 1.0:
-            done = 0
+        if (now - last_update) >= 1.0:
+            done = 0.0
             for wid in range(workers):
                 done += read_done(wid)
-            if done > int(games):
-                done = int(games)
-            bar.n = done
-            bar.refresh()
+            if done > float(int(games)):
+                done = float(int(games))
+
+            if bar is not None:
+                bar.n = float(done)
+                bar.refresh()
+
+            # Periodic plain-text progress with ETA (useful when tqdm output is not visible).
+            if (now - last_print) >= 10.0:
+                dt = max(1e-6, now - last_print)
+                rate = float(done - float(last_done)) / float(dt)
+                remaining = float(int(games) - float(done))
+                eta_s = remaining / rate if rate > 0 else float("inf")
+                elapsed_s = now - start_t
+                eta_txt = _fmt_hms(eta_s) if np.isfinite(eta_s) else "?"
+                print(
+                    f"progress: {done:.1f}/{int(games)} games | elapsed {_fmt_hms(elapsed_s)} | eta {eta_txt}",
+                    flush=True,
+                )
+                last_print = now
+                last_done = float(done)
+
             last_update = now
         if not alive:
             break
