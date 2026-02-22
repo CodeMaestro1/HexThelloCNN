@@ -62,7 +62,7 @@ typedef struct
 TranspositionEntry transpositionTable[TT_SIZE];
 
 // Zobrist Hashing Table
-uint64_t zobristTable[ARRAY_BOARD_SIZE][ARRAY_BOARD_SIZE][3]; // EMPTY, BLACK, WHITE
+uint64_t zobristTable[ARRAY_BOARD_SIZE][ARRAY_BOARD_SIZE][OUT_OF_BOUND + 1]; // tile states 0..OUT_OF_BOUND
 
 void initZobrist()
 {
@@ -71,7 +71,7 @@ void initZobrist()
     {
         for (int j = 0; j < ARRAY_BOARD_SIZE; j++)
         {
-            for (int k = 0; k < 3; k++)
+            for (int k = 0; k < (OUT_OF_BOUND + 1); k++)
             {
                 zobristTable[i][j][k] = ((uint64_t)rand() << 32) | rand();
             }
@@ -86,11 +86,20 @@ uint64_t computeHash(Position *pos)
     {
         for (int j = 0; j < ARRAY_BOARD_SIZE; j++)
         {
-            int piece = pos->board[i][j];
+            int piece = (unsigned char)pos->board[i][j];
+            if (piece < 0)
+                piece = 0;
+            if (piece > OUT_OF_BOUND)
+                piece = OUT_OF_BOUND;
             hash ^= zobristTable[i][j][piece];
         }
     }
-    hash ^= zobristTable[0][0][pos->turn]; // Hash current turn
+    int turn = (unsigned char)pos->turn;
+    if (turn < 0)
+        turn = 0;
+    if (turn > OUT_OF_BOUND)
+        turn = OUT_OF_BOUND;
+    hash ^= zobristTable[0][0][turn]; // Hash current turn
     return hash;
 }
 
@@ -264,7 +273,17 @@ int alphaBeta(Position position, int depth, int alpha, int beta, int maximizingP
         doMove(&newPos, &moves[i].move);
         uint64_t newHash = hash ^ computeHash(&position) ^ computeHash(&newPos); // Update hash incrementally
         newPos.turn = getOtherSide(newPos.turn);
-        newHash ^= zobristTable[0][0][position.turn] ^ zobristTable[0][0][newPos.turn];
+        int positionTurn = (unsigned char)position.turn;
+        if (positionTurn < 0)
+            positionTurn = 0;
+        if (positionTurn > OUT_OF_BOUND)
+            positionTurn = OUT_OF_BOUND;
+        int newPosTurn = (unsigned char)newPos.turn;
+        if (newPosTurn < 0)
+            newPosTurn = 0;
+        if (newPosTurn > OUT_OF_BOUND)
+            newPosTurn = OUT_OF_BOUND;
+        newHash ^= zobristTable[0][0][positionTurn] ^ zobristTable[0][0][newPosTurn];
 
         int eval = alphaBeta(newPos, depth - 1, alpha, beta, !maximizingPlayer, color, newHash);
 
@@ -430,7 +449,17 @@ int main(int argc, char **argv)
                         doMove(&newPos, &possibleMoves[i].move);
                         newPos.turn = getOtherSide(newPos.turn);
                         uint64_t newHash = currentHash ^ computeHash(&gamePosition) ^ computeHash(&newPos);
-                        newHash ^= zobristTable[0][0][gamePosition.turn] ^ zobristTable[0][0][newPos.turn];
+                        int gameTurn = (unsigned char)gamePosition.turn;
+                        if (gameTurn < 0)
+                            gameTurn = 0;
+                        if (gameTurn > OUT_OF_BOUND)
+                            gameTurn = OUT_OF_BOUND;
+                        int newTurn = (unsigned char)newPos.turn;
+                        if (newTurn < 0)
+                            newTurn = 0;
+                        if (newTurn > OUT_OF_BOUND)
+                            newTurn = OUT_OF_BOUND;
+                        newHash ^= zobristTable[0][0][gameTurn] ^ zobristTable[0][0][newTurn];
 
                         int score = alphaBeta(newPos, depth, -99999, 99999, 0, myColor, newHash);
                         if (score > bestScore)
