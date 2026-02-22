@@ -62,9 +62,22 @@ def _weighted_precision_f1(
     return acc, w_precision, w_f1
 
 
+def _default_data_dir() -> Path:
+    # Prefer the repo's commonly generated dataset directory when present.
+    p = Path("dataset_full_v2")
+    if p.exists() and p.is_dir():
+        return p
+    return Path("dataset")
+
+
 def _build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Train HexPolicyValueNet on endgame dataset shards")
-    p.add_argument("--data-dir", type=Path, default=Path("dataset"))
+    p = argparse.ArgumentParser(
+        description=(
+            "Train HexPolicyValueNet on dataset shards (supports both endgame_*.npz.gz and fullgame_*.npz.gz). "
+            "Full-game shards contain MCTS labels for opening/midgame and exact-solver labels in the last N empties."
+        )
+    )
+    p.add_argument("--data-dir", type=Path, default=_default_data_dir())
     p.add_argument("--epochs", type=int, default=5)
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--lr", type=float, default=1e-3)
@@ -77,7 +90,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--save-path",
         type=Path,
-        default=Path("models/hexcnn_endgame.pt"),
+        default=Path("models/hexcnn_mct_v2.pt"),
         help="Checkpoint path (torch.save dict)",
     )
     p.add_argument(

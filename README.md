@@ -158,3 +158,13 @@ make cnnClient
 poetry run python -m pip install -e cnn_client
 HEXOTHELLO_MODEL_PATH=models/my_model.pt poetry run ./cnnClient
 ```
+
+Runtime policy (opening/midgame vs endgame):
+- Opening/midgame: MCTS search (set by `HEXOTHELLO_MCTS_SIMS`, default 96)
+- Endgame: exact minimax solver for the last N empties (set by `HEXOTHELLO_ENDGAME_EMPTIES`, default 10)
+
+Useful env vars:
+- `HEXOTHELLO_ENDGAME_EMPTIES=10` (switch point)
+- `HEXOTHELLO_ENDGAME_SOLVER=1` (enable/disable minimax endgame solver)
+- `HEXOTHELLO_SOLVER_CACHE=50000` (LRU cache entries for the minimax solver)
+- `HEXOTHELLO_MCTS_SIMS=96` (MCTS simulations in opening/midgame)

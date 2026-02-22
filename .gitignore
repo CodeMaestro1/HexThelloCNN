@@ -40,6 +40,12 @@
 *.x86_64
 *.hex
 
+# Repo-local build outputs (Makefile)
+/client
+/server
+/guiServer
+/cnnClient
+
 # Debug files
 *.dSYM/
 *.su

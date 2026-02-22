@@ -21,6 +21,8 @@ from .encoding.board_encoder import (
     legal_mask_from_rules,
 )
 
+from .solve.endgame_solver import EndgameSolver
+
 
 def _find_checkpoint_path() -> Optional[str]:
     import os
@@ -29,7 +31,7 @@ def _find_checkpoint_path() -> Optional[str]:
     if model_path:
         return model_path
 
-    default = Path("models/hexcnn_endgame.pt")
+    default = Path("models/hexcnn_mct_v2.pt")
     if default.exists():
         return str(default)
     return None
@@ -261,6 +263,7 @@ def _sample_action(masked_logits: np.ndarray, legal_mask: np.ndarray) -> int:
 # ---- C/C++ embedding-friendly API ----
 
 _DEFAULT_ENGINE: Optional[AIEngine] = None
+_DEFAULT_SOLVER: Optional[EndgameSolver] = None
 
 
 def select_action_from_c(
@@ -281,6 +284,32 @@ def select_action_from_c(
     Returns:
       action index in [0, A)
     """
+    # ---- Endgame exact solver (minimax) ----
+    # Default behavior: if we're in the last N empties, prefer the exact solver.
+    # This matches the dataset generator which uses exact labels in endgame.
+    endgame_empties = int(_env_int("HEXOTHELLO_ENDGAME_EMPTIES", 10))
+    use_solver = bool(_env_bool("HEXOTHELLO_ENDGAME_SOLVER", default=True))
+
+    if use_solver and rules is not None and endgame_empties >= 0:
+        b = np.asarray(board, dtype=np.int8)
+        empty_v = int(getattr(rules, "EMPTY", 2))
+        empties = int(np.sum(b == empty_v))
+        if empties <= int(endgame_empties):
+            global _DEFAULT_SOLVER
+            if _DEFAULT_SOLVER is None:
+                cache_entries = int(_env_int("HEXOTHELLO_SOLVER_CACHE", 50_000))
+                _DEFAULT_SOLVER = EndgameSolver(max_cache_entries=cache_entries)
+
+            pos = rules.position_from_numpy(b, int(turn))
+            solved = _DEFAULT_SOLVER.solve(pos)
+            if len(solved.best_actions) == 0:
+                return int(ACTIONS - 1)
+            if bool(_env_bool("HEXOTHELLO_SOLVER_SAMPLE", default=False)) and len(solved.best_actions) > 1:
+                i = int(_rng().integers(0, len(solved.best_actions)))
+                return int(solved.best_actions[i])
+            return int(solved.best_actions[0])
+
+    # Model-backed policy / MCTS needs the Torch model.
     global _DEFAULT_ENGINE
     if _DEFAULT_ENGINE is None:
         _DEFAULT_ENGINE = AIEngine()
