@@ -246,6 +246,16 @@ def generate_fullgame_dataset(
 
         engine = AIEngine()
         model = engine.model
+        try:  # best-effort: torch might not exist in minimal installs
+            import torch  # type: ignore
+
+            dev = next(model.parameters()).device
+            print(
+                f"[full_game_generator] worker={int(worker_id)}/{int(workers)} cnn model device={dev} cuda_available={torch.cuda.is_available()}",
+                flush=True,
+            )
+        except Exception:
+            pass
 
     white_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
     black_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
