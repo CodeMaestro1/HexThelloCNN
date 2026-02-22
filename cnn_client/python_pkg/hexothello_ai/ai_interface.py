@@ -57,12 +57,38 @@ def _load_model_instance(model: Optional[Any] = None) -> Any:
     if not model_path:
         m = model or ModelCls()
         m.eval()
+        # Optional device placement even without a checkpoint.
+        try:
+            import torch  # type: ignore
+
+            device_req = os.environ.get("HEXOTHELLO_DEVICE", "cpu").strip() or "cpu"
+            if device_req.lower() in ("gpu",):
+                device_req = "cuda"
+            if device_req.lower().startswith("cuda") and not torch.cuda.is_available():
+                raise RuntimeError(
+                    f"HEXOTHELLO_DEVICE={device_req} requested but CUDA is not available. "
+                    "Install a CUDA-enabled PyTorch build and ensure a GPU is visible."
+                )
+            m.to(torch.device(device_req))
+        except Exception:
+            # Keep CPU model if torch/CUDA isn't available.
+            pass
         return m
 
     try:
         import torch
 
-        # Safer loading when supported; falls back for older PyTorch.
+        device_req = os.environ.get("HEXOTHELLO_DEVICE", "cpu").strip() or "cpu"
+        if device_req.lower() in ("gpu",):
+            device_req = "cuda"
+        if device_req.lower().startswith("cuda") and not torch.cuda.is_available():
+            raise RuntimeError(
+                f"HEXOTHELLO_DEVICE={device_req} requested but CUDA is not available. "
+                "Install a CUDA-enabled PyTorch build and ensure a GPU is visible."
+            )
+        device = torch.device(device_req)
+
+        # Load checkpoint weights on CPU first (more portable), then move the model.
         try:
             ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
         except TypeError:  # pragma: no cover
@@ -81,7 +107,8 @@ def _load_model_instance(model: Optional[Any] = None) -> Any:
         state = ckpt.get("state_dict", ckpt) if isinstance(ckpt, dict) else ckpt
         m.load_state_dict(state, strict=True)
         m.eval()
-        print(f"[hexothello_ai] loaded model checkpoint: {model_path}")
+        m.to(device)
+        print(f"[hexothello_ai] loaded model checkpoint: {model_path} (device={device})")
         return m
     except Exception as e:
         raise RuntimeError(f"Failed to load model checkpoint from {model_path}: {e}")

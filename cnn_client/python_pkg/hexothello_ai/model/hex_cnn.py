@@ -183,5 +183,11 @@ class HexPolicyValueNet(nn.Module):
         """Convenience wrapper for inference without managing torch tensors."""
         with torch.no_grad():
             xt = torch.from_numpy(x).unsqueeze(0)
+            try:
+                dev = next(self.parameters()).device
+            except StopIteration:  # pragma: no cover
+                dev = torch.device("cpu")
+            if dev.type != "cpu":
+                xt = xt.to(dev, non_blocking=True)
             logits, value = self.forward(xt)
-            return logits.squeeze(0).cpu().numpy(), float(value.item())
+            return logits.squeeze(0).detach().cpu().numpy(), float(value.detach().item())
