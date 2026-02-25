@@ -24,6 +24,68 @@ from .encoding.board_encoder import (
 from .solve.endgame_solver import EndgameSolver
 
 
+_PLAYABLE_COUNT: Optional[int] = None
+
+
+def _playable_count() -> int:
+    """Number of playable squares (non-out-of-bound) for value normalization."""
+    global _PLAYABLE_COUNT
+    if _PLAYABLE_COUNT is not None:
+        return int(_PLAYABLE_COUNT)
+    if rules is None:
+        # Fallback for environments without the compiled rules module.
+        _PLAYABLE_COUNT = int(15 * 15)
+        return int(_PLAYABLE_COUNT)
+    pos0 = rules.init_position()
+    b = np.asarray(rules.board_numpy(pos0), dtype=np.int8)
+    oob = int(getattr(rules, "OUT_OF_BOUND", 4))
+    _PLAYABLE_COUNT = int(np.sum(b != oob))
+    return int(_PLAYABLE_COUNT)
+
+
+def _terminal_value_norm(pos: Any, perspective_color: int) -> float:
+    """Terminal value in [-1, 1] approx: disc-diff / playable."""
+    w, b = pos.score
+    diff = (int(w) - int(b)) if int(perspective_color) == 0 else (int(b) - int(w))
+    return float(diff) / float(_playable_count())
+
+
+def _material_value_norm(pos: Any, perspective_color: int) -> float:
+    return _terminal_value_norm(pos, perspective_color)
+
+
+def _rollout_value_norm(
+    pos: Any,
+    perspective_color: int,
+    rng: np.random.Generator,
+    max_plies: int,
+) -> float:
+    """Random playout value, matching the dataset generator's rollout evaluator."""
+    if rules is None:
+        return 0.0
+
+    from .utils.rules import color_to_cchar as _color_to_cchar
+    from .utils.rules import color_to_int as _color_to_int
+
+    p = pos
+    for _ in range(int(max_plies)):
+        turn_i = int(_color_to_int(p.turn))
+        other = 1 - int(turn_i)
+        if (not bool(rules.can_move(p, _color_to_cchar(turn_i)))) and (not bool(rules.can_move(p, _color_to_cchar(other)))):
+            return float(_terminal_value_norm(p, perspective_color))
+
+        legal = rules.legal_moves(p, _color_to_cchar(turn_i))
+        if len(legal) == 0:
+            p = rules.apply_null_move(p)
+            continue
+
+        rr, cc = legal[int(rng.integers(0, len(legal)))]
+        p = rules.apply_move(p, int(rr), int(cc), _color_to_cchar(turn_i))
+
+    # Non-terminal cutoff: approximate with current material.
+    return float(_material_value_norm(p, perspective_color))
+
+
 def _find_checkpoint_path() -> Optional[str]:
     import os
 
@@ -283,7 +345,9 @@ def select_action_from_c(
 
     Returns:
       action index in [0, A)
-    """
+        """
+    debug = bool(_env_bool("HEXOTHELLO_DEBUG", default=False))
+
     # ---- Endgame exact solver (minimax) ----
     # Default behavior: if we're in the last N empties, prefer the exact solver.
     # This matches the dataset generator which uses exact labels in endgame.
@@ -294,6 +358,11 @@ def select_action_from_c(
         b = np.asarray(board, dtype=np.int8)
         empty_v = int(getattr(rules, "EMPTY", 2))
         empties = int(np.sum(b == empty_v))
+        if debug:
+            print(
+                f"[hexothello_ai] select_action_from_c: empties={empties} turn={int(turn)} use_mcts={bool(use_mcts)} endgame_empties={int(endgame_empties)}",
+                flush=True,
+            )
         if empties <= int(endgame_empties):
             global _DEFAULT_SOLVER
             if _DEFAULT_SOLVER is None:
@@ -302,6 +371,11 @@ def select_action_from_c(
 
             pos = rules.position_from_numpy(b, int(turn))
             solved = _DEFAULT_SOLVER.solve(pos)
+            if debug:
+                print(
+                    f"[hexothello_ai] endgame solver: best_actions={len(solved.best_actions)} value_diff={int(solved.value_diff)}",
+                    flush=True,
+                )
             if len(solved.best_actions) == 0:
                 return int(ACTIONS - 1)
             if bool(_env_bool("HEXOTHELLO_SOLVER_SAMPLE", default=False)) and len(solved.best_actions) > 1:
@@ -327,11 +401,44 @@ def select_action_from_c(
         pos = rules.position_from_numpy(np.asarray(board, dtype=np.int8), int(turn))
         to_play = int(turn)
 
+        leaf_eval = os.environ.get("HEXOTHELLO_MCTS_LEAF_EVAL", "cnn").strip().lower() or "cnn"
+        sims = int(_env_int("HEXOTHELLO_MCTS_SIMS", 96))
+        c_puct = float(_env_float("HEXOTHELLO_MCTS_C_PUCT", 1.5))
+        if debug:
+            print(
+                f"[hexothello_ai] MCTS: leaf_eval={leaf_eval} sims={sims} c_puct={c_puct}",
+                flush=True,
+            )
+
         def policy_value_fn(p: Any, to_play_color: int) -> Tuple[np.ndarray, float]:
+            to_play_color = int(to_play_color)
+
+            # Always compute legality from rules (authoritative).
+            lm = legal_mask_from_rules(p, int(to_play_color))
+            legal_idx = np.flatnonzero(lm)
+
+            # Prior: either from CNN logits (cnn) or uniform over legal (rollout/material).
+            if leaf_eval in ("rollout", "material"):
+                pri = np.zeros((ACTIONS,), dtype=np.float32)
+                if legal_idx.size == 0:
+                    pri[ACTIONS - 1] = 1.0
+                else:
+                    pri[legal_idx] = 1.0 / float(legal_idx.size)
+
+                if leaf_eval == "material":
+                    v = float(_material_value_norm(p, to_play_color))
+                else:
+                    max_plies = int(_env_int("HEXOTHELLO_MCTS_ROLLOUT_MAX_PLIES", 80))
+                    rollouts = int(_env_int("HEXOTHELLO_MCTS_ROLLOUTS_PER_LEAF", 1))
+                    vv = 0.0
+                    for _ in range(int(max(1, rollouts))):
+                        vv += float(_rollout_value_norm(p, to_play_color, _rng(), max_plies=max_plies))
+                    v = float(vv / float(max(1, rollouts)))
+                return pri, float(np.clip(v, -1.0, 1.0))
+
+            # cnn
             x = encode_position(p, int(to_play_color))
             logits, v = _DEFAULT_ENGINE.model.forward_numpy(x)
-            # Mask illegal and build a normalized prior over legal actions.
-            lm = legal_mask_from_rules(p, int(to_play_color))
             masked = np.where(lm, logits, -1e30).astype(np.float64)
             if not np.isfinite(masked).any():
                 pri = np.zeros((ACTIONS,), dtype=np.float32)
@@ -345,11 +452,11 @@ def select_action_from_c(
             pri = (pexp / s).astype(np.float32) if s > 0 else (lm.astype(np.float32) / float(lm.sum()))
             return pri, float(v)
 
-        sims = int(_env_int("HEXOTHELLO_MCTS_SIMS", 96))
-        c_puct = float(_env_float("HEXOTHELLO_MCTS_C_PUCT", 1.5))
         mcts = MCTS(policy_value_fn=policy_value_fn, c_puct=c_puct, sims=sims)
         root = Node(pos=pos, to_play=to_play)
         a, _pi = mcts.search(root)
+        if debug:
+            print(f"[hexothello_ai] MCTS selected action={int(a)}", flush=True)
         return int(a)
 
     x = encode_board(board, turn, color)
