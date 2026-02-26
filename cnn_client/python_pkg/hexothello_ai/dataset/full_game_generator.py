@@ -167,6 +167,12 @@ def generate_fullgame_dataset(
     r = _require_rules()
     playable = _playable_count_from_init()
 
+    # Always ensure the output directory exists.
+    # (Without this, the first shard flush can fail if the directory is missing,
+    # and with long games it can look like nothing is happening.)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     solver = EndgameSolver(max_cache_entries=int(solver_cache))
 
     engine = None
@@ -382,6 +388,34 @@ def generate_fullgame_dataset(
                     pos = r.apply_move(pos, int(rr), int(cc), _color_to_cchar(turn))
 
             ply += 1
+
+            # Progress heartbeat for single-worker runs.
+            # Multi-worker runs already write per-worker states during the game.
+            if bool(resume) and int(workers) == 1:
+                now = time.time()
+                if (now - float(last_state_write)) >= 0.5:
+                    st = {
+                        "games_done": int(g),
+                        "local_games_done": int(local_games_done),
+                        "in_game_ply": int(ply),
+                        "playable": int(playable),
+                        "shard_idx_next": int(shard_idx),
+                        "seed": int(seed),
+                        "endgame_empties": int(endgame_empties),
+                        "shard_games": int(shard_games),
+                        "solver_cache": int(solver_cache),
+                        "mcts_sims": int(mcts_sims),
+                        "mcts_c_puct": float(mcts_c_puct),
+                        "mcts_leaf_eval": str(mcts_leaf_eval),
+                        "mcts_rollout_max_plies": int(mcts_rollout_max_plies),
+                        "mcts_rollouts_per_leaf": int(mcts_rollouts_per_leaf),
+                        "mcts_temperature": float(mcts_temperature),
+                        "record_every": int(record_every),
+                        "color_swap_augment": bool(color_swap_augment),
+                        "rng_state": rng.bit_generator.state,
+                    }
+                    atomic_write_json(resume_state_path(out_dir), st)
+                    last_state_write = now
 
             # Heartbeat/progress state so the parent process can show progress/ETA
             # even when games are slow (update within a game, not only after it ends).
