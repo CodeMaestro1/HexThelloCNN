@@ -339,14 +339,14 @@ def generate_fullgame_dataset(
                         pri = (pexp / s).astype(np.float32)
                     return pri, float(v)
 
-                # Value label at the root should match the evaluator used in MCTS.
-                _pri0, value = policy_value_fn(pos, int(turn))
-
                 mcts = MCTS(policy_value_fn=policy_value_fn, c_puct=float(mcts_c_puct), sims=int(mcts_sims))
                 root = Node(pos=pos, to_play=int(turn))
                 best_action, pi = mcts.search(root)
 
-                value = float(np.clip(float(value), -1.0, 1.0))
+                # Value label: use the MCTS root's backed-up value estimate.
+                # This tends to be a stronger training signal than the raw
+                # leaf evaluator value at the root (especially for rollout/material).
+                value = float(np.clip(float(root.q()), -1.0, 1.0))
 
                 if should_record:
                     x = encode_position(pos, turn)
