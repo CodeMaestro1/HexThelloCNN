@@ -157,7 +157,7 @@ int main(int argc, char **argv)
         switch (msg)
         {
         case NM_REQUEST_NAME:
-            sendName((char *)"HexCNN", mySocket);
+            sendName((char *)"Daedalus", mySocket);
             break;
         case NM_NEW_POSITION:
             getPosition(&gamePosition, mySocket);
