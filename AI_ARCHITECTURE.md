@@ -1,5 +1,29 @@
 # HexThello CNN Client – Architecture & Integration Plan
 
+This document is the **single source of truth** for the CNN client’s design, rules integration, and the Python package layout.
+
+## 0) Quick summary (what matters)
+
+Key constraint:
+- **All rule validation and state transitions remain in C** (`board.c` / `board.h`).
+- Python provides **policy/value evaluation** and optionally **MCTS**, but never re-implements rules.
+
+Repo layout (relevant parts):
+- `cnn_client/bridge.cpp`: pybind11 bindings exposing the authoritative C rules to Python.
+- `cnn_client/python_pkg/hexothello_ai/`: Python-side inference/training code.
+   - `encoding/board_encoder.py`: board → tensor input + action mapping.
+   - `model/hex_cnn.py`: Hex-neighborhood CNN (policy + value).
+   - `mcts/mcts.py`: PUCT-style MCTS driven by the policy/value function.
+
+Build notes:
+- The C server/client build via `make` (see root `makefile`).
+- The Python package + compiled extension (`hexothello_rules`) builds via editable install:
+   - `poetry run python -m pip install -e cnn_client`
+- `hexothello_rules` is a **compiled Python extension** (e.g. `.so` on Linux). It will not appear as a `.py` file.
+- Inference without MCTS can work from the C-provided legality mask alone; MCTS expansion requires `hexothello_rules`.
+
+For end-to-end “how to run”, see the root `README.md`.
+
 ## 1) High-level architecture
 
 ```

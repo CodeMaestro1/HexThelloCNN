@@ -322,6 +322,31 @@ def _sample_action(masked_logits: np.ndarray, legal_mask: np.ndarray) -> int:
     return int(legal_idx[pick])
 
 
+def _sample_from_policy(policy: np.ndarray, temperature: float) -> int:
+    """Sample an action from a probability distribution.
+
+    Used to optionally add diversity to MCTS play by sampling from the
+    visit-count policy.
+    """
+
+    p = np.asarray(policy, dtype=np.float64)
+    if p.ndim != 1:
+        p = p.reshape(-1)
+
+    if float(temperature) <= 0.0:
+        return int(np.argmax(p))
+
+    if float(temperature) != 1.0:
+        p = np.power(np.clip(p, 0.0, None), 1.0 / float(temperature))
+
+    s = float(p.sum())
+    if not np.isfinite(s) or s <= 0.0:
+        return int(np.argmax(policy))
+
+    p = p / s
+    return int(_rng().choice(int(p.size), p=p))
+
+
 # ---- C/C++ embedding-friendly API ----
 
 _DEFAULT_ENGINE: Optional[AIEngine] = None
@@ -454,9 +479,16 @@ def select_action_from_c(
 
         mcts = MCTS(policy_value_fn=policy_value_fn, c_puct=c_puct, sims=sims)
         root = Node(pos=pos, to_play=to_play)
-        a, _pi = mcts.search(root)
+        a_argmax, pi = mcts.search(root)
+
+        mcts_temp = float(_env_float("HEXOTHELLO_MCTS_TEMPERATURE", 0.0))
+        a = int(a_argmax)
+        if mcts_temp > 0.0:
+            a = int(_sample_from_policy(pi, temperature=mcts_temp))
+
         if debug:
-            print(f"[hexothello_ai] MCTS selected action={int(a)}", flush=True)
+            extra = f" temp={mcts_temp:g} (sampled)" if mcts_temp > 0.0 else ""
+            print(f"[hexothello_ai] MCTS selected action={int(a)}{extra}", flush=True)
         return int(a)
 
     x = encode_board(board, turn, color)

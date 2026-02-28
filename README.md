@@ -168,6 +168,8 @@ Useful env vars:
 - `HEXOTHELLO_ENDGAME_SOLVER=1` (enable/disable minimax endgame solver)
 - `HEXOTHELLO_SOLVER_CACHE=50000` (LRU cache entries for the minimax solver)
 - `HEXOTHELLO_MCTS_SIMS=96` (MCTS simulations in opening/midgame)
+- `HEXOTHELLO_MCTS_TEMPERATURE=0.0` (default: deterministic; if >0, sample from MCTS visit policy for diversity)
+- `HEXOTHELLO_SAMPLE_SEED=0` (seed for any sampling; set for reproducibility)
 
 MCTS tuning (opening/midgame):
 - `HEXOTHELLO_MCTS_LEAF_EVAL=cnn` (default) or `rollout` or `material`
