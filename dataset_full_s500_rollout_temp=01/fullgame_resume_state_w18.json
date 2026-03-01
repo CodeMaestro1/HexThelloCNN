@@ -1,0 +1,26 @@
+{
+  "color_swap_augment": true,
+  "endgame_empties": 10,
+  "games_done": 15000,
+  "local_games_done": 417,
+  "mcts_c_puct": 1.5,
+  "mcts_leaf_eval": "rollout",
+  "mcts_rollout_max_plies": 80,
+  "mcts_rollouts_per_leaf": 1,
+  "mcts_sims": 500,
+  "mcts_temperature": 0.1,
+  "record_every": 2,
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "has_uint32": 1,
+    "state": {
+      "inc": 69422747493726632311837949366842076943,
+      "state": 124370175232541207778347345377354142410
+    },
+    "uinteger": 668776597
+  },
+  "seed": 0,
+  "shard_games": 25,
+  "shard_idx_next": 17,
+  "solver_cache": 50000
+}
