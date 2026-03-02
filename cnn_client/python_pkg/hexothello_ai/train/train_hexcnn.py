@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import argparse
 import os
+import json
+import subprocess
+import sys
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
@@ -261,6 +264,67 @@ def _torch_load_any(torch: Any, path: Path) -> Dict[str, Any]:
         return torch.load(path, map_location="cpu")
 
 
+def _try_git_head() -> Optional[str]:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def _load_dataset_meta(data_dir: Path) -> Optional[Dict[str, Any]]:
+    """Best-effort: load a dataset manifest or resume-state to capture generation settings."""
+    data_dir = Path(data_dir)
+    if not data_dir.exists() or not data_dir.is_dir():
+        return None
+
+    manifest = data_dir / "dataset_manifest.json"
+    if manifest.exists():
+        try:
+            obj = json.loads(manifest.read_text())
+            return obj if isinstance(obj, dict) else None
+        except Exception:
+            pass
+
+    # Fallback for older datasets: use resume state.
+    # (Either single-worker fullgame_resume_state.json or per-worker fullgame_resume_state_w*.json)
+    cand = []
+    p1 = data_dir / "fullgame_resume_state.json"
+    if p1.exists():
+        cand.append(p1)
+    cand += sorted(data_dir.glob("fullgame_resume_state_w*.json"))
+    if cand:
+        try:
+            obj = json.loads(cand[0].read_text())
+            if isinstance(obj, dict):
+                return {
+                    "schema": "hexothello.dataset_manifest.v1",
+                    "kind": "fullgame",
+                    "out_dir": str(data_dir),
+                    "generator": {
+                        # keep it minimal but useful
+                        "mcts_leaf_eval": obj.get("mcts_leaf_eval"),
+                        "mcts_sims": obj.get("mcts_sims"),
+                        "mcts_c_puct": obj.get("mcts_c_puct"),
+                        "mcts_temperature": obj.get("mcts_temperature"),
+                        "record_every": obj.get("record_every"),
+                        "endgame_empties": obj.get("endgame_empties"),
+                        "shard_games": obj.get("shard_games"),
+                        "solver_cache": obj.get("solver_cache"),
+                        "color_swap_augment": obj.get("color_swap_augment"),
+                        "seed": obj.get("seed"),
+                    },
+                    "source": {"type": "resume_state", "path": str(cand[0])},
+                }
+        except Exception:
+            pass
+    return None
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     torch = _require_torch()
     from torch.utils.data import DataLoader
@@ -269,6 +333,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     from ..model.hex_cnn import HexPolicyValueNet, ModelConfig
 
     args = _build_arg_parser().parse_args(argv)
+
+    dataset_meta = _load_dataset_meta(Path(args.data_dir))
+    train_git_head = _try_git_head()
 
     save_last_path = Path(args.save_last_path) if args.save_last_path is not None else _default_last_path(args.save_path)
     resume_path = Path(args.resume_path) if args.resume_path is not None else save_last_path
@@ -647,6 +714,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             "rng_torch_state": torch.get_rng_state().cpu(),
             "rng_cuda_state_all": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
             "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
+            "dataset_meta": dataset_meta,
+            "train_meta": {
+                "git_head": train_git_head,
+                "python": {
+                    "executable": sys.executable,
+                    "version": sys.version.split()[0],
+                },
+            },
         }
         torch.save(last_ckpt, save_last_path)
 
@@ -664,6 +739,14 @@ def main(argv: Optional[list[str]] = None) -> int:
                     "val_weighted_f1": w_f1,
                 },
                 "epoch": int(epoch),
+                "dataset_meta": dataset_meta,
+                "train_meta": {
+                    "git_head": train_git_head,
+                    "python": {
+                        "executable": sys.executable,
+                        "version": sys.version.split()[0],
+                    },
+                },
             }
             torch.save(ckpt, args.save_path)
             print(f"saved: {args.save_path} (val_optimal_top1={val_optimal_top1:.4f})")

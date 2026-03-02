@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "resume_state_single": false,
+    "resume_state_workers": 36,
+    "shards_black": 0,
+    "shards_white": 0
+  },
+  "endgame_empties": 10,
+  "games_done_max": 36,
+  "kind": "dataset",
+  "leaf_eval": "cnn",
+  "local_games_done_sum": 0,
+  "manifest": {
+    "cnn": {
+      "model_path_env": null
+    },
+    "created_at": "2026-03-01T16:53:56.793202+00:00",
+    "generator": {
+      "color_swap_augment": true,
+      "endgame_empties": 10,
+      "mcts_c_puct": 1.5,
+      "mcts_leaf_eval": "cnn",
+      "mcts_rollout_max_plies": 80,
+      "mcts_rollouts_per_leaf": 2,
+      "mcts_sims": 200,
+      "mcts_temperature": 0.0,
+      "module": "hexothello_ai.dataset.full_game_generator",
+      "record_every": 2,
+      "seed": 0,
+      "shard_games": 25,
+      "solver_cache": 50000,
+      "workers": 36
+    },
+    "git_head": "d4f4f4a4db4df25624aa8a83a7e9b05db7df81b0",
+    "kind": "fullgame",
+    "out_dir": "dataset_full_s400_rollout_r2",
+    "platform": {
+      "machine": "x86_64",
+      "release": "5.15.167.4-microsoft-standard-WSL2",
+      "system": "Linux"
+    },
+    "progress": {
+      "games_done_max": 36,
+      "local_games_done_sum": 0
+    },
+    "python": {
+      "executable": "/home/constantinos/HexThelloCNN/.venv/bin/python",
+      "version": "3.12.3"
+    },
+    "schema": "hexothello.dataset_manifest.v1",
+    "source": {
+      "path": "dataset_full_s400_rollout_r2/fullgame_resume_state_w00.json",
+      "type": "resume_state"
+    },
+    "updated_at": "2026-03-02T10:57:21.821748+00:00"
+  },
+  "mcts_sims": 200,
+  "path": "/home/constantinos/HexThelloCNN/dataset_full_s400_rollout_r2",
+  "record_every": 2,
+  "shard_games": 25,
+  "workers": 36
+}

@@ -3,7 +3,12 @@ from __future__ import annotations
 import argparse
 import json
 import multiprocessing as mp
+import os
+import platform
+import subprocess
+import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
@@ -27,6 +32,114 @@ from ..utils.rules import require_hexothello_rules as _require_rules
 
 WHITE = 0
 BLACK = 1
+
+
+def _dataset_manifest_path(out_dir: Path) -> Path:
+    return Path(out_dir) / "dataset_manifest.json"
+
+
+def _json_load_or_none(path: Path) -> Optional[Dict[str, Any]]:
+    try:
+        if not path.exists():
+            return None
+        obj = json.loads(path.read_text())
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _find_git_root(start: Path) -> Optional[Path]:
+    try:
+        p = start.resolve()
+    except Exception:
+        p = start
+    for parent in [p, *p.parents]:
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def _try_git_head() -> Optional[str]:
+    root = _find_git_root(Path(__file__).resolve())
+    if root is None:
+        return None
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def _write_dataset_manifest(
+    *,
+    out_dir: Path,
+    games: int,
+    workers: int,
+    **kwargs: Any,
+) -> None:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = _dataset_manifest_path(out_dir)
+    existing = _json_load_or_none(path) or {}
+
+    now = datetime.now(timezone.utc).isoformat()
+    created_at = existing.get("created_at") if isinstance(existing.get("created_at"), str) else now
+
+    manifest: Dict[str, Any] = {
+        "schema": "hexothello.dataset_manifest.v1",
+        "kind": "fullgame",
+        "created_at": created_at,
+        "updated_at": now,
+        "out_dir": str(out_dir),
+        "git_head": existing.get("git_head") if isinstance(existing.get("git_head"), str) else _try_git_head(),
+        "python": {
+            "executable": sys.executable,
+            "version": sys.version.split()[0],
+        },
+        "platform": {
+            "system": platform.system(),
+            "release": platform.release(),
+            "machine": platform.machine(),
+        },
+        "generator": {
+            "module": "hexothello_ai.dataset.full_game_generator",
+            "games": int(games),
+            "workers": int(workers),
+            **{k: (str(v) if isinstance(v, Path) else v) for k, v in kwargs.items()},
+        },
+    }
+
+    # If generating with cnn leaf-eval, capture which checkpoint was used.
+    leaf_eval = str(kwargs.get("mcts_leaf_eval", "")).strip().lower()
+    if leaf_eval == "cnn":
+        manifest["cnn"] = {
+            "model_path_env": os.environ.get("HEXOTHELLO_MODEL_PATH"),
+        }
+
+    # Preserve any existing completion markers.
+    for k in ("completed_at", "completed", "status"):
+        if k in existing and k not in manifest:
+            manifest[k] = existing[k]
+
+    atomic_write_json(path, manifest)
+
+
+def _mark_dataset_manifest_completed(out_dir: Path, status: str = "completed") -> None:
+    out_dir = Path(out_dir)
+    path = _dataset_manifest_path(out_dir)
+    existing = _json_load_or_none(path)
+    if existing is None:
+        return
+    now = datetime.now(timezone.utc).isoformat()
+    existing["updated_at"] = now
+    existing["completed_at"] = existing.get("completed_at") if isinstance(existing.get("completed_at"), str) else now
+    existing["completed"] = True
+    existing["status"] = str(status)
+    atomic_write_json(path, existing)
 
 
 def _board_numpy(pos: Any) -> np.ndarray:
@@ -562,8 +675,13 @@ def generate_fullgame_dataset_parallel(
     **kwargs: Any,
 ) -> None:
     workers = int(max(1, workers))
+
+    # Always write a manifest so the dataset settings are easy to recover later.
+    _write_dataset_manifest(out_dir=out_dir, games=int(games), workers=int(workers), **kwargs)
+
     if workers == 1:
         generate_fullgame_dataset(out_dir=out_dir, games=games, workers=1, worker_id=0, **kwargs)
+        _mark_dataset_manifest_completed(out_dir, status="completed")
         return
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -668,7 +786,10 @@ def generate_fullgame_dataset_parallel(
         exit_codes.append(p.exitcode)
     bad = [c for c in exit_codes if c not in (0, None)]
     if bad:
+        _mark_dataset_manifest_completed(out_dir, status="failed")
         raise RuntimeError(f"Some workers failed: exit_codes={exit_codes}")
+
+    _mark_dataset_manifest_completed(out_dir, status="completed")
 
 
 def main(argv: Optional[List[str]] = None) -> int:

@@ -108,6 +108,13 @@ Outputs (in the `--out` directory):
 - `fullgame_white_*.npz.gz`
 - `fullgame_black_*.npz.gz`
 - `fullgame_resume_state_w*.json` (one per worker, if `--resume` is used)
+- `dataset_manifest.json` (single file with the dataset generation settings)
+
+If you generated datasets before `dataset_manifest.json` existed, you can backfill it from the resume-state files:
+
+```bash
+poetry run python -m hexothello_ai.tools.backfill_dataset_manifest --dir dataset_full_s96_temp=01
+```
 
 ### Train a model
 Train HexCNN using dataset shards (supports both `endgame_*.npz.gz` and `fullgame_*.npz.gz` shards):
@@ -133,6 +140,21 @@ poetry run python -m hexothello_ai.train.train_hexcnn \
 Notes:
 - Use `--device cuda` to force CUDA (will error if CUDA PyTorch is not installed).
 - If you get DataLoader warnings/errors, start with `--num-workers 0` and scale up.
+
+Tip: every training checkpoint saved by `train_hexcnn` includes:
+- `args` (training CLI args)
+- `dataset_meta` (copied from `<data-dir>/dataset_manifest.json` when present; otherwise inferred from resume-state files)
+
+To inspect a checkpoint quickly:
+
+```bash
+poetry run python - <<'PY'
+import torch
+ckpt=torch.load('models/my_model_last.pt', map_location='cpu', weights_only=False)
+print('leaf_eval:', ckpt.get('dataset_meta',{}).get('generator',{}).get('mcts_leaf_eval'))
+print('data_dir:', ckpt.get('args',{}).get('data_dir'))
+PY
+```
 
 ### Play with Daedalus
 If you want the GUI, you typically need **two** terminals (GUI server + CNN client).

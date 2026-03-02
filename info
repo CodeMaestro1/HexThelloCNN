@@ -1,0 +1,32 @@
+{
+  "datasets": [
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_cnn_fast_200/info",
+      "name": "dataset_full_cnn_fast_200"
+    },
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_cnn_fast_2k/info",
+      "name": "dataset_full_cnn_fast_2k"
+    },
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_s400_rollout_r2/info",
+      "name": "dataset_full_s400_rollout_r2"
+    },
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_s500_rollout/info",
+      "name": "dataset_full_s500_rollout"
+    },
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_s500_rollout_temp=01/info",
+      "name": "dataset_full_s500_rollout_temp=01"
+    },
+    {
+      "info_path": "/home/constantinos/HexThelloCNN/dataset_full_s96_temp=01/info",
+      "name": "dataset_full_s96_temp=01"
+    }
+  ],
+  "kind": "repo_info",
+  "models": {
+    "index_path": "/home/constantinos/HexThelloCNN/models/info"
+  }
+}

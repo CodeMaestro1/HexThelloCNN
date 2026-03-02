@@ -1,0 +1,87 @@
+{
+  "args": {
+    "amp": true,
+    "batch_size": 768,
+    "blocks": 10,
+    "cache_shards": 2,
+    "channels": 96,
+    "color_swap_aug": true,
+    "data_dir": "dataset_full_s500_rollout",
+    "device": "cuda",
+    "dropout": 0.15,
+    "epochs": 12,
+    "load_path": null,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "norm": "batch",
+    "num_workers": 4,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "resume": false,
+    "resume_path": null,
+    "save_last_path": null,
+    "save_path": "models/hexcnn_mct_v3.pt",
+    "scheduler": "cosine",
+    "seed": 0,
+    "torch_interop_threads": 0,
+    "torch_threads": 0,
+    "val_split": 0.1,
+    "value_weight": 1.0,
+    "weight_decay": 0.0001
+  },
+  "cfg": {
+    "blocks": 10,
+    "board_size": 15,
+    "channels": 96,
+    "dropout": 0.15,
+    "in_channels": 5,
+    "norm": "batch"
+  },
+  "data_dir": "dataset_full_s500_rollout",
+  "dataset_meta_resolved": {
+    "created_at": "2026-02-26T07:25:59.528028+00:00",
+    "generator": {
+      "color_swap_augment": true,
+      "endgame_empties": 10,
+      "mcts_c_puct": 1.5,
+      "mcts_leaf_eval": "rollout",
+      "mcts_rollout_max_plies": 80,
+      "mcts_rollouts_per_leaf": 1,
+      "mcts_sims": 500,
+      "mcts_temperature": 0.0,
+      "module": "hexothello_ai.dataset.full_game_generator",
+      "record_every": 2,
+      "seed": 0,
+      "shard_games": 25,
+      "solver_cache": 50000,
+      "workers": 36
+    },
+    "git_head": "d4f4f4a4db4df25624aa8a83a7e9b05db7df81b0",
+    "kind": "fullgame",
+    "out_dir": "dataset_full_s500_rollout",
+    "platform": {
+      "machine": "x86_64",
+      "release": "5.15.167.4-microsoft-standard-WSL2",
+      "system": "Linux"
+    },
+    "progress": {
+      "games_done_max": 15000,
+      "local_games_done_sum": 15000
+    },
+    "python": {
+      "executable": "/home/constantinos/HexThelloCNN/.venv/bin/python",
+      "version": "3.12.3"
+    },
+    "schema": "hexothello.dataset_manifest.v1",
+    "source": {
+      "path": "dataset_full_s500_rollout/fullgame_resume_state_w00.json",
+      "type": "resume_state"
+    },
+    "updated_at": "2026-03-02T10:57:22.458928+00:00"
+  },
+  "epoch": 12,
+  "format": "dict",
+  "kind": "model",
+  "leaf_eval": "rollout",
+  "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v3_last.pt"
+}

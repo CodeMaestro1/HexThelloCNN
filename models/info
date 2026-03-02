@@ -1,0 +1,452 @@
+{
+  "kind": "models_index",
+  "models": [
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "epoch": 1,
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.8259893348301993,
+        "val_optimal_top1": 0.9991580129104687,
+        "val_weighted_f1": 0.7965004008589245,
+        "val_weighted_precision": 0.7845908187656003
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_bootstrap_200g.pt"
+    },
+    {
+      "args": {
+        "amp": true,
+        "batch_size": 768,
+        "blocks": 10,
+        "cache_shards": 2,
+        "channels": 96,
+        "color_swap_aug": true,
+        "data_dir": "dataset_full_cnn_fast_200",
+        "device": "cuda",
+        "dropout": 0.15,
+        "epochs": 5,
+        "load_path": "models/hexcnn_mct_v3.pt",
+        "lr": 0.001,
+        "lr_min": 1e-05,
+        "norm": "batch",
+        "num_workers": 4,
+        "persistent_workers": true,
+        "prefetch_factor": 2,
+        "resume": false,
+        "resume_path": null,
+        "save_last_path": null,
+        "save_path": "models/hexcnn_bootstrap_200g.pt",
+        "scheduler": "cosine",
+        "seed": 0,
+        "torch_interop_threads": 0,
+        "torch_threads": 0,
+        "val_split": 0.1,
+        "value_weight": 1.0,
+        "weight_decay": 0.0001
+      },
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "data_dir": "dataset_full_cnn_fast_200",
+      "dataset_meta_resolved": {
+        "cnn": {
+          "model_path_env": null
+        },
+        "created_at": "2026-02-28T13:48:50.145126+00:00",
+        "generator": {
+          "color_swap_augment": true,
+          "endgame_empties": 10,
+          "mcts_c_puct": 1.5,
+          "mcts_leaf_eval": "cnn",
+          "mcts_rollout_max_plies": 80,
+          "mcts_rollouts_per_leaf": 1,
+          "mcts_sims": 48,
+          "mcts_temperature": 0.0,
+          "module": "hexothello_ai.dataset.full_game_generator",
+          "record_every": 2,
+          "seed": 0,
+          "shard_games": 5,
+          "solver_cache": 50000,
+          "workers": 1
+        },
+        "git_head": "d4f4f4a4db4df25624aa8a83a7e9b05db7df81b0",
+        "kind": "fullgame",
+        "out_dir": "dataset_full_cnn_fast_200",
+        "platform": {
+          "machine": "x86_64",
+          "release": "5.15.167.4-microsoft-standard-WSL2",
+          "system": "Linux"
+        },
+        "progress": {
+          "games_done_max": 200,
+          "local_games_done_sum": 200
+        },
+        "python": {
+          "executable": "/home/constantinos/HexThelloCNN/.venv/bin/python",
+          "version": "3.12.3"
+        },
+        "schema": "hexothello.dataset_manifest.v1",
+        "source": {
+          "path": "dataset_full_cnn_fast_200/fullgame_resume_state.json",
+          "type": "resume_state"
+        },
+        "updated_at": "2026-03-02T10:57:20.529410+00:00"
+      },
+      "epoch": 5,
+      "format": "dict",
+      "kind": "model",
+      "leaf_eval": "cnn",
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_bootstrap_200g_last.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.1,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.1154392172614576,
+        "val_optimal_top1": 0.9559939534612755,
+        "val_weighted_f1": 0.11492896477886407,
+        "val_weighted_precision": 0.13727701089998215
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "epoch": 7,
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.15075719295021972,
+        "val_optimal_top1": 0.9413807095717152,
+        "val_weighted_f1": 0.15180731592892818,
+        "val_weighted_precision": 0.181980686262016
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v2.pt"
+    },
+    {
+      "args": {
+        "amp": true,
+        "batch_size": 768,
+        "blocks": 10,
+        "cache_shards": 2,
+        "channels": 96,
+        "color_swap_aug": true,
+        "data_dir": "dataset_full_v2",
+        "device": "cuda",
+        "dropout": 0.15,
+        "epochs": 7,
+        "load_path": null,
+        "lr": 0.001,
+        "lr_min": 1e-05,
+        "norm": "batch",
+        "num_workers": 4,
+        "persistent_workers": true,
+        "prefetch_factor": 2,
+        "resume": true,
+        "resume_path": null,
+        "save_last_path": null,
+        "save_path": "models/hexcnn_mct_v2.pt",
+        "scheduler": "cosine",
+        "seed": 0,
+        "torch_interop_threads": 0,
+        "torch_threads": 0,
+        "val_split": 0.1,
+        "value_weight": 1.0,
+        "weight_decay": 0.0001
+      },
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "data_dir": "dataset_full_v2",
+      "dataset_meta_resolved": null,
+      "epoch": 7,
+      "format": "dict",
+      "kind": "model",
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v2_last.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "epoch": 12,
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.17779419175889913,
+        "val_optimal_top1": 0.9390784831942633,
+        "val_weighted_f1": 0.17886182567264763,
+        "val_weighted_precision": 0.19575611682632496
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v3.pt"
+    },
+    {
+      "args": {
+        "amp": true,
+        "batch_size": 768,
+        "blocks": 10,
+        "cache_shards": 2,
+        "channels": 96,
+        "color_swap_aug": true,
+        "data_dir": "dataset_full_s500_rollout",
+        "device": "cuda",
+        "dropout": 0.15,
+        "epochs": 12,
+        "load_path": null,
+        "lr": 0.001,
+        "lr_min": 1e-05,
+        "norm": "batch",
+        "num_workers": 4,
+        "persistent_workers": true,
+        "prefetch_factor": 2,
+        "resume": false,
+        "resume_path": null,
+        "save_last_path": null,
+        "save_path": "models/hexcnn_mct_v3.pt",
+        "scheduler": "cosine",
+        "seed": 0,
+        "torch_interop_threads": 0,
+        "torch_threads": 0,
+        "val_split": 0.1,
+        "value_weight": 1.0,
+        "weight_decay": 0.0001
+      },
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "data_dir": "dataset_full_s500_rollout",
+      "dataset_meta_resolved": {
+        "created_at": "2026-02-26T07:25:59.528028+00:00",
+        "generator": {
+          "color_swap_augment": true,
+          "endgame_empties": 10,
+          "mcts_c_puct": 1.5,
+          "mcts_leaf_eval": "rollout",
+          "mcts_rollout_max_plies": 80,
+          "mcts_rollouts_per_leaf": 1,
+          "mcts_sims": 500,
+          "mcts_temperature": 0.0,
+          "module": "hexothello_ai.dataset.full_game_generator",
+          "record_every": 2,
+          "seed": 0,
+          "shard_games": 25,
+          "solver_cache": 50000,
+          "workers": 36
+        },
+        "git_head": "d4f4f4a4db4df25624aa8a83a7e9b05db7df81b0",
+        "kind": "fullgame",
+        "out_dir": "dataset_full_s500_rollout",
+        "platform": {
+          "machine": "x86_64",
+          "release": "5.15.167.4-microsoft-standard-WSL2",
+          "system": "Linux"
+        },
+        "progress": {
+          "games_done_max": 15000,
+          "local_games_done_sum": 15000
+        },
+        "python": {
+          "executable": "/home/constantinos/HexThelloCNN/.venv/bin/python",
+          "version": "3.12.3"
+        },
+        "schema": "hexothello.dataset_manifest.v1",
+        "source": {
+          "path": "dataset_full_s500_rollout/fullgame_resume_state_w00.json",
+          "type": "resume_state"
+        },
+        "updated_at": "2026-03-02T10:57:22.458928+00:00"
+      },
+      "epoch": 12,
+      "format": "dict",
+      "kind": "model",
+      "leaf_eval": "rollout",
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v3_last.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "epoch": 9,
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.11931499587882205,
+        "val_optimal_top1": 0.9595358542481838,
+        "val_weighted_f1": 0.11896281370986396,
+        "val_weighted_precision": 0.14450098644205725
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v4_s96_temp_01.pt"
+    },
+    {
+      "args": {
+        "amp": true,
+        "batch_size": 768,
+        "blocks": 10,
+        "cache_shards": 2,
+        "channels": 96,
+        "color_swap_aug": true,
+        "data_dir": "dataset_full_s96_temp=01",
+        "device": "cuda",
+        "dropout": 0.15,
+        "epochs": 10,
+        "load_path": null,
+        "lr": 0.001,
+        "lr_min": 1e-05,
+        "norm": "batch",
+        "num_workers": 4,
+        "persistent_workers": true,
+        "prefetch_factor": 2,
+        "resume": false,
+        "resume_path": null,
+        "save_last_path": null,
+        "save_path": "models/hexcnn_mct_v4_s96_temp_01.pt",
+        "scheduler": "cosine",
+        "seed": 0,
+        "torch_interop_threads": 0,
+        "torch_threads": 0,
+        "val_split": 0.1,
+        "value_weight": 1.0,
+        "weight_decay": 0.0001
+      },
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.15,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "data_dir": "dataset_full_s96_temp=01",
+      "dataset_meta_resolved": {
+        "created_at": "2026-03-01T16:53:59.617533+00:00",
+        "generator": {
+          "color_swap_augment": true,
+          "endgame_empties": 10,
+          "mcts_c_puct": 1.5,
+          "mcts_leaf_eval": "rollout",
+          "mcts_rollout_max_plies": 80,
+          "mcts_rollouts_per_leaf": 1,
+          "mcts_sims": 96,
+          "mcts_temperature": 0.1,
+          "module": "hexothello_ai.dataset.full_game_generator",
+          "record_every": 1,
+          "seed": 0,
+          "shard_games": 25,
+          "solver_cache": 50000,
+          "workers": 5
+        },
+        "git_head": "d4f4f4a4db4df25624aa8a83a7e9b05db7df81b0",
+        "kind": "fullgame",
+        "out_dir": "dataset_full_s96_temp=01",
+        "platform": {
+          "machine": "x86_64",
+          "release": "5.15.167.4-microsoft-standard-WSL2",
+          "system": "Linux"
+        },
+        "progress": {
+          "games_done_max": 10000,
+          "local_games_done_sum": 10000
+        },
+        "python": {
+          "executable": "/home/constantinos/HexThelloCNN/.venv/bin/python",
+          "version": "3.12.3"
+        },
+        "schema": "hexothello.dataset_manifest.v1",
+        "source": {
+          "path": "dataset_full_s96_temp=01/fullgame_resume_state_w00.json",
+          "type": "resume_state"
+        },
+        "updated_at": "2026-03-02T10:48:12.708447+00:00"
+      },
+      "epoch": 10,
+      "format": "dict",
+      "kind": "model",
+      "leaf_eval": "rollout",
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v4_s96_temp_01_last.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.1,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.6188173024274503,
+        "val_optimal_top1": 0.7530571272129951,
+        "val_weighted_f1": 0.6211373344546697,
+        "val_weighted_precision": 0.639087243257872
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_stronger.pt"
+    },
+    {
+      "cfg": {
+        "blocks": 10,
+        "board_size": 15,
+        "channels": 96,
+        "dropout": 0.1,
+        "in_channels": 5,
+        "norm": "batch"
+      },
+      "format": "dict",
+      "kind": "model",
+      "metrics": {
+        "val_acc": 0.6646873429863427,
+        "val_optimal_top1": 0.8015804138309048,
+        "val_weighted_f1": 0.6662693011475818,
+        "val_weighted_precision": 0.6843450854512978
+      },
+      "path": "/home/constantinos/HexThelloCNN/models/hexcnn_stronger_v2.pt"
+    }
+  ]
+}

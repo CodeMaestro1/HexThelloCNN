@@ -1,0 +1,20 @@
+{
+  "cfg": {
+    "blocks": 10,
+    "board_size": 15,
+    "channels": 96,
+    "dropout": 0.15,
+    "in_channels": 5,
+    "norm": "batch"
+  },
+  "epoch": 9,
+  "format": "dict",
+  "kind": "model",
+  "metrics": {
+    "val_acc": 0.11931499587882205,
+    "val_optimal_top1": 0.9595358542481838,
+    "val_weighted_f1": 0.11896281370986396,
+    "val_weighted_precision": 0.14450098644205725
+  },
+  "path": "/home/constantinos/HexThelloCNN/models/hexcnn_mct_v4_s96_temp_01.pt"
+}

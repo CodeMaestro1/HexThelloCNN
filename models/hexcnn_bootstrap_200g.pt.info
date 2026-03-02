@@ -1,0 +1,20 @@
+{
+  "cfg": {
+    "blocks": 10,
+    "board_size": 15,
+    "channels": 96,
+    "dropout": 0.15,
+    "in_channels": 5,
+    "norm": "batch"
+  },
+  "epoch": 1,
+  "format": "dict",
+  "kind": "model",
+  "metrics": {
+    "val_acc": 0.8259893348301993,
+    "val_optimal_top1": 0.9991580129104687,
+    "val_weighted_f1": 0.7965004008589245,
+    "val_weighted_precision": 0.7845908187656003
+  },
+  "path": "/home/constantinos/HexThelloCNN/models/hexcnn_bootstrap_200g.pt"
+}
