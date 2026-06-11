@@ -95,7 +95,7 @@ class MCTS:
         best_score = -1e30
         for a, ch in node.children.items():
             u = self.c_puct * float(ch.prior) * sqrt_parent / float(1 + ch.visits)
-            score = float(ch.q()) + float(u)
+            score = -float(ch.q()) + float(u)
             if score > best_score:
                 best_score = score
                 best_a = int(a)

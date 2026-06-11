@@ -194,14 +194,6 @@ def _terminal_diff(pos: Any, perspective_color: int) -> int:
     return int(b) - int(w)
 
 
-def _swap_board_colors(board: np.ndarray) -> np.ndarray:
-    board = np.asarray(board, dtype=np.int8)
-    lut = np.arange(256, dtype=np.uint8)
-    lut[WHITE] = BLACK
-    lut[BLACK] = WHITE
-    return lut[board.view(np.uint8)].view(np.int8)
-
-
 def _policy_soft(actions: Iterable[int]) -> np.ndarray:
     a = [int(x) for x in actions]
     if len(a) == 0:
@@ -399,17 +391,6 @@ def generate_fullgame_dataset(
                     acc["policy"].append(policy)
                     acc["value"].append(np.float32(value))
 
-                    if bool(color_swap_augment):
-                        turn2 = int(1 - int(turn))
-                        board2 = _swap_board_colors(board)
-                        x2 = encode_board(board2, turn2, turn2)
-                        acc2 = white_acc if turn2 == WHITE else black_acc
-                        acc2["x"].append(x2)
-                        acc2["board"].append(board2)
-                        acc2["turn"].append(np.int8(turn2))
-                        acc2["policy"].append(policy)
-                        acc2["value"].append(np.float32(value))
-
                 chosen = int(solved.best_actions[int(rng.integers(0, len(solved.best_actions)))])
                 if chosen == ACTIONS - 1:
                     pos = r.apply_null_move(pos)
@@ -476,17 +457,6 @@ def generate_fullgame_dataset(
                     acc["turn"].append(np.int8(turn))
                     acc["policy"].append(pi.astype(np.float32, copy=False))
                     acc["value"].append(np.float32(value))
-
-                    if bool(color_swap_augment):
-                        turn2 = int(1 - int(turn))
-                        board2 = _swap_board_colors(board)
-                        x2 = encode_board(board2, turn2, turn2)
-                        acc2 = white_acc if turn2 == WHITE else black_acc
-                        acc2["x"].append(x2)
-                        acc2["board"].append(board2)
-                        acc2["turn"].append(np.int8(turn2))
-                        acc2["policy"].append(pi.astype(np.float32, copy=False))
-                        acc2["value"].append(np.float32(value))
 
                 chosen = int(best_action)
                 # Optional sampling from MCTS policy for variety.
@@ -812,7 +782,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     p.add_argument("--record-every", type=int, default=1, help="Record every k plies (still always records in endgame)")
     p.add_argument("--workers", type=int, default=1, help="Parallel workers (CPU processes)")
-    p.add_argument("--color-swap-augment", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--color-swap-augment", action=argparse.BooleanOptionalAction, default=False,
+                   help="(disabled — encoding is already canonical; color-swap produces exact duplicates)")
     p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=False)
 
     args = p.parse_args(argv)

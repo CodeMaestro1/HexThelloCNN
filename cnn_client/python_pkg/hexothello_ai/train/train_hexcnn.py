@@ -164,8 +164,8 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--color-swap-aug",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Randomly swap (current-player, opponent) planes during training to enforce color-invariance",
+        default=False,
+        help="(disabled — not a valid symmetry; swapping ch0/ch1 would require negated value + remapped policy)",
     )
     return p
 
@@ -574,15 +574,6 @@ def main(argv: Optional[list[str]] = None) -> int:
             x = batch.x.to(device)
             policy = batch.policy.to(device)
             value = batch.value.to(device)
-
-            # Augmentation: swap colors. With our encoding (cur/opp planes), this is
-            # just swapping channels 0 and 1.
-            if bool(args.color_swap_aug):
-                swap_mask = torch.rand((int(x.shape[0]),), device=x.device) < 0.5
-                if bool(swap_mask.any().item()):
-                    tmp = x[swap_mask, 0].clone()
-                    x[swap_mask, 0] = x[swap_mask, 1]
-                    x[swap_mask, 1] = tmp
 
             # policy is a (possibly soft) distribution over optimal moves
             y_true = policy.argmax(dim=1)

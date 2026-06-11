@@ -89,20 +89,30 @@ poetry run python -m hexothello_ai.dataset.full_game_generator \
   --mcts-leaf-eval rollout
 ```
 
-A larger run:
+A larger run (recommended: `cnn` leaf-eval bootstrapped from the latest checkpoint, plus a small
+MCTS temperature for game diversity):
 
 ```bash
+HEXOTHELLO_MODEL_PATH=models/my_model.pt \
 poetry run python -m hexothello_ai.dataset.full_game_generator \
-  --out dataset_full_v5 \
-  --games 100 \
-  --workers 2 \
+  --out dataset_full_v6 \
+  --games 500 \
+  --workers 4 \
   --shard-games 25 \
   --endgame-empties 10 \
   --mcts-sims 96 \
-  --mcts-leaf-eval rollout \
-  --mcts-rollout-max-plies 80 \
+  --mcts-leaf-eval cnn \
+  --mcts-temperature 0.3 \
   --record-every 1
 ```
+
+Notes:
+- `--mcts-leaf-eval rollout` (uniform priors + random playouts) is only useful for a first
+  bootstrap when no usable checkpoint exists; `cnn` is much stronger after that.
+- `--mcts-temperature 0` makes self-play near-deterministic (low dataset diversity); `0.1–0.5`
+  samples from the MCTS visit distribution instead.
+- `--color-swap-augment` now defaults to off: the encoding is already color-canonical
+  (side-to-move always in channel 0), so the swap produced exact duplicate samples.
 
 Outputs (in the `--out` directory):
 - `fullgame_white_*.npz.gz`
@@ -140,6 +150,9 @@ poetry run python -m hexothello_ai.train.train_hexcnn \
 Notes:
 - Use `--device cuda` to force CUDA (will error if CUDA PyTorch is not installed).
 - If you get DataLoader warnings/errors, start with `--num-workers 0` and scale up.
+- `--color-swap-aug` now defaults to off. The old default swapped the input planes while
+  keeping policy/value labels unchanged, which trained the model on wrong labels (a correct
+  color swap would need a negated value and a remapped policy). Leave it off.
 
 Tip: every training checkpoint saved by `train_hexcnn` includes:
 - `args` (training CLI args)
@@ -154,6 +167,70 @@ ckpt=torch.load('models/my_model_last.pt', map_location='cpu', weights_only=Fals
 print('leaf_eval:', ckpt.get('dataset_meta',{}).get('generator',{}).get('mcts_leaf_eval'))
 print('data_dir:', ckpt.get('args',{}).get('data_dir'))
 PY
+```
+
+### Evaluate a model
+
+Two complementary tools. Fit-to-label metrics from training (`val_optimal_top1`) measure how
+well the net memorizes its dataset, **not** playing strength — use these instead for promotion
+decisions.
+
+**1) Arena (head-to-head, the promotion gate).** Plays games directly through the compiled
+rules module (no server needed), with randomized openings so deterministic agents don't replay
+the same game. Games run in color-swapped pairs from identical openings to cut variance.
+
+```bash
+# Candidate vs previous best — promote only if the verdict says A is stronger
+poetry run python -m hexothello_ai.tools.arena \
+  --agent-a cnn-mcts --model-a models/candidate.pt \
+  --agent-b cnn-mcts --model-b models/best.pt \
+  --games 100 --opening-plies 6
+
+# Sanity floor: should crush random/greedy
+poetry run python -m hexothello_ai.tools.arena \
+  --agent-a cnn-mcts --model-a models/candidate.pt \
+  --agent-b greedy --games 50
+```
+
+Agent types: `random`, `greedy` (max flips), `heuristic` (shallow alpha-beta over the
+client.c evaluation), `cnn-policy` (raw argmax, no search), `cnn-mcts` (mirrors runtime).
+Output includes a 95% Wilson confidence interval; "no significant difference" means you need
+more games or the candidate isn't better. `--json-out results.json` for logging.
+
+To test against the real Rookie (`client.c` at full depth), use the server flow:
+`./server -p 6002 -g 100 -s` in one terminal, then `./client -i 127.0.0.1 -p 6002 -r` and
+`poetry run ./cnnClient` in two others. `-s` swaps colors each game; `-r` enables Rookie's
+stochastic tie-break so games differ. Count `WHITE WON!`/`BLACK WON!` lines in server output.
+
+**2) Solver agreement (cheap, deterministic regression check).** Builds a fixed suite of
+positions near the endgame, solves them exactly, and measures how often the config picks a
+provably optimal move plus how well the value head tracks the exact result. Keep `--seed`
+fixed so checkpoints are comparable.
+
+```bash
+# Raw policy head
+poetry run python -m hexothello_ai.tools.eval_solver_agreement \
+  --mode policy --model models/candidate.pt --n-positions 100 --empties 12
+
+# Full MCTS as used at runtime
+poetry run python -m hexothello_ai.tools.eval_solver_agreement \
+  --mode mcts --leaf-eval cnn --model models/candidate.pt --sims 96
+```
+
+Reports `policy_agreement` (top move in the solver's optimal set), `value_sign_match`, and
+`value_pearson`. Reference point: `models/hexcnn_mct_v5_fast_cnn_2k.pt` scores ~0.20 / 0.60 /
+0.28 on the default suite (trained before the MCTS sign fix and color-swap removal).
+
+There is also `hexothello_ai.tools.verify_mcts_sign`, a one-shot check that the MCTS PUCT
+selection sign agrees with the exact solver (regression test for a fixed bug).
+
+### Training pipeline (iterate)
+
+```text
+1. GENERATE  dataset with the current best checkpoint (cnn leaf-eval, temperature 0.3)
+2. TRAIN     a candidate on it (use --norm batch or group; default 'none' trains poorly)
+3. GATE      candidate vs best in the arena (100 games); also run eval_solver_agreement
+4. PROMOTE   only if the arena verdict favors the candidate; then go to 1
 ```
 
 ### Play with Daedalus
