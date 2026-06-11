@@ -1,0 +1,5159 @@
+Listening to port: 6002...
+GAME 1 START: WHITE=Rookie BLACK=Daedalus
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . . . . . . . . . 
+  . . . . . . W B . . . . . . 
+ . . . . . . B W W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 4  B: 3
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . . . B B . . . . . . 
+ . . . . . . B B W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 2  B: 6
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . W . . . . . 
+  . . . . . . B W . . . . . . 
+ . . . . . . B W W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 5  B: 4
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . W . . . . . 
+  . . . . . . B W . . . . . . 
+ . . . . . . B W W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 4  B: 6
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . W . . . . . 
+  . . . . . . B W . . . . . . 
+ . . . . . W W W W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 6  B: 5
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . . . B B . . . . . . 
+ . . . . . W W B W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 3  B: 9
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . . . B B . . . . . . 
+ . . . . . W W B W . . . . . . 
+  . . . . . W B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 5  B: 8
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . . . B B . . . . . . 
+ . . . . . W W B W . . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 4  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B W B . . . . . 
+  . . . . . . W W . . . . . . 
+ . . . . . W W B W . . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 7  B: 8
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B W B . . . . . 
+  . . . . . . W W B . . . . . 
+ . . . . . W W B B . . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . B . . . . 
+   . . . . . B W B . . . . . 
+  . . . . . . W W B . . . . . 
+ . . . . . W W W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 9  B: 8
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . B B . . . . 
+   . . . . . B B B . . . . . 
+  . . . . . . B W B . . . . . 
+ . . . . . W B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . . . W B . . . . 
+   . . . . . B B W . . . . . 
+  . . . . . . B W W . . . . . 
+ . . . . . W B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 10  B: 9
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . . B B B . . . . 
+   . . . . . B B W . . . . . 
+  . . . . . . B W W . . . . . 
+ . . . . . W B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 11
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . . B B B . . . . 
+   . . . . W W W W . . . . . 
+  . . . . . . B W W . . . . . 
+ . . . . . W B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 12  B: 9
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . . B B B . . . . 
+   . . . . W B W W . . . . . 
+  . . . . . B B W W . . . . . 
+ . . . . . B B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W W W . . . . . 
+  . . . . . B W W W . . . . . 
+ . . . . . B B W W W . . . . . 
+  . . . . B B B B . . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W B W . . . . . 
+  . . . . . B W B W . . . . . 
+ . . . . . B B W B W . . . . . 
+  . . . . B B B B B . . . . . 
+   . . . . W . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W B W . . . . . 
+  . . . . . W W B W . . . . . 
+ . . . . . B W W W W . . . . . 
+  . . . . B B W W B . . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 16  B: 9
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W B B . . . . . 
+  . . . . . W W B B . . . . . 
+ . . . . . B W W W B . . . . . 
+  . . . . B B W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 13  B: 13
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W B B . . . . . 
+  . . . . . W W B B . . . . . 
+ . . . . . B W W W B . . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 16  B: 11
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . . W W B B . . . . . 
+  . . . . B B B B B . . . . . 
+ . . . . . B W W W B . . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 14  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . W W W B B . . . . . 
+  . . . . W B B B B . . . . . 
+ . . . . . W W W W B . . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . W W W B B . . . . . 
+  . . . B B B B B B . . . . . 
+ . . . . . W W W W B . . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 16  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . W W W B B . . . . . 
+  . . . B B B B B B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 18  B: 13
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . W W W B B . . . . . 
+  . . . B B B B B B . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W W B B B . . . . 
+   . . . . W . W B . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 16  B: 16
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . W . . . . . 
+    . . . . W B B B . . . . 
+   . . . W W W B B . . . . . 
+  . . . B B B W B B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W W . . . . . 
+    . . . . . . . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 21  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . B W . . . . . 
+    . . . . B B B B . . . . 
+   . . . W B W B B . . . . . 
+  . . . B B B W B B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W W . . . . . 
+    . . . . . . . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 19  B: 15
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . B W . . . . . 
+    . . . . B B B B . . . . 
+   . . . W B W B B . . . . . 
+  . . W W W W W B B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W W . . . . . 
+    . . . . . . . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 23  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . B B B . . . . 
+    . . . . B B B B . . . . 
+   . . . W B W B B . . . . . 
+  . . W W W W W B B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W W . . . . . 
+    . . . . . . . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 22  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W . . . . . . 
+     . . . . W B B . . . . 
+    . . . . B W B B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W W B . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W W W B B . . . . 
+   . . . . W . W W . . . . . 
+    . . . . . . . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 27  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W . . . . . . 
+     . . . . W B B . . . . 
+    . . . . B W B B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W W B . . . . . 
+ . . . . . W W W B W W . . . . 
+  . . . W W W W B B B . . . . 
+   . . . . W . B W . . . . . 
+    . . . . . B . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 24  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . . W W B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W W . . . . . 
+  . . W W W W W W W . . . . . 
+ . . . . . W W W B W W . . . . 
+  . . . W W W W B B B . . . . 
+   . . . . W . B W . . . . . 
+    . . . . . B . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 29  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . . W W B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B B W W . . . . 
+  . . . W W W B B B B . . . . 
+   . . . . W B B W . . . . . 
+    . . . . . B . W . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 25  B: 15
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . . W W B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W B B . . . . 
+   . . . . W B W W . . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 30  B: 11
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . . W W B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W B B . . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 28  B: 14
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . . W W B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 31  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . W W . . . . . 
+     . . . B B B B . . . . 
+    . . . . B W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 29  B: 15
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . . W B B B . . . . 
+    . . . . W W W B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 32  B: 13
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . . W B B B . . . . 
+    . . . B B B B B . . . . 
+   . . . W B W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 29  B: 17
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B . . . . 
+    . . . W B B B B . . . . 
+   . . . W W W W B . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B . . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 32  B: 15
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B . . . . 
+    . . . W B B B B . . . . 
+   . . . W W W W B . . . . . 
+  . . W W W W W B B . . . . . 
+ . . . . . W W B W B W . . . . 
+  . . . W W W B W W B W . . . 
+   . . . . W B B B B B . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 29  B: 19
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B . . . . 
+    . . . W W W W W W . . . 
+   . . . W W W W B . . . . . 
+  . . W W W W W B B . . . . . 
+ . . . . . W W B W B W . . . . 
+  . . . W W W B W W B W . . . 
+   . . . . W B B B B B . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 34  B: 15
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B B . . . 
+    . . . W W W W B W . . . 
+   . . . W W W W B . . . . . 
+  . . W W W W W B B . . . . . 
+ . . . . . W W B W B W . . . . 
+  . . . W W W B W W B W . . . 
+   . . . . W B B B B B . . . 
+    . . . . . W . W . . . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 33  B: 17
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B B . . . 
+    . . . W W W W B W . . . 
+   . . . W W W W W . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 39  B: 12
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B W W . . . . . 
+     . . W B B B B B . . . 
+    . . . W B W W B W . . . 
+   . . . W W B W W . . . . . 
+  . . W W W W B B W . . . . . 
+ . . . . . W W B W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 34  B: 18
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B B . . . 
+    . . . W W W W B W . . . 
+   . . . W W W W W . . . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 42  B: 11
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . . . . 
+     . . W W B B B B . . . 
+    . . . W W W W B B . . . 
+   . . . W W W W W . B . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 41  B: 13
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . . W W B B B W . . . 
+    . . . W W W W W B . . . 
+   . . . W W W W W . B . . . 
+  . . W W W W W B W . . . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 44  B: 11
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . . W W B B B W . . . 
+    . . . W W W W W B . . . 
+   . . . W W W W W . B . . . 
+  . . W W W W W B W . B . . . 
+ . . . . . W W W W W B . . . . 
+  . . . W W W B W W B W . . . 
+   . . . . W B B B B W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 42  B: 14
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . . W W B B B W . . . 
+    . . . W W W W W B . . . 
+   . . . W W W W W . B W . . 
+  . . W W W W W B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W W B W W W W . . . 
+   . . . . W B B B W W . . . 
+    . . . . . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 47  B: 10
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . . W W B B B W . . . 
+    . . . W W W B W B . . . 
+   . . . W W W B W . B W . . 
+  . . W W W W B B W . W . . . 
+ . . . . . W B W W W W . . . . 
+  . . . W W B B W W W W . . . 
+   . . . . B B B B W W . . . 
+    . . . B . W . W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 41  B: 17
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . . W W B B B W . . . 
+    . . . W W W B W B . . . 
+   . . . W W W B W . B W . . 
+  . . W W W W B B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 46  B: 13
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . . W . . 
+     . B B B B B B W . . . 
+    . . . W W W B W B . . . 
+   . . . W W W B W . B W . . 
+  . . W W W W B B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 44  B: 16
+        W . . . . . . . 
+       . W . . . . . . . 
+      . . W W W . W W . . 
+     . B B B B B W W . . . 
+    . . . W W W W W B . . . 
+   . . . W W W W W . B W . . 
+  . . W W W W W B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 49  B: 12
+        W . . . . . . . 
+       . W . . . . . B . 
+      . . W W W . W B . . 
+     . B B B B B W B . . . 
+    . . . W W W W B B . . . 
+   . . . W W W W B . B W . . 
+  . . W W W W W B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 45  B: 17
+        W . . . . . . . 
+       . W . . . . . B . 
+      . . W W W . W B . . 
+     W W W W W W W B . . . 
+    . . . W W W W B B . . . 
+   . . . W W W W B . B W . . 
+  . . W W W W W B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 51  B: 12
+        W . . . . . . . 
+       . W . B . . . B . 
+      . . W W B . W B . . 
+     W W W W W B W B . . . 
+    . . . W W W B B B . . . 
+   . . . W W W W B . B W . . 
+  . . W W W W W B W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 48  B: 16
+        W . . . . . . W 
+       . W . B . . . W . 
+      . . W W B . W W . . 
+     W W W W W B W W . . . 
+    . . . W W W B W B . . . 
+   . . . W W W W W . B W . . 
+  . . W W W W W W W . W . . . 
+ . . . . . W W W W W W . . . . 
+  . . . W W B W W W W W . . . 
+   . . . . B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 55  B: 10
+        W . . . . . . W 
+       . W . B . . . W . 
+      . . W W B . W W . . 
+     W W W W W B W W . . . 
+    . . . W W B B W B . . . 
+   . . . W W B W W . B W . . 
+  . . W W W B W W W . W . . . 
+ . . . . . B W W W W W . . . . 
+  . . . W B B W W W W W . . . 
+   . . . B B B W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 50  B: 16
+        W . . . . . . W 
+       . W . B . . . W . 
+      . . W W B . W W . . 
+     W W W W W B W W . . . 
+    . . . W W B B W B . . . 
+   . . . W W B W W . B W . . 
+  . . W W W B W W W . W . . . 
+ . . . . . B W W W W W . . . . 
+  . . . W B B W W W W W . . . 
+   . . W W W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 54  B: 13
+        W . . . . . . W 
+       . W . B . . . W . 
+      . . W B B . W W . . 
+     W W W B W B W W . . . 
+    . . . B W B B W B . . . 
+   . . . B W B W W . B W . . 
+  . . W B W B W W W . W . . . 
+ . . . B . B W W W W W . . . . 
+  . . . B B B W W W W W . . . 
+   . . W B W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 47  B: 21
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W B W . W W . . 
+     W W W B W W W W . . . 
+    . . . B W B W W B . . . 
+   . . . B W B W W . B W . . 
+  . . W B W B W W W . W . . . 
+ . . . B . B W W W W W . . . . 
+  . . . B B B W W W W W . . . 
+   . . W B W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 52  B: 17
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W B W . W W . . 
+     W W W B W W W W . . . 
+    . . . B W B W W B . . . 
+   . B . B W B W W . B W . . 
+  . . B B W B W W W . W . . . 
+ . . . B . B W W W W W . . . . 
+  . . . B B B W W W W W . . . 
+   . . W B W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 51  B: 19
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B W . . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   . . W B W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 61  B: 10
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B W . . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   . B B B W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 60  B: 12
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B W . . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 64  B: 9
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B B B . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . . B . W W W . W . . 
+     . . . . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 63  B: 11
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B B B . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . . W . W W W . W . . 
+     . . W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 65  B: 10
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W B W W B . . . 
+   . B . W W B W W . B B B . 
+  . . B W W B W W W . W . . . 
+ . . . W . B W W W W W . . . . 
+  . . W W B W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . B W . W W W . W . . 
+     . . W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 63  B: 13
+        W . W . . . . W 
+       . W . W . . . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W B . . . 
+   . B . W W W W W . B B B . 
+  . . B W W W W W W . W . . . 
+ . . . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 71  B: 6
+        W . W . . . . W 
+       . W . W . B . W . 
+      . . W W W . B W . . 
+     W W W W W W W B . . . 
+    . . . W W W W W B . . . 
+   . B . W W W W W . B B B . 
+  . . B W W W W W W . W . . . 
+ . . . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 69  B: 9
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W . W B B . 
+  . . B W W W W W W . W . . . 
+ . . . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 75  B: 4
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W B B B B . 
+  . . B W W W W W W . W . . . 
+ . . . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 74  B: 6
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W B B B B . 
+  . W W W W W W W W . W . . . 
+ . . . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 76  B: 5
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W B B B B . 
+  . B W W W W W W W . W . . . 
+ . B . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 75  B: 7
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W W W W W W 
+  . B W W W W W W W . W . . . 
+ . B . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 80  B: 3
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W W W W W W 
+  . B B B B B B B B B W . . . 
+ . B . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 73  B: 11
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W W W W W W 
+  W W W W W W W W W W W . . . 
+ . B . W . W W W W W W . . . . 
+  . . W W W W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    . . W W . W W W . W . . 
+     . W W . W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 83  B: 2
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W W W W W W 
+  W W B W W W W W W W W . . . 
+ . B . B . W W W W W W . . . . 
+  . . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 78  B: 8
+        W . W . W . . W 
+       . W . W . W . W . 
+      . . W W W . W W . . 
+     W W W W W W W W . . . 
+    . . . W W W W W W . . . 
+   . B . W W W W W W W W W W 
+  W W B W W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 80  B: 7
+        W . W B W . . W 
+       . W . B . W . W . 
+      . . W B W . W W . . 
+     W W W B W W W W . . . 
+    . . . B W W W W W . . . 
+   . B . B W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 74  B: 14
+        W . W B W . . W 
+       . W . B . W . W . 
+      . . W B W . W W . . 
+     W W W B W W W W . . . 
+    . . . B W W W W W . . . 
+   . B W W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 76  B: 13
+        W . W B W . . W 
+       . W . B . W . W . 
+      . . W B W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 75  B: 15
+        W . W B W . . W 
+       . W W B . W . W . 
+      . . W W W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     . W W B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 77  B: 14
+        W . W B W . . W 
+       . W W B . W . W . 
+      . . W W W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     B B B B W . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 75  B: 17
+        W . W B W . . W 
+       . W W B . W . W . 
+      . . W W W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . W B W W W W W W W . . . 
+   W W W B W W W W W W . . . 
+    . . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 77  B: 16
+        W . W B W . . W 
+       . W W B . W . W . 
+      . . W W W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . B B W W W W W W W . . . 
+   W B W B W W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 75  B: 19
+        W . W B W . . W 
+       . W W W W W . W . 
+      . . W W W . W W . . 
+     W W W B W W W W . . . 
+    . B . B W W W W W . . . 
+   . B B W W W W W W W W W W 
+  W W B B W W W W W W W . . . 
+ . W . B . W W W W W W . . . . 
+  W . B B W W W W W W W . . . 
+   W B W B W W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 77  B: 18
+        W . W B W . . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    . B . B W W B W W . . . 
+   . B B W W W B W W W W W W 
+  W W B B W W B W W W W . . . 
+ . W . B . W B W W W W . . . . 
+  W . B B W B W W W W W . . . 
+   W B W B B W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 69  B: 27
+        W . W B W . . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    . W . B W W B W W . . . 
+   . B W W W W B W W W W W W 
+  W W B W W W B W W W W . . . 
+ . W . B W W B W W W W . . . . 
+  W . B W W B W W W W W . . . 
+   W B W B B W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 74  B: 23
+        W . W B B B . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    . W . B W W B W W . . . 
+   . B W W W W B W W W W W W 
+  W W B W W W B W W W W . . . 
+ . W . B W W B W W W W . . . . 
+  W . B W W B W W W W W . . . 
+   W B W B B W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 73  B: 25
+        W . W B B B . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    . W . B W W B W W . . . 
+   . B W W W W B W W W W W W 
+  W W W W W W B W W W W . . . 
+ . W W W W W B W W W W . . . . 
+  W . W W W B W W W W W . . . 
+   W B W B B W W W W W . . . 
+    B . W B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 77  B: 22
+        W . W B B B . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    . W . B W W B W W . . . 
+   B B W W W W B W W W W W W 
+  W B W W W W B W W W W . . . 
+ . W B W W W B W W W W . . . . 
+  W . B W W B W W W W W . . . 
+   W B B B B W W W W W . . . 
+    B . B B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 72  B: 28
+        W . W B B B . W 
+       . W W W W W B W . 
+      . . W W W . B W . . 
+     W W W B W W B W . . . 
+    W W . B W W B W W . . . 
+   W W W W W W B W W W W W W 
+  W B W W W W B W W W W . . . 
+ . W B W W W B W W W W . . . . 
+  W . B W W B W W W W W . . . 
+   W B B B B W W W W W . . . 
+    B . B B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 75  B: 26
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W . B W B B W W . . . 
+   W W W W W B B W W W W W W 
+  W B W W W B B W W W W . . . 
+ . W B W W B B W W W W . . . . 
+  W . B W B B W W W W W . . . 
+   W B B B B W W W W W . . . 
+    B . B B . W W W . W . . 
+     B W B B W . . . . . . 
+      W . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 67  B: 35
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W . B W B B W W . . . 
+   W W W W W B B W W W W W W 
+  W B W W W B B W W W W . . . 
+ . W B W W B B W W W W . . . . 
+  W . B W B B W W W W W . . . 
+   W B B W B W W W W W . . . 
+    B . B W . W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 71  B: 32
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W B B W B B W W . . . 
+   W W B B W B B W W W W W W 
+  W B B W B B B W W W W . . . 
+ . W B W W B B W W W W . . . . 
+  W . B W B B W W W W W . . . 
+   W B B W B W W W W W . . . 
+    B . B W . W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 67  B: 37
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W W B W B B W W . . . 
+   W W W B W B B W W W W W W 
+  W B W W B B B W W W W . . . 
+ . W W W W B B W W W W . . . . 
+  W W W W B B W W W W W . . . 
+   W B B W B W W W W W . . . 
+    B . B W . W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 73  B: 32
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W W B W B B W W . . . 
+   W W W B W B B W W W W W W 
+  W B W W B B B W W W W . . . 
+ . W W W W B B W W W W . . . . 
+  W W W W B B W W W W W . . . 
+   W B B W B W W W W W . . . 
+    B . B B B W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 72  B: 34
+        W . W B B B . W 
+       . W W W B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W W B W B B W W . . . 
+   W W W B W B B W W W W W W 
+  W B W W B B B W W W W . . . 
+ . W W W W B B W W W W . . . . 
+  W W W W B B W W W W W . . . 
+   W W W W B W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 78  B: 29
+        W . W B B B . W 
+       B B B B B B B W . 
+      . . W W W B B W . . 
+     W W W B W B B W . . . 
+    W W W B W B B W W . . . 
+   W W W B W B B W W W W W W 
+  W B W W B B B W W W W . . . 
+ . W W W W B B W W W W . . . . 
+  W W W W B B W W W W W . . . 
+   W W W W B W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 75  B: 33
+        W . W W W W W W 
+       B B B B B B W W . 
+      . . W W W B W W . . 
+     W W W B W B W W . . . 
+    W W W B W B W W W . . . 
+   W W W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 88  B: 21
+        W . W W W W W W 
+       B B B B B B B B B 
+      . . W W W B W W . . 
+     W W W B W B W W . . . 
+    W W W B W B W W W . . . 
+   W W W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 86  B: 24
+        W W W W W W W W 
+       B B W B B B B B B 
+      . . W W W B W W . . 
+     W W W B W B W W . . . 
+    W W W B W B W W W . . . 
+   W W W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 88  B: 23
+        W W W W W W W W 
+       B B W B B B B B B 
+      . B B B B B W W . . 
+     W B B B W B W W . . . 
+    W B W B W B W W W . . . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 81  B: 31
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W W W . . 
+     W W B B W B W W . . . 
+    W B W B W B W W W . . . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 89  B: 24
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W W W . . 
+     W W B B W B W W . . . 
+    W B W B W B B B B B . . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 86  B: 28
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W W W . . 
+     W W B B W B W W . . . 
+    W B W B W W W W W W W . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 92  B: 23
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W W B . . 
+     W W B B W B B B B . . 
+    W B W B W W W W W W W . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 89  B: 27
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W W B . . 
+     W W B B W W W W W W . 
+    W B W B W W W W W W W . 
+   W B W B W B W W W W W W W 
+  W B W W B B W W W W W . . . 
+ . W W W W B W W W W W . . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 94  B: 23
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W B B . . 
+     W W B B W W W B W W . 
+    W B W B W W W W B W W . 
+   W B W B W B W W W B W W W 
+  W B W W B B W W W W B . . . 
+ . W W W W B B B B B B B . . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 84  B: 34
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W B B . . 
+     W W B B W W W B W W . 
+    W B W B W W W W B W W . 
+   W B W B W B W W W B W W W 
+  W B W W B B W W W W B . . . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 92  B: 27
+        W W W W W W W W 
+       W B W B B B B B B 
+      W W W W W W B B B . 
+     W W B B W W W B B W . 
+    W B W B W W W W B W W . 
+   W B W B W B W W W B W W W 
+  W B W W B B W W W W B . . . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 91  B: 29
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W B B W . 
+    W B W B W W W W B W W . 
+   W B W B W B W W W B W W W 
+  W B W W B B W W W W B . . . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . . W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 96  B: 25
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W B B W . 
+    W B W B W W W B B W W . 
+   W B W B W B W B W B W W W 
+  W B W W B B W B W W B . . . 
+ . W W W W W W B W W W W W . . 
+  W W W W B W B W W W W . . . 
+   W W W W W B W W W W . . . 
+    B W W W B W W W . W . . 
+     B W B B W . . . . . . 
+      W . B W . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 88  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B W W . 
+   W B W B W B W W W B W W W 
+  W B W W B B W W W W B . . . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . W W . . . . . . 
+       . W . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 99  B: 24
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B W W W W B B . . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . W W . . . . . . 
+       . W . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 97  B: 27
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B W W W W W W W . 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . W W . . . . . . 
+       . W . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 100  B: 25
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B B B 
+ . W W W W W W W W W W W W . . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . W W . . . . . . 
+       . W . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 93  B: 33
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B W B 
+ . W W W W W W W W W W W W W . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      W . W W . . . . . . 
+       . W . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 95  B: 32
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B W B 
+ . W W W W W W W W W W W W W . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    B W W W W W W W . W . . 
+     B W B W W . . . . . . 
+      B . W W . . . . . . 
+       B W . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 94  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B W . 
+    W B W B W W W W B B W . 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B W B 
+ . W W W W W W W W W W W W W . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 99  B: 30
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B B 
+    W B W B W W W W B B B . 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B W B 
+ . W W W W W W W W W W W W W . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 97  B: 33
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W W W W 
+   W B W B W B W W W B B W W 
+  W B W W B B B B B B B B W B 
+ . W W W W W W W W W W W W W . 
+  W W W W B W W W W W W . . . 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 102  B: 29
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W W B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B B 
+ . W W W W W W W W W W W W B . 
+  W W W W B W W W W W W . . B 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 98  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W W B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W W W W W 
+  W W W W B W W W W W W . . B 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 101  B: 32
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W W B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W B B W W 
+  W W W W B B B B B B B B . B 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 93  B: 41
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W W B W 
+   W B W B W B W W W B W B W 
+  W B W W B B B B B B B W B W 
+ . W W W W W W W W W W B W W W 
+  W W W W W W W W W W W W W B 
+   W W W W W W W W W W . . . 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 105  B: 30
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W B B W W 
+  W W W W W W W W W W W W B B 
+   W W W W W W W W W W . . B 
+    W W W W W W W W . W . . 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 100  B: 36
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W B B W W 
+  W W W W W W W W W W W W B W 
+   W W W W W W W W W W . . W 
+    W W W W W W W W . W . W 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 103  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W B B W W 
+  W W W W W W W W W W W B B W 
+   W W W W W W W W W W . B W 
+    W W W W W W W W . W . W 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 102  B: 36
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W W B B W W 
+  W W W W W W W W W W W B W W 
+   W W W W W W W W W W . W W 
+    W W W W W W W W . W W W 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 105  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W . W W W 
+     W W B W W . . . . . . 
+      W . W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 103  B: 37
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W . W W W 
+     W W W W W . . . . . . 
+      W W W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 105  B: 36
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W B W W W B B B W 
+  W B W W B B B B B B B B B W 
+ . W W W W W W B W W B B B W W 
+  W W W W W W W B W W B B W W 
+   W W W W W W W B W W B W W 
+    W W W W W W W B . W W W 
+     W W W W W . . B . . . 
+      W W W W . . . . . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 101  B: 41
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W B B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W . W W W 
+     W W W W W . . W . . . 
+      W W W W . . . W . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 109  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W B B B B B B W 
+ . W W W W W W W B W B B B W W 
+  W W W W W W W W B W B B W W 
+   W W W W W W W W B B B W W 
+    W W W W W W W W B W W W 
+     W W W W W . . W . . . 
+      W W W W . . . W . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 105  B: 39
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W B B W W 
+    W W W W W W W W W W W W 
+     W W W W W . . W W . . 
+      W W W W . . . W . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 111  B: 34
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W B B W W 
+    W W W W W W W W W B W W 
+     W W W W W . . W W B . 
+      W W W W . . . W . . 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 110  B: 36
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ . W W W W W W W W W B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W W W W W 
+     W W W W W . . W W W . 
+      W W W W . . . W . W 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 114  B: 33
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W W W W W 
+     W W W W W . . W W W . 
+      W W W W . . . W . W 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 105  B: 43
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W W W W W 
+     W W W W W . . W W W . 
+      W W W W . . . W . W 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 105  B: 43
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W W W B W 
+     W W W W W . . W W W B 
+      W W W W . . . W . W 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: WHITE
+Score is  W: 104  B: 45
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W W W W W W W W W W B B W W 
+   W W W W W W W W W W B W W 
+    W W W W W W W W W W B W 
+     W W W W W . . W W W B 
+      W W W W . . . W . W 
+       W W . . . . . . . 
+        W . . . . . . . 
+Turn: BLACK
+Score is  W: 104  B: 45
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B W W W W W W W W B B W W 
+   W B W W W W W W W W B W W 
+    W B W W W W W W W W B W 
+     W B W W W . . W W W B 
+      W B W W . . . W . W 
+       W B . . . . . . . 
+        W B . . . . . . 
+Turn: WHITE
+Score is  W: 98  B: 52
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B W W W W W W W W B B W W 
+   W B W W W W W W W W B W W 
+    W B W W W W W W W W B W 
+     W B W W W . . W W W B 
+      W B W W . . . W . W 
+       W W W . . . . . . 
+        W B . . . . . . 
+Turn: BLACK
+Score is  W: 100  B: 51
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B W W W W W W W B B W W 
+   W B B W W W W W W W B W W 
+    W B B W W W W W W W B W 
+     W B B W W . . W W W B 
+      W B B W . . . W . W 
+       W W B . . . . . . 
+        W B B . . . . . 
+Turn: WHITE
+Score is  W: 94  B: 58
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B W W W W W W W B B W W 
+   W B B W W W W W W W B W W 
+    W B B W W W W W W W B W 
+     W B B W W . . W W W B 
+      W B B W . . . W . W 
+       W W B . . . . . . 
+        W W W W . . . . 
+Turn: BLACK
+Score is  W: 97  B: 56
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B W W W W W W B B W W 
+   W B B B W W W W W W B W W 
+    W B B B W W W W W W B W 
+     W B B B W . . W W W B 
+      W B B B . . . W . W 
+       W W B B . . . . . 
+        W W W W . . . . 
+Turn: WHITE
+Score is  W: 92  B: 62
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B W W W W W W B B W W 
+   W B B B W W W W W W B W W 
+    W B B B W W W W W W B W 
+     W B B B W . . W W W B 
+      W B B B . . . W . W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: BLACK
+Score is  W: 95  B: 60
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B B W W W W W B B W W 
+   W B B B B W W W W W B W W 
+    W B B B B W W W W W B W 
+     W B B B B . . W W W B 
+      W B B B B . . W . W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: WHITE
+Score is  W: 91  B: 65
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B B W W W W W B B W W 
+   W B B B B W W W W W B W W 
+    W B B B B W W W W W B W 
+     W B B B B . . W W W B 
+      W W W W W W . W . W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: BLACK
+Score is  W: 96  B: 61
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B B B W W B W B B W W 
+   W B B B B B W B W W B W W 
+    W B B B B B B W W W B W 
+     W B B B B B . W W W B 
+      W W W W W W . W . W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: WHITE
+Score is  W: 90  B: 68
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B B B W W B W B B W W 
+   W B B B B B W B W W B W W 
+    W B B B B B W W W W B W 
+     W W W W W W W W W W B 
+      W W W W W W . W . W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: BLACK
+Score is  W: 97  B: 62
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B B B B B B W W 
+  W B B B B B W W B W B B W W 
+   W B B B B B W B B W B W W 
+    W B B B B B W W B W B W 
+     W W W W W W W W B B B 
+      W W W W W W . W B W 
+       W W W W W . . . . 
+        W W W W . . . . 
+Turn: WHITE
+Score is  W: 93  B: 67
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B W W W W B B W W 
+   W B B B B B W B W W B W W 
+    W B B B B B W W W W B W 
+     W W W W W W W W W B B 
+      W W W W W W . W W W 
+       W W W W W . . . W 
+        W W W W . . . . 
+Turn: BLACK
+Score is  W: 100  B: 61
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B W W W W B B W W 
+   W B B B B B W B W W B W W 
+    W B B B B B W W W W B W 
+     W W W W B W W W W B B 
+      W W W W B W . W W W 
+       W W W W B . . . W 
+        W W W W B . . . 
+Turn: WHITE
+Score is  W: 97  B: 65
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B W W W W B B W W 
+   W B B B B B W B W W B W W 
+    W B B B B B W W W W B W 
+     W W W W B W W W W B B 
+      W W W W B W . W W W 
+       W W W W W W . . W 
+        W W W W B . . . 
+Turn: BLACK
+Score is  W: 99  B: 64
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B B W W W B B W W 
+   W B B B B B B B W B B W W 
+    W B B B B B B W B W B W 
+     W W W W B W B B W B B 
+      W W W W B B B W W W 
+       W W W W W B . . W 
+        W W W W B . . . 
+Turn: WHITE
+Score is  W: 90  B: 74
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B B W W W B B W W 
+   W B B B B B B B W B B W W 
+    W B B B B B B W B W B W 
+     W W W W B W B B W B B 
+      W W W W B W B W W W 
+       W W W W W W . . W 
+        W W W W W W . . 
+Turn: BLACK
+Score is  W: 94  B: 71
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B B W W W B B W W 
+   W B B B B B B B W B B W W 
+    W B B B B B B W B W B W 
+     W W W W B W B B W B B 
+      W W W W B W B W W B 
+       W W W W W W . . B 
+        W W W W W W . B 
+Turn: WHITE
+Score is  W: 92  B: 74
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B W W W W W B B B W 
+  W B W W B W W W B B B B B W 
+ B B B B B B W B W B B B B W W 
+  W B B B B B W W W W B B W W 
+   W B B B B B W B W B B W W 
+    W B B B B B W W B W B W 
+     W W W W B W W B W B B 
+      W W W W B W W W W B 
+       W W W W W W W . B 
+        W W W W W W . B 
+Turn: BLACK
+Score is  W: 100  B: 67
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B B W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B B W W W B B W W 
+   W B B B B B B B W B B W W 
+    W B B B B B B W B W B W 
+     W W W W B W B B W B B 
+      W W W W B W B W W B 
+       W W W W W W B . B 
+        W W W W W W B B 
+Turn: WHITE
+Score is  W: 91  B: 77
+        W W W W W W W W 
+       W B W B B B B B W 
+      W W W W W W W W W W 
+     W W B B W W W W B B W 
+    W B W B W W W W W B B W 
+   W B W B B W W W W B B B W 
+  W B W W B B W W B B B B B W 
+ B B B B B B B B W B B B B W W 
+  W B B B B B B W W W B B W W 
+   W B B B B B B B W B B W W 
+    W B B B B B B W B W B W 
+     W W W W B W B B W B B 
+      W W W W B W B W W B 
+       W W W W W W W W B 
+        W W W W W W B B 
+Turn: BLACK
+Score is  W: 93  B: 76
+Game ended!
+WHITE WON! (Rookie) Score W:93 B:76
+GAME 2 START: WHITE=Daedalus BLACK=Rookie
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . . . . . . . . . 
+  . . . . . . W B . . . . . . 
+ . . . . . . B W W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 4  B: 3
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . . . B B . . . . . . 
+ . . . . . . B B W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 2  B: 6
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . . W B B . . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 4  B: 5
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . B B B B . . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . W B . . . . . . 
+   . . . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 3  B: 7
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . B B B B . . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . W W . . . . . . 
+   . . . . . . W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 5  B: 6
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . . . . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . B B B B . . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 4  B: 8
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . W . . . . . . . 
+   . . . . . W . . . . . . . 
+  . . . . B B W B . . . . . . 
+ . . . . . . W W W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 8  B: 5
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . W B . . . . . . 
+   . . . . . B . . . . . . . 
+  . . . . B B W B . . . . . . 
+ . . . . . . W W W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 7
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . W B . . . . . . 
+   . . . . . B . W . . . . . 
+  . . . . B B W W . . . . . . 
+ . . . . . . W W W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 9  B: 6
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . W B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B W B . . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . . . . . . . . . 
+    . . . . W B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B W W W . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 8  B: 9
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B W W W . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . . B W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 11
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B W W W . . . . . 
+ . . . . . . W B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 9  B: 10
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . . . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B W W W . . . . . 
+ . . . . . B B B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 12
+        . . . . . . . . 
+       . . . . . . . . . 
+      . . W . . . . . . . 
+     . . . W . . . . . . . 
+    . . . . W B . B . . . . 
+   . . . . . W . B . . . . . 
+  . . . . B B W W W . . . . . 
+ . . . . . B B B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 12  B: 9
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B W W . . . . . 
+ . . . . . B B B W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 15
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B W W . . . . . 
+ . . . . W W W W W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 12
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W W W W W . . . . . . 
+  . . . . . . B W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 15
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W W W W W . . . . . . 
+  . . . . . W W W . . . . . . 
+   . . . . W W W . . . . . . 
+    . . . . . . . . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 14
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W W B W W . . . . . . 
+  . . . . . W B W . . . . . . 
+   . . . . W W B . . . . . . 
+    . . . . . . B . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 18
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W W B W W . . . . . . 
+  . . . . . W B W . . . . . . 
+   . . . . W W W W . . . . . 
+    . . . . . . B . . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 10  B: 17
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . . . . . . . 
+    . . . . B B . B . . . . 
+   . . . . . B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W W B B W . . . . . . 
+  . . . . . W B B . . . . . . 
+   . . . . W W W B . . . . . 
+    . . . . . . B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 21
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . W . . . . . 
+    . . . . B W . B . . . . 
+   . . . . . W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W W B B W . . . . . . 
+  . . . . . W B B . . . . . . 
+   . . . . W W W B . . . . . 
+    . . . . . . B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 18
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . W . . . . . 
+    . . . . B W . B . . . . 
+   . . . . . W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W B B B W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 23
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . W . . . . . 
+    . . . W W W . B . . . . 
+   . . . . . W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W B B B W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 9  B: 22
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . W . . . . . 
+    . . . W W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . . W B B B W . . . . . . 
+  . . . . . B B B . . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 24
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . . B . W . . . . . 
+    . . . W W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W W B B W . . . . . . 
+  . . . . W B B B . . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 22
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W W B B W . . . . . . 
+  . . . . W B B B . . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 24
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . . W W B B W . . . . . . 
+  . . . . W W W W W . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 21
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . . . W W W W W . . . . . 
+   . . . . W B B B . . . . . 
+    . . . . . B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 12  B: 24
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . . . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . . . W W W W W . . . . . 
+   . . . . W W B B . . . . . 
+    . . . . W B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 23
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . . . B B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . . . W W W W W . . . . . 
+   . . . . W W B B . . . . . 
+    . . . . W B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 28
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . . . B B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . . . W W W W W . . . . . 
+   . . . . W W W W W . . . . 
+    . . . . W B B B . . . . 
+     . . . . . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 26
+        . . . . . . . . 
+       . B . . . . . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . . . B B . B . . . . . 
+  . . . . B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . . . W W B W W . . . . . 
+   . . . . W B W W W . . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 30
+        . . . . . . . . 
+       . B . . . W . . . 
+      . . B . . W . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . B B W B B W . . . . . . 
+  . . . . W W B W W . . . . . 
+   . . . . W B W W W . . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 24
+        . . . . . . . . 
+       . B . . . W . . . 
+      . . B . . W . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . B W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . B B W B B W . . . . . . 
+  . . . . W W B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 14  B: 28
+        . . . . . . . . 
+       . B . . . W . . . 
+      . . B . . W . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . . W W . B . . . . . 
+  . . . . W W B B B B . . . . 
+ . . . B W W B B W . . . . . . 
+  . . . W W W B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 18  B: 25
+        . . . . . . . . 
+       . B . . . W . . . 
+      . . B . . W . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . B W W . B . . . . . 
+  . . . . B W B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . . W W B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 15  B: 29
+        . . . . . . . . 
+       . B . . . W . . . 
+      . . B . . W . . . . 
+     . . B B . W . . . . . 
+    . . . B W W . B . . . . 
+   . . . B W W . B . . . . . 
+  . . . W W W B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . . W W B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 28
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . . B W B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . . W W B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 11  B: 35
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . W W W B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . . W W B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 34
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . . B W B . B . . . . 
+   . . W W W B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 11  B: 37
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . W W W B . B . . . . 
+   . . W W W B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 36
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B B B B . . . 
+    . . . . B B B B . . . . 
+     . . . B . . . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 40
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . W W B B B B B . . . . 
+ . . . B W W B B W . . . . . . 
+  . . B B B W B W W . . . . . 
+   . . . . W W B W B B . . . 
+    . . . . B W W B . . . . 
+     . . . B . W . . . . . 
+      . . . . . . . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 34
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . . W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . W B B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . . . B B W B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 11  B: 41
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     . . B B . B . . . . . 
+    . W W W W B . B . . . . 
+   . B W B B B . B . . . . . 
+  . . . W B B B B B B . . . . 
+ . . . B W B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . . . B B W B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 40
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    . B W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . . . B B W B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 45
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    . B W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . . W W W W B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 12  B: 43
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    . B W W W B . B . . . . 
+   . B B B B B . B . . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . B B B B B B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 48
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    . B W W W B . B . . . . 
+   . B B B B B . B W . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B W . . . . . . 
+  . . B B B B B W W . . . . . 
+   . . . . W B B W B B . . . 
+    . . B B B B B B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 10  B: 47
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    . B W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B . . . . . . 
+  . . B B B B B B W . . . . . 
+   . . . . W B B W B B . . . 
+    . . B B B B B B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 52
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B . . . . . . 
+  . . B B B B B B W . . . . . 
+   . . . . W B B W B B . . . 
+    . . B B B B B B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 8  B: 51
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . W B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . . B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 54
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . W B B B B B . . . 
+    . . B W B B B B . . . . 
+     . . W B . B . . . . . 
+      . . . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 8  B: 53
+        . . . . . B . . 
+       . B . . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 5  B: 57
+        . . . . . B . . 
+       . B W . . B . . . 
+      . . W . . B . . . . 
+     B . W B . B . . . . . 
+    W W W W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 8  B: 55
+        . . B . . B . . 
+       . B B . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W B W W B . B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 4  B: 60
+        . . B . . B . . 
+       . B B . . B . . . 
+      . . B . . B . . . . 
+     B . B B . B . . . . . 
+    W W B W W W W B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 6  B: 59
+        . . B . . B . . 
+       . B B . . B . . . 
+      . . B . . B . . . . 
+     B B B B . B . . . . . 
+    W B B W W W W B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B . . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 5  B: 61
+        . . B . . B . . 
+       . B B . . B . . . 
+      . . B . . B . . . . 
+     B B B B . B . . . . . 
+    W B B W W W W B B . . . 
+   . B B B B B . W B . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B B W . . . . . 
+  . . B B B B B B B W . . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 9  B: 58
+        . . B . . B . . 
+       . B B . . B . . . 
+      . . B . . B . . . . 
+     B B B B . B . . . . . 
+    W B B W W W W B B . . . 
+   . B B B B B . W B . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B B W . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 60
+        . . B . . B . . 
+       . B B . . B . . . 
+      W . B . . B . . . . 
+     W B B B . B . . . . . 
+    W B B W W W W B B . . . 
+   . B B B B B . W B . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B B W . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 10  B: 59
+        . . B . . B . . 
+       . B B . . B . . . 
+      W . B . . B . . . . 
+     W B B B B B . . . . . 
+    W B B W B W W B B . . . 
+   . B B B B B . W B . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B B W . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 61
+        . . B . . B . . 
+       . B B . . B . . . 
+      W . B . . B . . . . 
+     W W W W W W W . . . . 
+    W B B W B W W B B . . . 
+   . B B B B B . W B . . . . 
+  . . . B B B B B W B . . . . 
+ . . . B B B B B B W . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 15  B: 56
+        . . B . . B . . 
+       . B B . . B . . . 
+      W . B . B B . . . . 
+     W W W W B B W . . . . 
+    W B B W B W B B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 63
+        . . B . . B . . 
+       . B B . . B . . . 
+      W . B W B B . . . . 
+     W W W W W B W . . . . 
+    W B B W B W B B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 62
+        . . B . . B . . 
+       . B B B . B . . . 
+      W . B B B B . . . . 
+     W W W B W B W . . . . 
+    W B B B B W B B B . . . 
+   . B B B B B . B B . . . . 
+  . . . B B B B B B B . . . . 
+ . . . B B B B B B B . . . . . 
+  . . B B B B B B B B B . . . 
+   . . . . B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 66
+        . . B . . B . . 
+       . B B B . B . . . 
+      W . B B B B . . . . 
+     W W W B W B W . . . . 
+    W B B B B W B B B . . . 
+   . B B B B W . B B . . . . 
+  . . . B B W B B B B . . . . 
+ . . . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 62
+        . . B . . B . . 
+       . B B B . B . . . 
+      W . B B B B . . . . 
+     W W W B B B W . . . . 
+    W B B B B B B B B . . . 
+   . B B B B B B B B . . . . 
+  . . . B B W B B B B . . . . 
+ . . . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 66
+        . . B . . B . . 
+       . B B B . B . . . 
+      W . B B B B . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   . W B B B B B B B . . . . 
+  . W . B B W B B B B . . . . 
+ . . . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 64
+        . . B . . B . . 
+       . B B B . B . . . 
+      W . B B B B . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . W . B B W B B B B . . . . 
+ . . . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 12  B: 66
+        . . B . . B . . 
+       . B B B W B . . . 
+      W . B B B W . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . W . B B W B B B B . . . . 
+ . . . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 65
+        . . B . . B . . 
+       . B B B W B . . . 
+      W . B B B W . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 13  B: 67
+        . . B . . B . . 
+       W W W W W B . . . 
+      W . B B B W . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 64
+        . . B . B B . . 
+       W W W W B B . . . 
+      W . B B B W . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 16  B: 66
+        . . B W B B . . 
+       W W W W W B . . . 
+      W . B B B W . . . . 
+     W W W B B B W . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 18  B: 65
+        . . B W B B . . 
+       W W W W W B . . . 
+      W . B B B B B . . . 
+     W W W B B B B . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . . W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 16  B: 68
+        . . B W B B . . 
+       W W W W W B . . . 
+      W . B B W B B . . . 
+     W W W B W B B . . . . 
+    W W B B W B B B B . . . 
+   B B B B W B B B B . . . . 
+  . B . B W W B B B B . . . . 
+ . B . B W W B B B B . . . . . 
+  . . B W W B B B B B B . . . 
+   . . W W B B B B B B . . . 
+    . . B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 24  B: 61
+        . . B W B B . . 
+       W W W W B B . . . 
+      W . B B B B B . . . 
+     W W W B B B B . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 15  B: 71
+        . W W W B B . . 
+       W W W W B B . . . 
+      W . B B B B B . . . 
+     W W W B B B B . . . . 
+    W W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 17  B: 70
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . B B B B B . . . 
+     B W W B B B B . . . . 
+    B W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 79
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . B B B B B . . . 
+     B W W W W W W W . . . 
+    B W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 75
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . B B B B B . . . 
+     B B B B B B B B B . . 
+    B W B B B B B B B . . . 
+   B B B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . B . B B W B B B B . . . . . 
+  . . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 83
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . B B B B B . . . 
+     B B B B B B B B B . . 
+    B W B B B B B B B . . . 
+   B W B B B B B B B . . . . 
+  . W . B B W B B B B . . . . 
+ . W . B B W B B B B . . . . . 
+  W . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 80
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . B B B B B . . . 
+     B B B B B B B B B . . 
+    B W B B B B B B B . . . 
+   B W B B B B B B B . . . . 
+  . B . B B W B B B B . . . . 
+ . W B B B W B B B B . . . . . 
+  W . B B W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 10  B: 82
+        B B B B B B . . 
+       B B W W B B . . . 
+      B . W B B B B . . . 
+     B B W B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B W W W W B B B B . . . . 
+ . W B W B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 19  B: 74
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B W W W W B B B B . . . . 
+ . W B W B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 17  B: 77
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B W W W W W W W W W . . . 
+ . W B W B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 22  B: 73
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B B B B B B B B B B B . . 
+ . W B W B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . . B W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 13  B: 83
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B B B B B B B B B B B . . 
+ . W B W B W B B B B . . . . . 
+  W . W W W B B B B B B . . . 
+   . W W W B B B B B B . . . 
+    . B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 16  B: 81
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W B B B B B B . . . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 13  B: 85
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B W W W W W W W W W . . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 20  B: 79
+        B B B B B B . . 
+       B B W W B B . . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 11  B: 89
+        B B B B B B . . 
+       B B W W W W W . . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 87
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W B B B B . . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 9  B: 93
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B W W W W W W . . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 14  B: 89
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W B B B B B B . . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 96
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B W W W W W W W W W . . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 15  B: 90
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W B B B B B B . . . 
+   . B W W B B B B B B . . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 100
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W B B B B B B . . . 
+   . B W W W W W W W W W . . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 94
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W B B B B B B . . . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 4  B: 104
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B W W W W W W W W W . . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 98
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W B B B B B B B B B B . . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 2  B: 108
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B . . 
+ . W W W W W W W W W W W W . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 98
+        B B B B B B . . 
+       B B B B B B B B . 
+      B B B B B B B . . . 
+     B B B B B B B B B . . 
+    B B B B B B B B B B B . 
+   B B B B B B B B B B B . . 
+  . B B B B B B B B B B B B . 
+ . W W W W W W W W W W W B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 12  B: 100
+        B B B B B B W . 
+       B B B B B B W B . 
+      B B B B B B W . . . 
+     B B B B B B W B B . . 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ . W W W W W W W W W W W B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 19  B: 94
+        B B B B B B W . 
+       B B B B B B W B . 
+      B B B B B B W . . . 
+     B B B B B B W B B . . 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 106
+        B B B B B B W . 
+       B B B B B B W W W 
+      B B B B B B W . . . 
+     B B B B B B W B B . . 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 10  B: 105
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B W B B . . 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 8  B: 108
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B W W W W . 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 11  B: 106
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B B B B B B 
+    B B B B B B W B B B B . 
+   B B B B B B W B B B B . . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 7  B: 111
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B B B B B B 
+    B B B B B B W B B B B . 
+   B B B B B B W W W W W W . 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 12  B: 107
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B B B B B B 
+    B B B B B B W B B B B . 
+   B B B B B B B B B B B B B 
+  . B B B B B W B B B B B B . 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 6  B: 114
+        B B B B B B W . 
+       B B B B B B B W W 
+      B B B B B B B B . . 
+     B B B B B B B B B B B 
+    B B B B B B W B B B B . 
+   B B B B B B B B B B B B B 
+  . B B B B B W W W W W W W W 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 13  B: 108
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B . . 
+     B B B B B B B B B B B 
+    B B B B B B W B B B B . 
+   B B B B B B B B B B B B B 
+  . B B B B B W W W W W W W W 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 11  B: 111
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B . W 
+     B B B B B B B B B W B 
+    B B B B B B W B B W B . 
+   B B B B B B B B B W B B B 
+  . B B B B B W W W W W W W W 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 15  B: 108
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B B W 
+     B B B B B B B B B B B 
+    B B B B B B W B B W B . 
+   B B B B B B B B B W B B B 
+  . B B B B B W W W W W W W W 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 14  B: 110
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B B W 
+     B B B B B B B B B B B 
+    B B B B B B W B B W B . 
+   B B B B B B B B B W B B B 
+  W W W W W W W W W W W W W W 
+ B B B B B B B B B B B B B . . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 20  B: 105
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B B W 
+     B B B B B B B B B B B 
+    B B B B B B W B B W B . 
+   B B B B B B B B B W B B B 
+  W W W W W W W W W W W W B W 
+ B B B B B B B B B B B B B B . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 19  B: 107
+        B B B B B B B B 
+       B B B B B B B B W 
+      B B B B B B B B B W 
+     B B B B B B B B B B W 
+    B B B B B B W B B W W W 
+   B B B B B B B B B W B W W 
+  W W W W W W W W W W W W B W 
+ B B B B B B B B B B B B B B . 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 24  B: 103
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W W W W W W W W B B 
+ B B B B B B B B B B B B B B B 
+  W . B B B B B B B B B B B . 
+   . B B B B B B B B B B B . 
+    B B B B B B B B . . . . 
+     . . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 18  B: 110
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W W W W W W W W B B 
+ B B B B W B B B B B B B B B B 
+  W . B W B B B B B B B B B . 
+   . B W B B B B B B B B B . 
+    B W B B B B B B . . . . 
+     W . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 23  B: 106
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W W W W W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W B B B B B B . . . . 
+     W . B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 22  B: 108
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W W W W W W W W B B 
+ B B B B W W B B B B B B B B B 
+  B . B W W B B B B B B B B . 
+   B B W W B B B B B B B B . 
+    B W W B B B B B . . . . 
+     W W B B . B . . . . . 
+      . B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 27  B: 104
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W W W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B B . . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 20  B: 112
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W W W W W W B B 
+ B B B B W B B W B B B B B B B 
+  B . B W B B W B B B B B B . 
+   B B W B B W B B B B B B . 
+    B W W B W B B B . . . . 
+     B B W W . B . . . . . 
+      B B W . . B . . . . 
+       . . . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 28  B: 105
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W W B B B B B . . . . 
+     B B W B . B . . . . . 
+      B B B . . B . . . . 
+       . B . . . . . . . 
+        . . . . . . . . 
+Turn: WHITE
+Score is  W: 21  B: 113
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W W B B B B B . . . . 
+     B B W B . B . . . . . 
+      B W B . . B . . . . 
+       W B . . . . . . . 
+        . . . . . . . . 
+Turn: BLACK
+Score is  W: 23  B: 112
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W W B B B B B . . . . 
+     B B W B . B . . . . . 
+      B W B . . B . . . . 
+       B B . . . . . . . 
+        B . . . . . . . 
+Turn: WHITE
+Score is  W: 22  B: 114
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B W B B B B B B B B B . 
+    B W W B B B B B . . . . 
+     B B W B . B . . . . . 
+      B W W . . B . . . . 
+       B B W . . . . . . 
+        B . . . . . . . 
+Turn: BLACK
+Score is  W: 24  B: 113
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W B B 
+ B B B B W B B B B B B B B B B 
+  B . B W B B B B B B B B B . 
+   B B B B B B B B B B B B . 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B B B . . . . . . 
+        B . B . . . . . 
+Turn: WHITE
+Score is  W: 19  B: 119
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W W W 
+   B B B B B B B B B B B B . 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B B B . . . . . . 
+        B . B . . . . . 
+Turn: BLACK
+Score is  W: 31  B: 108
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W B B 
+   B B B B B B B B B B B B B 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B B B . . . . . . 
+        B . B . . . . . 
+Turn: WHITE
+Score is  W: 29  B: 111
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W B B 
+   B B B B B B B B B B B B B 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B W B . . . . . . 
+        B W B . . . . . 
+Turn: BLACK
+Score is  W: 31  B: 110
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W B B 
+   B B B B B B B B B B B B B 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B W B . . . . . . 
+        B W B . . . . . 
+Turn: WHITE
+Score is  W: 31  B: 110
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W B B 
+   B B B B B B B B B B B B B 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B W W W . . . . . 
+        B W B . . . . . 
+Turn: BLACK
+Score is  W: 33  B: 109
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B B B B B B B 
+     B B B B B B B B B B B 
+    B B B B B B W B B W W B 
+   B B B B B B B B B W B W B 
+  W W W W W B W B W W W W W B 
+ B B B B W B B B B B B B B W B 
+  B . B W W W W W W W W W B B 
+   B B B B B B B B B B B B B 
+    B W B B B B B B . . . . 
+     B B B B . B . . . . . 
+      B W B . . B . . . . 
+       B B B B B . . . . 
+        B W B . . . . . 
+Turn: WHITE
+Score is  W: 30  B: 113
+        B B B B B B B B 
+       B B B B B B B B B 
+      B B B B 
