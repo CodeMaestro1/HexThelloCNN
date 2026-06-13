@@ -1,0 +1,20 @@
+{
+  "agent_a": "cnn-mcts[models/hexcnn_mct_v5_fast_cnn_2k.pt]",
+  "agent_b": "greedy",
+  "games": 50,
+  "wins_a": 24,
+  "wins_b": 26,
+  "draws": 0,
+  "score_rate_a": 0.48,
+  "wilson_ci_95": [
+    0.3479691239550571,
+    0.6148848774119157
+  ],
+  "mean_score_diff_a": -6.18,
+  "opening_plies": 6,
+  "endgame_empties": 10,
+  "solver": true,
+  "sims_a": 96,
+  "sims_b": 96,
+  "seed": 0
+}

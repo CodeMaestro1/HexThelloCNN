@@ -1,0 +1,12 @@
+{
+  "mode": "mcts",
+  "leaf_eval": "cnn",
+  "model": "models/hexcnn_v6.pt",
+  "sims": 96,
+  "n_positions": 100,
+  "empties": 12,
+  "seed": 42,
+  "policy_agreement": 0.28,
+  "value_sign_match": 0.61,
+  "value_pearson": 0.5726339075358348
+}
