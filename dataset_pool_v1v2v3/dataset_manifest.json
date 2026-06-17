@@ -1,0 +1,41 @@
+{
+  "cnn": {
+    "model_path_env": "models/hexcnn_v7.pt"
+  },
+  "completed": true,
+  "completed_at": "2026-06-16T07:56:48.198910+00:00",
+  "created_at": "2026-06-16T07:56:45.576695+00:00",
+  "generator": {
+    "color_swap_augment": false,
+    "endgame_empties": 10,
+    "games": 2000,
+    "mcts_c_puct": 1.5,
+    "mcts_leaf_eval": "cnn",
+    "mcts_rollout_max_plies": 80,
+    "mcts_rollouts_per_leaf": 1,
+    "mcts_sims": 96,
+    "mcts_temperature": 0.3,
+    "module": "hexothello_ai.dataset.full_game_generator",
+    "record_every": 1,
+    "resume": true,
+    "seed": 0,
+    "shard_games": 25,
+    "solver_cache": 50000,
+    "workers": 8
+  },
+  "git_head": "f9481624f4f7f7641d0915a4adf382ffbf9d9e03",
+  "kind": "fullgame",
+  "out_dir": "dataset_clean_v3",
+  "platform": {
+    "machine": "x86_64",
+    "release": "6.8.0-117-generic",
+    "system": "Linux"
+  },
+  "python": {
+    "executable": "/home/kpisimisis/HexThelloCNN/.venv/bin/python",
+    "version": "3.12.3"
+  },
+  "schema": "hexothello.dataset_manifest.v1",
+  "status": "completed",
+  "updated_at": "2026-06-17T09:55:21.881157+00:00"
+}
