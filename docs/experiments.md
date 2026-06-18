@@ -10,7 +10,8 @@ produced by the tools in `hexothello_ai.tools` at a fixed seed (reproducible).
 |----|------|---------|--------------------|-------------------|-------|
 | `hexcnn_mct_v5_fast_cnn_2k.pt` | previous best / teacher | (pre-fix) | — | — | trained **before** MCTS sign fix and color-swap removal; tainted priors but usable teacher |
 | `hexcnn_v6.pt` | candidate | `dataset_clean_v1` | 500 games, mcts-sims 96, leaf-eval cnn, temp 0.3, endgame-empties 10, teacher=v5 | epochs 10, batch 512, ch 64, blocks 6, norm batch, dropout 0.1, cosine, wd 1e-4 | first clean-pipeline model (sign fix + label fix). `val_optimal_top1=0.9099` (fit-to-label, NOT strength) |
-| `hexcnn_v7.pt` | **PROMOTED — new best / teacher** | `dataset_clean_v1` (500, teacher v5) + `dataset_clean_v2` (1500, teacher v6) = 2k pooled (176 shards; prefix-renamed `v1_`/`v2_` to avoid name collision — both datasets reuse `fullgame_*_w00_s0000`) | teacher=v6, mcts-sims 96, leaf-eval cnn, temp 0.3 | epochs 10, batch 512, ch 64, blocks 6, norm batch | iteration 2. `best_val_optimal_top1=0.9694` (v6 0.9099). **Cleared every gate** — see solver + arena tables. Old `2k`/`5k`/`10k` models trained on CORRUPTED data — not a fair game-count yardstick; clean data is more sample-efficient. Datasets accumulate across iterations |
+| `hexcnn_v7.pt` | iteration-2 best (superseded by v8) | `dataset_clean_v1` (500, teacher v5) + `dataset_clean_v2` (1500, teacher v6) = 2k pooled (176 shards; prefix-renamed `v1_`/`v2_` to avoid name collision — both datasets reuse `fullgame_*_w00_s0000`) | teacher=v6, mcts-sims 96, leaf-eval cnn, temp 0.3 | epochs 10, batch 512, ch 64, blocks 6, norm batch | iteration 2. `best_val_optimal_top1=0.9694` (v6 0.9099). **Cleared every gate** — see solver + arena tables. Old `2k`/`5k`/`10k` models trained on CORRUPTED data — not a fair game-count yardstick; clean data is more sample-efficient. Datasets accumulate across iterations |
+| `hexcnn_v8.pt` | **PROMOTED — new best / teacher** | v1 (500, t=v5) + v2 (1500, t=v6) + `dataset_clean_v3` (2000, teacher v7) = 4k pooled (336 shards = 48+128+160; prefix-renamed `v1_`/`v2_`/`v3_`) | teacher=v7, mcts-sims 96, leaf-eval cnn, temp 0.3 | epochs 10, batch 512, ch 64, blocks 6, norm batch | iteration 3. `best_val_optimal_top1=0.9771` (val_acc 0.671). **Sweeps every gate with significance**: solver policy_agreement 0.39 / pearson 0.81; beats v7 70–30 *sig*; beats greedy 71–29 *sig* (CI 0.615–0.790 clears 0.5 — formal stamp on the greedy win) |
 
 ## Code fixes baked into the clean pipeline
 
@@ -31,14 +32,16 @@ produced by the tools in `hexothello_ai.tools` at a fixed seed (reproducible).
 |-------|-----------------:|-----------------:|--------------:|
 | `hexcnn_mct_v5_fast_cnn_2k.pt` | 0.20 | 0.60 | 0.28 |
 | `hexcnn_v6.pt` | 0.28 | 0.61 | 0.57 |
-| `hexcnn_v7.pt` | **0.330** | **0.780** | **0.750** |
+| `hexcnn_v7.pt` | 0.330 | 0.780 | 0.750 |
+| `hexcnn_v8.pt` | **0.390** | 0.750 | **0.807** |
 
-Headline: every metric climbs monotonically across iterations. Value head
-correlation 0.28 → 0.57 → 0.75 (sign+label fixes, then pooled data); sign match
-0.60 → 0.61 → 0.78; policy agreement 0.20 → 0.28 → 0.33. v7 clears the
-policy_agreement > 0.28 gate. The ~12-empties suite sits one ply above the
-runtime solver cutoff (endgame-empties 10), the hardest tactical zone, so
-absolute policy numbers are expected low — the *trend* is the signal.
+Headline: metrics climb across iterations. Value head correlation
+0.28 → 0.57 → 0.75 → 0.81 (sign+label fixes, then pooled data); policy agreement
+0.20 → 0.28 → 0.33 → 0.39. Sign match plateaued ~0.75–0.78 (v8 dipped 3/100,
+noise — decisive-position count varies per model). v8 value head near-saturated.
+The ~12-empties suite sits one ply above the runtime solver cutoff
+(endgame-empties 10), the hardest tactical zone, so absolute policy numbers are
+expected low — the *trend* is the signal.
 
 ## Arena: head-to-head (cnn-mcts both sides unless noted)
 
@@ -52,6 +55,8 @@ openings, Wilson 95% CI. "Significant" = CI excludes 0.5.
 | `hexcnn_mct_v5_fast_cnn_2k.pt` | greedy (max-flips) | 50 | 6 | 0 | 24 | 26 | 0 | 0.480 | 0.348–0.615 | -6.18 | no significant difference |
 | `hexcnn_v7.pt` | `hexcnn_v6.pt` | 100 | 6 | 0 | 67 | 33 | 0 | **0.670** | 0.573–0.754 | +14.67 | **A significantly stronger** (CI excludes 0.5) |
 | `hexcnn_v7.pt` | greedy (max-flips) | 50 | 6 | 0 | 31 | 19 | 0 | **0.620** | 0.482–0.741 | **+17.94** | direction clear, CI just includes 0.5 (31/50) — confirm at 100 games |
+| `hexcnn_v8.pt` | `hexcnn_v7.pt` | 100 | 6 | 0 | 70 | 30 | 0 | **0.700** | 0.604–0.781 | +12.91 | **A significantly stronger** |
+| `hexcnn_v8.pt` | greedy (max-flips) | 100 | 6 | 0 | 71 | 29 | 0 | **0.710** | 0.615–0.790 | **+15.74** | **A significantly stronger** (CI clears 0.5 — formal stamp on the greedy win) |
 
 **v7 broke the greedy ceiling.** Iteration 2 (pooled v1+v2, teacher v6)
 validated the "more clean-pipeline iterations, not more sims" call. v7 vs greedy
@@ -92,15 +97,34 @@ policy net is the ceiling.** More clean-pipeline iterations, not more sims.
 - **Promotion call on v7:** PROMOTED. Sweeps every axis — solver (all 3 metrics
   up, policy_agreement 0.33 clears gate), significant win vs v6, first greedy
   win. Use v7 as teacher for `dataset_clean_v3` (iteration 3).
-- **Open: scaling law.** v6 = 500 games (iter 1), v7 = 2k pooled (iter 2). Plot
-  strength (vs-greedy score-rate, solver pearson) against cumulative clean games
-  for the paper — three points so far (v5 tainted baseline, v6, v7). Iter-3 adds
-  a fourth.
+- **RESOLVED + extended at iteration 3.** v8 (pooled v1+v2+v3, teacher v7)
+  beats greedy *with significance* (71–29, CI 0.615–0.790) and beats v7 70–30
+  *sig*. The greedy win is now formally stamped — the pending v7-vs-greedy
+  100-game confirmation is moot (v8 supersedes it). **v8 promoted to teacher.**
+- **Promotion call on v8:** PROMOTED. Sweeps every axis with significance.
+  Use v8 as teacher for `dataset_clean_v4` (iteration 4) if continuing.
 
-## Next iteration (v3 dataset / v8 model)
+## Scaling law (for the paper)
 
-Pipeline recipe locked. For iteration 3:
-1. Generate `dataset_clean_v3` with **teacher=v7** (`HEXOTHELLO_MODEL_PATH=models/hexcnn_v7.pt`), same gen settings, ~2k games.
-2. Pool v1+v2+v3 (prefix-rename `v3_`), train `hexcnn_v8.pt` same hyperparams.
-3. Gate: solver agreement (watch pearson/policy_agreement keep climbing), v8-vs-v7 arena, v8-vs-greedy (expect CI to clear 0.5 cleanly now).
-4. Backfill the pending 100-game v7-vs-greedy confirmation (seed 1) when GPU idle — cheap, closes the significance gap in the table above.
+Strength vs cumulative clean self-play games. Each iteration pools all prior
+datasets and trains from scratch (same hyperparams), so the x-axis is total
+clean games seen.
+
+| model | iter | cumulative clean games | solver policy_agree | solver pearson | vs-greedy score-rate | beats prior teacher |
+|-------|-----:|-----------------------:|--------------------:|---------------:|---------------------:|---------------------|
+| `v5` (tainted) | 0 | — (corrupt data) | 0.20 | 0.28 | 0.480 (24–26) | baseline |
+| `hexcnn_v6` | 1 | 500 | 0.28 | 0.57 | 0.500 (25–25, tie) | beats v5 57–43 (n.s.) |
+| `hexcnn_v7` | 2 | 2 000 | 0.33 | 0.75 | 0.620 (31–19) | beats v6 67–33 *sig* |
+| `hexcnn_v8` | 3 | 4 000 | 0.39 | 0.81 | 0.710 (71–29) *sig* | beats v7 70–30 *sig* |
+
+Clean monotone trend on every column. Greedy floor crossed at iter 2 (v7),
+made significant at iter 3 (v8). Value head approaching saturation (pearson
+0.81); policy agreement still climbing — next gains likely policy-side.
+
+## Next iteration (v4 dataset / v9 model) — if continuing
+
+Pipeline recipe locked. For iteration 4:
+1. Generate `dataset_clean_v4` with **teacher=v8** (`HEXOTHELLO_MODEL_PATH=models/hexcnn_v8.pt`), same gen settings, ~2k games.
+2. Pool v1+v2+v3+v4 (prefix-rename `v4_`), train `hexcnn_v9.pt` same hyperparams.
+3. Gate: solver agreement, v9-vs-v8 arena, v9-vs-greedy (100 games).
+4. Watch for the first plateau — when an iteration fails to beat its prior teacher with significance, the marginal-game return has flattened; that's the stopping point / paper conclusion. Consider varying a lever then (more sims at gen, deeper net, more games/iter).
