@@ -665,6 +665,10 @@ def generate_fullgame_dataset_parallel(
         p.start()
         procs.append(p)
 
+    _monitor_workers(procs, out_dir=out_dir, workers=workers, games=games)
+
+
+def _monitor_workers(procs: List[mp.Process], *, out_dir: Path, workers: int, games: int) -> None:
     # Aggregated progress for multi-worker runs.
     # tqdm is only used in the parent process to avoid messy concurrent bars.
     bar = None
@@ -762,6 +766,277 @@ def generate_fullgame_dataset_parallel(
     _mark_dataset_manifest_completed(out_dir, status="completed")
 
 
+# ---------------------------------------------------------------------------
+# Sparring generator: cnn-mcts vs heuristic (Rookie-proxy) opponent.
+#
+# Pure self-play never exposes the net to a tactical alpha-beta opponent, so its
+# value head can't learn that a midgame position is lost to a Rookie-style line.
+# This path plays cnn-mcts against the client.c heuristic (the same eval Rookie
+# uses), alternating colors each game, and records:
+#   - heuristic side to move -> one-hot of the heuristic's chosen move (imitation)
+#   - cnn side to move        -> MCTS visit policy (as in self-play)
+#   - endgame (<= cutoff)     -> exact solver policy, both sides
+#   - value (every position)  -> TRUE terminal outcome (Monte-Carlo return) from
+#                                that position's to-move perspective. Calibrates
+#                                the value head against a strong opponent, which
+#                                root.q() self-play estimates cannot.
+# ---------------------------------------------------------------------------
+
+
+def generate_sparring_dataset(
+    out_dir: Path,
+    games: int,
+    shard_games: int,
+    endgame_empties: int,
+    seed: int,
+    solver_cache: int,
+    mcts_sims: int,
+    mcts_c_puct: float,
+    mcts_leaf_eval: str,
+    mcts_rollout_max_plies: int,
+    mcts_rollouts_per_leaf: int,
+    mcts_temperature: float,
+    record_every: int,
+    opponent_depth: int,
+    resume: bool,
+    worker_id: int = 0,
+    workers: int = 1,
+) -> None:
+    from ..tools.arena import HeuristicAgent
+
+    r = _require_rules()
+    playable = _playable_count_from_init()
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    solver = EndgameSolver(max_cache_entries=int(solver_cache))
+    heuristic = HeuristicAgent(depth=int(opponent_depth))
+
+    model = None
+    if mcts_leaf_eval == "cnn":
+        from ..ai_interface import AIEngine
+
+        engine = AIEngine()
+        model = engine.model
+        try:
+            import torch  # type: ignore
+
+            dev = next(model.parameters()).device
+            print(
+                f"[sparring] worker={int(worker_id)}/{int(workers)} cnn model device={dev} "
+                f"cuda_available={torch.cuda.is_available()} opp=heuristic(depth={int(opponent_depth)})",
+                flush=True,
+            )
+        except Exception:
+            pass
+
+    white_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
+    black_acc: Dict[str, List[np.ndarray]] = {"x": [], "board": [], "turn": [], "policy": [], "value": []}
+
+    def flush(shard_idx: int) -> None:
+        def _flush_one(prefix: str, acc: Dict[str, List[np.ndarray]]):
+            if len(acc["turn"]) == 0:
+                return
+            arrays = {
+                "x": np.stack(acc["x"], axis=0).astype(np.float32, copy=False),
+                "board": np.stack(acc["board"], axis=0).astype(np.int8, copy=False),
+                "turn": np.asarray(acc["turn"], dtype=np.int8),
+                "policy": np.stack(acc["policy"], axis=0).astype(np.float32, copy=False),
+                "value": np.asarray(acc["value"], dtype=np.float32),
+            }
+            path = out_dir / f"fullgame_{prefix}_w{int(worker_id):02d}_s{shard_idx:04d}.npz.gz"
+            write_npz_gz(path, arrays)
+            for k in acc.keys():
+                acc[k].clear()
+
+        _flush_one("white", white_acc)
+        _flush_one("black", black_acc)
+
+    def cnn_policy_value_fn(p: Any, to_play_color: int) -> Tuple[np.ndarray, float]:
+        to_play_color = int(to_play_color)
+        legal = r.legal_moves(p, _color_to_cchar(to_play_color))
+        pri = np.zeros((ACTIONS,), dtype=np.float32)
+        if len(legal) == 0:
+            pri[ACTIONS - 1] = 1.0
+        else:
+            for rr, cc in legal:
+                pri[action_index(int(rr), int(cc))] = 1.0 / float(len(legal))
+
+        if mcts_leaf_eval == "material":
+            return pri, float(_material_value(p, to_play_color, playable))
+        if mcts_leaf_eval == "rollout":
+            v = 0.0
+            for _ in range(int(max(1, mcts_rollouts_per_leaf))):
+                v += float(_rollout_value(p, to_play_color, playable, rng, mcts_rollout_max_plies))
+            return pri, float(v / float(max(1, mcts_rollouts_per_leaf)))
+
+        assert model is not None
+        x = encode_position(p, to_play_color)
+        logits, v = model.forward_numpy(x)
+        legal_mask = pri > 0
+        masked = np.where(legal_mask, logits, -1e30).astype(np.float64)
+        if not np.isfinite(masked).any():
+            return pri, float(v)
+        z = masked - float(np.max(masked))
+        pexp = np.exp(z, dtype=np.float64)
+        pexp[~legal_mask] = 0.0
+        s = float(pexp.sum())
+        if s > 0:
+            pri = (pexp / s).astype(np.float32)
+        return pri, float(v)
+
+    start_game = 0
+    shard_idx = 0
+    rng = np.random.default_rng(int(seed) + 1000 * int(worker_id))
+    if bool(resume):
+        state_path = resume_state_path_worker(out_dir, int(worker_id)) if int(workers) > 1 else resume_state_path(out_dir)
+        if state_path.exists():
+            try:
+                state = json.loads(state_path.read_text())
+                start_game = int(state.get("games_done", 0))
+                shard_idx = int(state.get("shard_idx_next", 0))
+                rng_state = state.get("rng_state")
+                if isinstance(rng_state, dict):
+                    rng = np.random.default_rng()
+                    rng.bit_generator.state = rng_state
+            except Exception:
+                pass
+
+    local_games_done = 0
+    last_state_write = 0.0
+
+    def write_state(g_done: int, ply: int, final: bool = False) -> None:
+        st = {
+            "games_done": int(g_done),
+            "local_games_done": int(local_games_done),
+            "in_game_ply": int(ply),
+            "playable": int(playable),
+            "shard_idx_next": int(shard_idx),
+            "seed": int(seed),
+            "endgame_empties": int(endgame_empties),
+            "shard_games": int(shard_games),
+            "opponent": "heuristic",
+            "opponent_depth": int(opponent_depth),
+            "rng_state": rng.bit_generator.state,
+        }
+        if int(workers) > 1:
+            atomic_write_json(resume_state_path_worker(out_dir, int(worker_id)), st)
+        else:
+            atomic_write_json(resume_state_path(out_dir), st)
+
+    for g in range(int(start_game), int(games)):
+        if int(workers) > 1 and (int(g) % int(workers)) != int(worker_id):
+            continue
+        # Alternate which color the heuristic plays so the net learns both sides.
+        heuristic_color = BLACK if (int(g) % 2 == 0) else WHITE
+        pos = r.init_position()
+        ply = 0
+        max_plies = int(3 * int(playable) + 10)
+        # Buffer (acc, turn) per recorded position; value filled from terminal outcome.
+        traj: List[Tuple[Dict[str, List[np.ndarray]], int, np.ndarray, np.ndarray, np.ndarray]] = []
+
+        while not _is_terminal(pos):
+            if int(ply) > int(max_plies):
+                raise RuntimeError(f"Runaway game: worker={int(worker_id)} game={int(g)} ply={int(ply)}")
+            empties = _empty_count(pos)
+            turn = _color_to_int(pos.turn)
+            should_record = (record_every <= 1) or (ply % int(record_every) == 0) or (empties <= int(endgame_empties))
+
+            if empties <= int(endgame_empties):
+                # Exact endgame for both sides (best possible teacher + play).
+                solved = solver.solve(pos)
+                policy = _policy_soft(solved.best_actions)
+                chosen = int(solved.best_actions[int(rng.integers(0, len(solved.best_actions)))])
+            elif turn == heuristic_color:
+                # Heuristic (Rookie-proxy) move: imitation label = one-hot of its choice.
+                chosen = int(heuristic.select(pos, turn))
+                policy = _policy_soft([chosen])
+            else:
+                # CNN side: MCTS visit policy.
+                mcts = MCTS(policy_value_fn=cnn_policy_value_fn, c_puct=float(mcts_c_puct), sims=int(mcts_sims))
+                root = Node(pos=pos, to_play=int(turn))
+                best_action, pi = mcts.search(root)
+                policy = pi.astype(np.float32, copy=False)
+                chosen = int(best_action)
+                if float(mcts_temperature) > 0:
+                    chosen = _sample_from_policy(pi, rng=rng, temperature=float(mcts_temperature))
+
+            if should_record:
+                acc = white_acc if turn == WHITE else black_acc
+                traj.append((acc, int(turn), encode_position(pos, turn), _board_numpy(pos), policy))
+
+            if chosen == ACTIONS - 1:
+                pos = r.apply_null_move(pos)
+            else:
+                pos = r.apply_move(pos, chosen // W, chosen % W, _color_to_cchar(turn))
+            ply += 1
+
+            if int(workers) > 1:
+                now = time.time()
+                if (now - float(last_state_write)) >= 0.5:
+                    write_state(int(g), int(ply))
+                    last_state_write = now
+
+        # Game over: assign true terminal-outcome value to every buffered position.
+        for acc, turn, x, board, policy in traj:
+            value = float(np.clip(float(_terminal_diff(pos, turn)) / float(playable), -1.0, 1.0))
+            acc["x"].append(x)
+            acc["board"].append(board)
+            acc["turn"].append(np.int8(turn))
+            acc["policy"].append(policy)
+            acc["value"].append(np.float32(value))
+
+        local_games_done += 1
+        if int(workers) > 1:
+            write_state(int(g + 1), 0)
+        if _TQDM is None and local_games_done % 25 == 0:
+            print(f"[sparring] worker {int(worker_id)} played {local_games_done} games...", flush=True)
+
+        if local_games_done > 0 and (local_games_done % int(shard_games) == 0):
+            flush(shard_idx)
+            shard_idx += 1
+            if bool(resume):
+                write_state(int(g + 1), 0)
+
+    flush(shard_idx)
+    if bool(resume):
+        shard_idx += 1
+        write_state(int(games), 0, final=True)
+
+
+def _sparring_worker_entry(kwargs: Dict[str, Any]) -> None:
+    generate_sparring_dataset(**kwargs)
+
+
+def generate_sparring_dataset_parallel(
+    *,
+    out_dir: Path,
+    games: int,
+    workers: int,
+    **kwargs: Any,
+) -> None:
+    workers = int(max(1, workers))
+    _write_dataset_manifest(out_dir=out_dir, games=int(games), workers=int(workers), opponent="heuristic", **kwargs)
+
+    if workers == 1:
+        generate_sparring_dataset(out_dir=out_dir, games=games, workers=1, worker_id=0, **kwargs)
+        _mark_dataset_manifest_completed(out_dir, status="completed")
+        return
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ctx = mp.get_context("spawn")
+    procs: List[mp.Process] = []
+    for wid in range(workers):
+        k = dict(kwargs)
+        k.update({"out_dir": out_dir, "games": int(games), "workers": int(workers), "worker_id": int(wid)})
+        p = ctx.Process(target=_sparring_worker_entry, args=(k,))
+        p.daemon = False
+        p.start()
+        procs.append(p)
+
+    _monitor_workers(procs, out_dir=out_dir, workers=workers, games=games)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser(
         description="Generate a full-game dataset: MCTS opening/midgame labels + exact solver labels in last N empties"
@@ -785,8 +1060,33 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--color-swap-augment", action=argparse.BooleanOptionalAction, default=False,
                    help="(disabled — encoding is already canonical; color-swap produces exact duplicates)")
     p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=False)
+    p.add_argument("--opponent", type=str, choices=["none", "heuristic"], default="none",
+                   help="none = pure self-play (default); heuristic = sparring vs client.c alpha-beta (Rookie proxy)")
+    p.add_argument("--opponent-depth", type=int, default=4,
+                   help="alpha-beta depth for the heuristic sparring opponent (real Rookie is 3-7)")
 
     args = p.parse_args(argv)
+
+    if str(args.opponent) == "heuristic":
+        generate_sparring_dataset_parallel(
+            out_dir=args.out,
+            games=int(args.games),
+            workers=int(args.workers),
+            shard_games=int(args.shard_games),
+            endgame_empties=int(args.endgame_empties),
+            seed=int(args.seed),
+            solver_cache=int(args.solver_cache),
+            mcts_sims=int(args.mcts_sims),
+            mcts_c_puct=float(args.mcts_c_puct),
+            mcts_leaf_eval=str(args.mcts_leaf_eval),
+            mcts_rollout_max_plies=int(args.mcts_rollout_max_plies),
+            mcts_rollouts_per_leaf=int(args.mcts_rollouts_per_leaf),
+            mcts_temperature=float(args.mcts_temperature),
+            record_every=int(args.record_every),
+            opponent_depth=int(args.opponent_depth),
+            resume=bool(args.resume),
+        )
+        return 0
 
     generate_fullgame_dataset_parallel(
         out_dir=args.out,
