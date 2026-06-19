@@ -1,0 +1,21 @@
+{
+  "endgame_empties": 10,
+  "games_done": 4,
+  "in_game_ply": 0,
+  "local_games_done": 1,
+  "opponent": "heuristic",
+  "opponent_depth": 4,
+  "playable": 169,
+  "rng_state": {
+    "bit_generator": "PCG64",
+    "has_uint32": 0,
+    "state": {
+      "inc": 329641532715090389049396583868525437411,
+      "state": 169354388881691538237600903213993396201
+    },
+    "uinteger": 0
+  },
+  "seed": 0,
+  "shard_games": 2,
+  "shard_idx_next": 0
+}
