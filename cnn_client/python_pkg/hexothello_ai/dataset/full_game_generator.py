@@ -773,13 +773,17 @@ def _monitor_workers(procs: List[mp.Process], *, out_dir: Path, workers: int, ga
 # value head can't learn that a midgame position is lost to a Rookie-style line.
 # This path plays cnn-mcts against the client.c heuristic (the same eval Rookie
 # uses), alternating colors each game, and records:
-#   - heuristic side to move -> one-hot of the heuristic's chosen move (imitation)
-#   - cnn side to move        -> MCTS visit policy (as in self-play)
+#   - non-endgame, both sides -> MCTS visit policy (AlphaZero-correct; NO one-hot
+#                                imitation -- v9 showed imitation regresses, it
+#                                does not transfer to a searching net at inference)
 #   - endgame (<= cutoff)     -> exact solver policy, both sides
 #   - value (every position)  -> TRUE terminal outcome (Monte-Carlo return) from
 #                                that position's to-move perspective. Calibrates
 #                                the value head against a strong opponent, which
 #                                root.q() self-play estimates cannot.
+# The heuristic only drives the moves it PLAYS (adversarial line); policy labels
+# on its turns are still MCTS-pi, so the trajectory is off-policy but the targets
+# are consistent across the whole dataset.
 # ---------------------------------------------------------------------------
 
 
@@ -947,19 +951,26 @@ def generate_sparring_dataset(
                 solved = solver.solve(pos)
                 policy = _policy_soft(solved.best_actions)
                 chosen = int(solved.best_actions[int(rng.integers(0, len(solved.best_actions)))])
-            elif turn == heuristic_color:
-                # Heuristic (Rookie-proxy) move: imitation label = one-hot of its choice.
-                chosen = int(heuristic.select(pos, turn))
-                policy = _policy_soft([chosen])
             else:
-                # CNN side: MCTS visit policy.
+                # AlphaZero-correct sparring: MCTS visit policy is the label for BOTH
+                # sides (no one-hot imitation -- imitation conflicts with the MCTS/solver
+                # label distribution and does not transfer, since at inference the net
+                # searches rather than replaying memorized heuristic moves).
                 mcts = MCTS(policy_value_fn=cnn_policy_value_fn, c_puct=float(mcts_c_puct), sims=int(mcts_sims))
                 root = Node(pos=pos, to_play=int(turn))
                 best_action, pi = mcts.search(root)
                 policy = pi.astype(np.float32, copy=False)
-                chosen = int(best_action)
-                if float(mcts_temperature) > 0:
-                    chosen = _sample_from_policy(pi, rng=rng, temperature=float(mcts_temperature))
+                if turn == heuristic_color:
+                    # Heuristic (Rookie-proxy) drives the move actually PLAYED so the
+                    # trajectory stays an adversarial Rookie-style line; the policy LABEL
+                    # stays MCTS-pi and the value label is the true terminal return,
+                    # which calibrates the value head against a tactical opponent.
+                    chosen = int(heuristic.select(pos, turn))
+                else:
+                    # CNN side: play the search result.
+                    chosen = int(best_action)
+                    if float(mcts_temperature) > 0:
+                        chosen = _sample_from_policy(pi, rng=rng, temperature=float(mcts_temperature))
 
             if should_record:
                 acc = white_acc if turn == WHITE else black_acc
