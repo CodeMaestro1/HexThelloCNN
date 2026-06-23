@@ -10,7 +10,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -801,7 +801,7 @@ def generate_sparring_dataset(
     mcts_rollouts_per_leaf: int,
     mcts_temperature: float,
     record_every: int,
-    opponent_depth: int,
+    opponent_depths: Sequence[int],
     resume: bool,
     worker_id: int = 0,
     workers: int = 1,
@@ -814,7 +814,11 @@ def generate_sparring_dataset(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     solver = EndgameSolver(max_cache_entries=int(solver_cache))
-    heuristic = HeuristicAgent(depth=int(opponent_depth))
+    # One agent per requested depth; a random depth is picked PER GAME so the net
+    # spars across the whole Rookie depth band (3-7) and can't overfit one style
+    # (v10 overfit a single depth: good vs d2, worse vs d3).
+    depth_list = [int(d) for d in opponent_depths]
+    heuristics = {d: HeuristicAgent(depth=d) for d in depth_list}
 
     model = None
     if mcts_leaf_eval == "cnn":
@@ -828,7 +832,7 @@ def generate_sparring_dataset(
             dev = next(model.parameters()).device
             print(
                 f"[sparring] worker={int(worker_id)}/{int(workers)} cnn model device={dev} "
-                f"cuda_available={torch.cuda.is_available()} opp=heuristic(depth={int(opponent_depth)})",
+                f"cuda_available={torch.cuda.is_available()} opp=heuristic(depths={depth_list})",
                 flush=True,
             )
         except Exception:
@@ -920,7 +924,7 @@ def generate_sparring_dataset(
             "endgame_empties": int(endgame_empties),
             "shard_games": int(shard_games),
             "opponent": "heuristic",
-            "opponent_depth": int(opponent_depth),
+            "opponent_depths": list(depth_list),
             "rng_state": rng.bit_generator.state,
         }
         if int(workers) > 1:
@@ -933,6 +937,9 @@ def generate_sparring_dataset(
             continue
         # Alternate which color the heuristic plays so the net learns both sides.
         heuristic_color = BLACK if (int(g) % 2 == 0) else WHITE
+        # Pick the sparring depth for THIS game (mixed-depth band).
+        game_depth = depth_list[int(rng.integers(0, len(depth_list)))]
+        heuristic = heuristics[game_depth]
         pos = r.init_position()
         ply = 0
         max_plies = int(3 * int(playable) + 10)
@@ -1073,10 +1080,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--opponent", type=str, choices=["none", "heuristic"], default="none",
                    help="none = pure self-play (default); heuristic = sparring vs client.c alpha-beta (Rookie proxy)")
-    p.add_argument("--opponent-depth", type=int, default=4,
-                   help="alpha-beta depth for the heuristic sparring opponent (real Rookie is 3-7)")
+    p.add_argument("--opponent-depth", type=str, default="4",
+                   help="alpha-beta depth(s) for the heuristic sparring opponent; comma list picks a "
+                        "random depth per game (e.g. 2,3,4). Real Rookie is 3-7.")
 
     args = p.parse_args(argv)
+    opponent_depths = [int(x) for x in str(args.opponent_depth).split(",") if str(x).strip() != ""]
 
     if str(args.opponent) == "heuristic":
         generate_sparring_dataset_parallel(
@@ -1094,7 +1103,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             mcts_rollouts_per_leaf=int(args.mcts_rollouts_per_leaf),
             mcts_temperature=float(args.mcts_temperature),
             record_every=int(args.record_every),
-            opponent_depth=int(args.opponent_depth),
+            opponent_depths=opponent_depths,
             resume=bool(args.resume),
         )
         return 0
