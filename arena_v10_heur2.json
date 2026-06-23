@@ -1,0 +1,20 @@
+{
+  "agent_a": "cnn-mcts[models/hexcnn_v10.pt]",
+  "agent_b": "heuristic",
+  "games": 30,
+  "wins_a": 12,
+  "wins_b": 18,
+  "draws": 0,
+  "score_rate_a": 0.4,
+  "wilson_ci_95": [
+    0.24590394326083403,
+    0.5767994750172616
+  ],
+  "mean_score_diff_a": -2.1333333333333333,
+  "opening_plies": 6,
+  "endgame_empties": 10,
+  "solver": true,
+  "sims_a": 96,
+  "sims_b": 96,
+  "seed": 0
+}
